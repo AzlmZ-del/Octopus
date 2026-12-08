@@ -1,10 +1,10 @@
 # npm 依赖许可证原文清单
 
 生成日期：2026-12-07。来源：上游 v0.13.13 `web/pnpm-lock.yaml` 运行时闭包（139 个包）。
-方法：下载 npm registry tarball → 校验锁文件 sha512 integrity → 用 tarfile 只读提取 `LICENSE`/`COPYING`/`NOTICE`/`UNLICENSE`/`COPYRIGHT` 原文，逐字节写入本目录；tarball 内无许可证文件的包，仅在其 repository 存在**精确版本 tag** 时从该 tag 的源码树补取，并单独标注。未执行安装脚本，未运行包内代码。
-版本仅代表上游锁文件，不证明当前 `lib/client.js` bundle 精确包含这些包；bundle 证据见根目录 NOTICE.md。
+方法：下载 npm registry tarball → 校验锁文件 sha512 integrity → 只读提取许可原文；tarball 无全文时，依据精确版本 tag、npm 精确版本元数据的 `gitHead`，或维护者合并且只添加许可文件的同代码补充提交取证，分别标注来源。2026-12-08 复核补齐两项来源。未执行安装脚本，未运行包内代码。
+版本仅代表上游锁文件，不证明当前 `lib/client.js` bundle 精确包含这些包；bundle 证据见根目录 NOTICE.md。许可归属核实不替代该产物的对应源码和精确依赖证明。
 
-统计：139 个包；136 个包原文取自 tarball；1 个包（`@uiw/react-json-view`）原文取自精确版本 tag；2 个包无精确许可文件（`no-license-file`）。另有 2 个包保存了**参考候选**（`LICENSE.reference` / README 许可声明摘录），**不改变上述统计、不视为精确覆盖**。
+统计：139 个包均有已核实来源的许可全文，共 156 份；136 个包原文取自 tarball（153 份），1 个包取自精确版本 tag，1 个包取自 npm 精确版本 `gitHead`，1 个包采用维护者合并的后补许可全文。后补全文不称为原 tarball 或精确发布提交内文件。2 份历史参考材料仍保留并校验，不额外计入全文数。
 
 | 包 | 版本 | package.json license | integrity | 文件 | 状态 |
 | --- | --- | --- | --- | --- | --- |
@@ -79,7 +79,7 @@
 | `@radix-ui/react-visually-hidden` | 1.2.11 | MIT | OK | `LICENSE` | ok |
 | `@radix-ui/rect` | 1.1.3 | MIT | OK | `LICENSE` | ok |
 | `@reduxjs/toolkit` | 2.12.0 | MIT | OK | `LICENSE` | ok |
-| `@schummar/icu-type-parser` | 1.21.5 | MIT | OK | — | no-license-file |
+| `@schummar/icu-type-parser` | 1.21.5 | MIT | OK | `LICENSE`（npm gitHead） | ok-source-githead |
 | `@standard-schema/spec` | 1.1.0 | MIT | OK | `LICENSE` | ok |
 | `@standard-schema/utils` | 0.3.0 | MIT | OK | `LICENSE` | ok |
 | `@tanstack/query-core` | 5.102.8 | MIT | OK | `LICENSE` | ok |
@@ -129,7 +129,7 @@
 | `react-is` | 18.3.1 | MIT | OK | `LICENSE` | ok |
 | `react-redux` | 9.3.0 | MIT | OK | `LICENSE.md` | ok |
 | `react-remove-scroll` | 2.7.2 | MIT | OK | `LICENSE` | ok |
-| `react-remove-scroll-bar` | 2.3.8 | MIT | OK | — | no-license-file |
+| `react-remove-scroll-bar` | 2.3.8 | MIT | OK | `LICENSE`（维护者后补） | ok-maintainer-supplement |
 | `react-style-singleton` | 2.2.3 | MIT | OK | `LICENSE` | ok |
 | `recharts` | 3.10.1 | MIT | OK | `LICENSE` | ok |
 | `redux` | 5.0.1 | MIT | OK | `LICENSE.md` | ok |
@@ -148,32 +148,24 @@
 | `victory-vendor` | 37.3.6 | MIT AND ISC | OK | `lib-vendor/d3-array/LICENSE`<br>`lib-vendor/d3-color/LICENSE`<br>`lib-vendor/d3-ease/LICENSE`<br>`lib-vendor/d3-format/LICENSE`<br>`lib-vendor/d3-interpolate/LICENSE`<br>`lib-vendor/d3-path/LICENSE`<br>`lib-vendor/d3-scale/LICENSE`<br>`lib-vendor/d3-shape/LICENSE`<br>`lib-vendor/d3-time-format/LICENSE`<br>`lib-vendor/d3-time/LICENSE`<br>`lib-vendor/d3-timer/LICENSE`<br>`lib-vendor/d3-voronoi/LICENSE`<br>`lib-vendor/internmap/LICENSE` | ok |
 | `zustand` | 5.0.15 | MIT | OK | `LICENSE` | ok |
 
-## 缺失/无确切许可原文
+## 补证后的许可来源
 
-### `@schummar/icu-type-parser@1.21.5`（status: no-license-file，不计入 137/139）
-- 仓库：https://github.com/schummar/schummar-translate
-- npm 发布时间：2024-11-12T06:44:45Z
-- 核查：monorepo path packages/icu-type-parser/package.json has version 0.0.0 (version injected at publish); tags checked: no v1.21.5 (v1.21.0, v1.21.1, v.1.21.2, then v1.22.0); nearest commit de1cde15a76f4f60874dbe9b7c5395ae2d38b610 at 2024-11-12T06:40:37Z; no gitHead in npm package.json; task-25: tarball package.json equals de1cde15 except version; dist/index.d.ts contains export type {GetICUArgs,GetICUArgsOptions}, matching later commit bb611c tree (publish 41 min before that commit)
-- 证据强度：medium-high content correspondence, no exact commit/tag: package.json <-> de1cde15 except version; d.ts <-> bb611c; publish precedes bb611c
-- 结论：内容的对应已核实，候选原文保存为 LICENSE.reference；仍为 no-license-file，不视为精确覆盖
-- **参考文件（非精确许可覆盖）**：`LICENSE.reference`，1073 B，sha256 `872f31f366abf7225ef12fc28320977c6287ed01f6569f40070a48ac890186dd`
-  - 来源 URL：https://raw.githubusercontent.com/schummar/schummar-translate/bb611c81666684ddffe8a4ab8a725aa4af909e43/LICENSE
-  - commit：bb611c81666684ddffe8a4ab8a725aa4af909e43
-  - 对应强度：medium-high: repo LICENSE identical at de1cde15 and bb611c; tarball package.json matches de1cde15 except version; d.ts export {GetICUArgs,GetICUArgsOptions} matches bb611c tree; npm publish 2024-11-12T06:44:45Z precedes bb611c commit 07:25:57Z, so exact publish commit is unprovable
-  - 说明：reference candidate only; not an exact-version license file; package remains no-license-file and is not counted in summary.ok
+### `@schummar/icu-type-parser@1.21.5`（ok-source-githead）
 
-### `react-remove-scroll-bar@2.3.8`（status: no-license-file，不计入 137/139）
-- 仓库：https://github.com/theKashey/react-remove-scroll-bar
-- npm 发布时间：2024-12-15T02:08:28Z
-- 核查：repo master latest commit 29e9fcd1eecf7d3b77a767941c4a57fe461fc1e4 (v2.3.7, 2024-12-15T01:14:33Z); tags max v2.3.7; branches checked (add-storybook 2.3.4, correct-nested-invocation 2.3.5, improve-scroll-behavior 2.3.4, master 2.3.7); no gitHead in npm package.json; task-25: 26/27 tarball files byte-identical between 2.3.7 and 2.3.8, only package.json differs (version + react-style-singleton range); repo tree at 29e9fcd has no LICENSE/COPYING/NOTICE file
-- 证据强度：high code identity with v2.3.7 commit 29e9fcd (26/27 files identical; only package.json differs); but upstream has no license file at all
-- 结论：README 许可声明摘录保存为 reference；上游无许可全文，仍为 no-license-file，不伪造 MIT 版权行
-- **参考文件（非精确许可覆盖）**：`README-license-excerpt.txt`，209 B，sha256 `d2f3cc5b53102fe62e69308d50ef295557bab936c456c58e7e0cc8a9535711ac`
-  - 来源 URL：https://raw.githubusercontent.com/theKashey/react-remove-scroll-bar/29e9fcd1eecf7d3b77a767941c4a57fe461fc1e4/README.md
-  - commit：29e9fcd1eecf7d3b77a767941c4a57fe461fc1e4（tag v2.3.7）
-  - 对应强度：high for code identity: 26/27 tarball files byte-identical between 2.3.7 and 2.3.8; only package/package.json differs (version 2.3.7->2.3.8 and react-style-singleton ^2.2.1->^2.2.2); repo has no LICENSE/COPYING/NOTICE file at this commit
-  - 内容比对：26/27 文件相同，差异文件 package/package.json；tarball 2.3.8 `ccc872d7a2dc007cbf9d755f30d56b8d80eabdbe22c44c95a709129bfdc46f01`，2.3.7 `5ee31e784254a1a0c80b2a14a569c3dc254af4c75d709a04f79ff409e856df91`
-  - 说明：README only declares MIT, no copyright line and no full license text; no license file exists upstream; package remains no-license-file and is not counted in summary.ok
+- 精确版本元数据：https://registry.npmjs.org/@schummar/icu-type-parser/1.21.5，声明 MIT、`gitHead=de1cde15a76f4f60874dbe9b7c5395ae2d38b610`，integrity 与清单相符。tarball 内的 package.json 没有 gitHead，registry 文档有；两者应区分。
+- 许可来源：https://github.com/schummar/schummar-translate/blob/de1cde15a76f4f60874dbe9b7c5395ae2d38b610/LICENSE；同提交 `packages/icu-type-parser/package.json` 声明 MIT 和 Marco Schumacher，版本为发布时注入的 `0.0.0`，无包目录单独许可覆盖。
+- `LICENSE` 原文 1073 B，SHA-256 `872f31f366abf7225ef12fc28320977c6287ed01f6569f40070a48ac890186dd`，真实版权行 `Copyright (c) 2021 Marco Schumacher`；与原 `LICENSE.reference` 字节一致。历史参考保留，不重复计数。
+- 结论：已有精确版本元数据关联的完整许可，缺 tag 不构成许可缺失；gitHead 为发布者提供的来源声明，不证明构建产物可复现。
+
+### `react-remove-scroll-bar@2.3.8`（ok-maintainer-supplement）
+
+- 精确版本元数据：https://registry.npmjs.org/react-remove-scroll-bar/2.3.8，声明 MIT。其 `gitHead=b3b1287aad81def2e2ae707274b74531b61ddbaf` 在公开仓库不可解析，不能当作已验证的发布提交。
+- 原 2.3.8 tarball 的 README 和 package.json 均声明 MIT；内存只读复核 2.3.7 与 2.3.8 的 27 个文件中 26 个字节一致，唯一差异是 package.json 的版本和 `react-style-singleton` 范围（`^2.2.1` → `^2.2.2`）。2.3.8 tarball SHA-256 为 `ccc872d7a2dc007cbf9d755f30d56b8d80eabdbe22c44c95a709129bfdc46f01`，integrity 与清单一致；2.3.7 为 `5ee31e784254a1a0c80b2a14a569c3dc254af4c75d709a04f79ff409e856df91`。
+- 上游 PR https://github.com/theKashey/react-remove-scroll-bar/pull/76 明确补齐 package.json 已声明的 MIT 全文，由维护者 `theKashey` 于 `2025-05-26T00:29:27Z` 合并为 `8ca9ba5ea52de03308fe8ced94f7b159a44d28ff`。许可添加提交 `7301c160fda44cb8cf2b9fdfde61efad35736196` 的父提交为 v2.3.7 的 `29e9fcd1eecf7d3b77a767941c4a57fe461fc1e4`；compare 证明合并相对该版本源码唯一变化是新增 LICENSE，没有改代码。
+- 全文来源：https://github.com/theKashey/react-remove-scroll-bar/blob/8ca9ba5ea52de03308fe8ced94f7b159a44d28ff/LICENSE；1093 B，SHA-256 `a79aae0c0f21990d9d963bb3c5a79cdcea9a46f8523ba55c58d7fe776b6ebc84`。真实版权行 `Copyright (c) 2025 Anton Korzunov <thekashey@gmail.com>`，保持上游年份，不推造 2024 版权行。
+- 结论：采用维护者接受、为相同代码补充的 MIT 全文；明确其为 2025 年后补材料，不声称来自原 2.3.8 tarball 或精确发布提交。原 `README-license-excerpt.txt`（209 B，SHA-256 `d2f3cc5b53102fe62e69308d50ef295557bab936c456c58e7e0cc8a9535711ac`）保留为原 MIT 声明的辅助证据。
+
+上述补证解决参考依赖闭包的两项许可全文缺口；现用 legacy bundle 的对应源码和精确依赖证明仍未解决。
 
 ## 源码 tag 补取（tarball 无原文）
 

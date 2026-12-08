@@ -1,0 +1,764 @@
+diff --git a/dist/dnd.cjs.js b/dist/dnd.cjs.js
+index 0f169907715258b9733439e9aec05abb378326cd..969ae414c7f6b99722e9eee77a8ec1ada0b3db09 100644
+--- a/dist/dnd.cjs.js
++++ b/dist/dnd.cjs.js	
+@@ -4373,13 +4373,8 @@ var getStyles$1 = contextId => {
+ 
+ const useIsomorphicLayoutEffect = typeof window !== 'undefined' && typeof window.document !== 'undefined' && typeof window.document.createElement !== 'undefined' ? React.useLayoutEffect : React.useEffect;
+ 
+-const getHead = () => {
+-  const head = document.querySelector('head');
+-  !head ? process.env.NODE_ENV !== "production" ? invariant(false, 'Cannot find the head to append a style to') : invariant() : void 0;
+-  return head;
+-};
+-const createStyleEl = nonce => {
+-  const el = document.createElement('style');
++const createStyleEl = (contextId, nonce) => {
++  const el = getDndDocument(contextId).createElement('style');
+   if (nonce) {
+     el.setAttribute('nonce', nonce);
+   }
+@@ -4402,21 +4397,21 @@ function useStyleMarshal(contextId, nonce) {
+   }, []);
+   useIsomorphicLayoutEffect(() => {
+     !(!alwaysRef.current && !dynamicRef.current) ? process.env.NODE_ENV !== "production" ? invariant(false, 'style elements already mounted') : invariant() : void 0;
+-    const always = createStyleEl(nonce);
+-    const dynamic = createStyleEl(nonce);
++    const always = createStyleEl(contextId, nonce);
++    const dynamic = createStyleEl(contextId, nonce);
+     alwaysRef.current = always;
+     dynamicRef.current = dynamic;
+     always.setAttribute(`${prefix}-always`, contextId);
+     dynamic.setAttribute(`${prefix}-dynamic`, contextId);
+-    getHead().appendChild(always);
+-    getHead().appendChild(dynamic);
++    getDndHead(contextId).appendChild(always);
++    getDndHead(contextId).appendChild(dynamic);
+     setAlwaysStyle(styles.always);
+     setDynamicStyle(styles.resting);
+     return () => {
+       const remove = ref => {
+         const current = ref.current;
+         !current ? process.env.NODE_ENV !== "production" ? invariant(false, 'Cannot unmount ref as it is not set') : invariant() : void 0;
+-        getHead().removeChild(current);
++        current.remove();
+         ref.current = null;
+       };
+       remove(alwaysRef);
+@@ -4462,7 +4457,7 @@ function isHtmlElement(el) {
+ 
+ function findDragHandle(contextId, draggableId) {
+   const selector = `[${dragHandle.contextId}="${contextId}"]`;
+-  const possible = querySelectorAll(document, selector);
++  const possible = querySelectorAll(getDndRoot(contextId), selector);
+   if (!possible.length) {
+     process.env.NODE_ENV !== "production" ? warning(`Unable to find any drag handles in the context "${contextId}"`) : void 0;
+     return null;
+@@ -4502,7 +4497,7 @@ function useFocusMarshal(contextId) {
+   }, []);
+   const tryGiveFocus = useCallback(function tryGiveFocus(tryGiveFocusTo) {
+     const handle = findDragHandle(contextId, tryGiveFocusTo);
+-    if (handle && handle !== document.activeElement) {
++    if (handle && handle !== getDndActiveElement(contextId)) {
+       handle.focus();
+     }
+   }, [contextId]);
+@@ -4528,7 +4523,7 @@ function useFocusMarshal(contextId) {
+   }, [tryGiveFocus]);
+   const tryRecordFocus = useCallback(function tryRecordFocus(id) {
+     recordRef.current = null;
+-    const focused = document.activeElement;
++    const focused = getDndActiveElement(contextId);
+     if (!focused) {
+       return;
+     }
+@@ -4701,19 +4696,16 @@ function useAnnouncer(contextId) {
+   const id = useMemo(() => getId(contextId), [contextId]);
+   const ref = React.useRef(null);
+   React.useEffect(function setup() {
+-    const el = document.createElement('div');
++    const el = getDndDocument(contextId).createElement('div');
+     ref.current = el;
+     el.id = id;
+     el.setAttribute('aria-live', 'assertive');
+     el.setAttribute('aria-atomic', 'true');
+     _extends(el.style, visuallyHidden);
+-    getBodyElement().appendChild(el);
++    getDndBody(contextId).appendChild(el);
+     return function cleanup() {
+       setTimeout(function remove() {
+-        const body = getBodyElement();
+-        if (body.contains(el)) {
+-          body.removeChild(el);
+-        }
++        el.remove();
+         if (el === ref.current) {
+           ref.current = null;
+         }
+@@ -4766,16 +4758,13 @@ function useHiddenTextElement({
+     uniqueId
+   }), [uniqueId, contextId]);
+   React.useEffect(function mount() {
+-    const el = document.createElement('div');
++    const el = getDndDocument(contextId).createElement('div');
+     el.id = id;
+     el.textContent = text;
+     el.style.display = 'none';
+-    getBodyElement().appendChild(el);
++    getDndBody(contextId).appendChild(el);
+     return function unmount() {
+-      const body = getBodyElement();
+-      if (body.contains(el)) {
+-        body.removeChild(el);
+-      }
++      el.remove();
+     };
+   }, [id, text]);
+   return id;
+@@ -5621,8 +5610,8 @@ function isAnInteractiveElement(parent, current) {
+   return isAnInteractiveElement(parent, current.parentElement);
+ }
+ function isEventInInteractiveElement(draggable, event) {
+-  const target = event.target;
+-  if (!isHtmlElement(target)) {
++  const target = getDndEventTarget(event);
++  if (!isElement(target)) {
+     return false;
+   }
+   return isAnInteractiveElement(draggable, target);
+@@ -5663,7 +5652,7 @@ function getSelector(contextId) {
+   return `[${dragHandle.contextId}="${contextId}"]`;
+ }
+ function findClosestDragHandleFromEvent(contextId, event) {
+-  const target = event.target;
++  const target = getDndEventTarget(event);
+   if (!isElement(target)) {
+     process.env.NODE_ENV !== "production" ? warning('event.target must be a Element') : void 0;
+     return null;
+@@ -5689,7 +5678,7 @@ function tryGetClosestDraggableIdFromEvent(contextId, event) {
+ 
+ function findDraggable(contextId, draggableId) {
+   const selector = `[${draggable.contextId}="${contextId}"]`;
+-  const possible = querySelectorAll(document, selector);
++  const possible = querySelectorAll(getDndRoot(contextId), selector);
+   const draggable$1 = possible.find(el => {
+     return el.getAttribute(draggable.id) === draggableId;
+   });
+@@ -6020,7 +6009,51 @@ function getStore(lazyRef) {
+   !lazyRef.current ? process.env.NODE_ENV !== "production" ? invariant(false, 'Could not find store from lazy ref') : invariant() : void 0;
+   return lazyRef.current;
+ }
++const dndRoots = new Map();
++function useDndRoot(contextId, getRoot) {
++    const entry = React.useRef({ getRoot, release: null }).current;
++    entry.getRoot = getRoot;
++    dndRoots.set(contextId, entry);
++    React.useEffect(() => {
++        entry.release = null;
++        dndRoots.set(contextId, entry);
++        return () => {
++            const release = {};
++            entry.release = release;
++            queueMicrotask(() => {
++                if (entry.release === release && dndRoots.get(contextId) === entry)
++                    dndRoots.delete(contextId);
++            });
++        };
++    }, [contextId, entry]);
++}
++function getDndRoot(contextId) {
++    return dndRoots.get(contextId)?.getRoot?.() ?? document;
++}
++function getDndDocument(contextId) {
++    const root = getDndRoot(contextId);
++    return root.nodeType === 9 ? root : root.ownerDocument;
++}
++function getDndHead(contextId) {
++    const root = getDndRoot(contextId);
++    return root.nodeType === 9 ? root.head : root;
++}
++function getDndBody(contextId) {
++    const root = getDndRoot(contextId);
++    return root.nodeType === 9 ? root.body : root;
++}
++function getDndActiveElement(contextId) {
++    let active = getDndRoot(contextId).activeElement;
++    while (active?.shadowRoot?.activeElement)
++        active = active.shadowRoot.activeElement;
++    return active;
++}
++function getDndEventTarget(event) {
++    return event.composedPath?.().find(node => node.nodeType === 1) ?? event.target;
++}
++
+ function App(props) {
++  useDndRoot(props.contextId, props.getRoot);
+   const {
+     contextId,
+     setCallbacks,
+@@ -6139,6 +6172,7 @@ function DragDropContext(props) {
+   const contextId = useUniqueContextId();
+   const dragHandleUsageInstructions = props.dragHandleUsageInstructions || preset.dragHandleUsageInstructions;
+   return React.createElement(ErrorBoundary, null, setCallbacks => React.createElement(App, {
++    getRoot: props.getRoot,
+     nonce: props.nonce,
+     contextId: contextId,
+     setCallbacks: setCallbacks,
+diff --git a/dist/dnd.d.ts b/dist/dnd.d.ts
+index 7bac28498d285f5dc276cf3999b05b9100a59844..3e130b0c36e02e09951ba9b40d98f8e776ca6ac3 100644
+--- a/dist/dnd.d.ts
++++ b/dist/dnd.d.ts	
+@@ -145,6 +145,7 @@ interface AutoScrollerOptions {
+ type PartialAutoScrollerOptions = RecursivePartial<AutoScrollerOptions>;
+ 
+ interface DragDropContextProps extends Responders {
++    getRoot?: () => Document | ShadowRoot;
+     children: ReactNode | null;
+     dragHandleUsageInstructions?: string;
+     enableDefaultSensors?: boolean | null;
+diff --git a/dist/dnd.esm.js b/dist/dnd.esm.js
+index 87a2110409cbc0fb96e102b42bcef5dc63cbb3c9..289548c68e14dd87d69b33ad64a5e650d75fc324 100644
+--- a/dist/dnd.esm.js
++++ b/dist/dnd.esm.js	
+@@ -4371,13 +4371,8 @@ var getStyles$1 = contextId => {
+ 
+ const useIsomorphicLayoutEffect = typeof window !== 'undefined' && typeof window.document !== 'undefined' && typeof window.document.createElement !== 'undefined' ? useLayoutEffect : useEffect;
+ 
+-const getHead = () => {
+-  const head = document.querySelector('head');
+-  !head ? process.env.NODE_ENV !== "production" ? invariant(false, 'Cannot find the head to append a style to') : invariant() : void 0;
+-  return head;
+-};
+-const createStyleEl = nonce => {
+-  const el = document.createElement('style');
++const createStyleEl = (contextId, nonce) => {
++  const el = getDndDocument(contextId).createElement('style');
+   if (nonce) {
+     el.setAttribute('nonce', nonce);
+   }
+@@ -4400,21 +4395,21 @@ function useStyleMarshal(contextId, nonce) {
+   }, []);
+   useIsomorphicLayoutEffect(() => {
+     !(!alwaysRef.current && !dynamicRef.current) ? process.env.NODE_ENV !== "production" ? invariant(false, 'style elements already mounted') : invariant() : void 0;
+-    const always = createStyleEl(nonce);
+-    const dynamic = createStyleEl(nonce);
++    const always = createStyleEl(contextId, nonce);
++    const dynamic = createStyleEl(contextId, nonce);
+     alwaysRef.current = always;
+     dynamicRef.current = dynamic;
+     always.setAttribute(`${prefix}-always`, contextId);
+     dynamic.setAttribute(`${prefix}-dynamic`, contextId);
+-    getHead().appendChild(always);
+-    getHead().appendChild(dynamic);
++    getDndHead(contextId).appendChild(always);
++    getDndHead(contextId).appendChild(dynamic);
+     setAlwaysStyle(styles.always);
+     setDynamicStyle(styles.resting);
+     return () => {
+       const remove = ref => {
+         const current = ref.current;
+         !current ? process.env.NODE_ENV !== "production" ? invariant(false, 'Cannot unmount ref as it is not set') : invariant() : void 0;
+-        getHead().removeChild(current);
++        current.remove();
+         ref.current = null;
+       };
+       remove(alwaysRef);
+@@ -4460,7 +4455,7 @@ function isHtmlElement(el) {
+ 
+ function findDragHandle(contextId, draggableId) {
+   const selector = `[${dragHandle.contextId}="${contextId}"]`;
+-  const possible = querySelectorAll(document, selector);
++  const possible = querySelectorAll(getDndRoot(contextId), selector);
+   if (!possible.length) {
+     process.env.NODE_ENV !== "production" ? warning(`Unable to find any drag handles in the context "${contextId}"`) : void 0;
+     return null;
+@@ -4500,7 +4495,7 @@ function useFocusMarshal(contextId) {
+   }, []);
+   const tryGiveFocus = useCallback(function tryGiveFocus(tryGiveFocusTo) {
+     const handle = findDragHandle(contextId, tryGiveFocusTo);
+-    if (handle && handle !== document.activeElement) {
++    if (handle && handle !== getDndActiveElement(contextId)) {
+       handle.focus();
+     }
+   }, [contextId]);
+@@ -4526,7 +4521,7 @@ function useFocusMarshal(contextId) {
+   }, [tryGiveFocus]);
+   const tryRecordFocus = useCallback(function tryRecordFocus(id) {
+     recordRef.current = null;
+-    const focused = document.activeElement;
++    const focused = getDndActiveElement(contextId);
+     if (!focused) {
+       return;
+     }
+@@ -4699,19 +4694,16 @@ function useAnnouncer(contextId) {
+   const id = useMemo(() => getId(contextId), [contextId]);
+   const ref = useRef(null);
+   useEffect(function setup() {
+-    const el = document.createElement('div');
++    const el = getDndDocument(contextId).createElement('div');
+     ref.current = el;
+     el.id = id;
+     el.setAttribute('aria-live', 'assertive');
+     el.setAttribute('aria-atomic', 'true');
+     _extends(el.style, visuallyHidden);
+-    getBodyElement().appendChild(el);
++    getDndBody(contextId).appendChild(el);
+     return function cleanup() {
+       setTimeout(function remove() {
+-        const body = getBodyElement();
+-        if (body.contains(el)) {
+-          body.removeChild(el);
+-        }
++        el.remove();
+         if (el === ref.current) {
+           ref.current = null;
+         }
+@@ -4764,16 +4756,13 @@ function useHiddenTextElement({
+     uniqueId
+   }), [uniqueId, contextId]);
+   useEffect(function mount() {
+-    const el = document.createElement('div');
++    const el = getDndDocument(contextId).createElement('div');
+     el.id = id;
+     el.textContent = text;
+     el.style.display = 'none';
+-    getBodyElement().appendChild(el);
++    getDndBody(contextId).appendChild(el);
+     return function unmount() {
+-      const body = getBodyElement();
+-      if (body.contains(el)) {
+-        body.removeChild(el);
+-      }
++      el.remove();
+     };
+   }, [id, text]);
+   return id;
+@@ -5619,8 +5608,8 @@ function isAnInteractiveElement(parent, current) {
+   return isAnInteractiveElement(parent, current.parentElement);
+ }
+ function isEventInInteractiveElement(draggable, event) {
+-  const target = event.target;
+-  if (!isHtmlElement(target)) {
++  const target = getDndEventTarget(event);
++  if (!isElement(target)) {
+     return false;
+   }
+   return isAnInteractiveElement(draggable, target);
+@@ -5661,7 +5650,7 @@ function getSelector(contextId) {
+   return `[${dragHandle.contextId}="${contextId}"]`;
+ }
+ function findClosestDragHandleFromEvent(contextId, event) {
+-  const target = event.target;
++  const target = getDndEventTarget(event);
+   if (!isElement(target)) {
+     process.env.NODE_ENV !== "production" ? warning('event.target must be a Element') : void 0;
+     return null;
+@@ -5687,7 +5676,7 @@ function tryGetClosestDraggableIdFromEvent(contextId, event) {
+ 
+ function findDraggable(contextId, draggableId) {
+   const selector = `[${draggable.contextId}="${contextId}"]`;
+-  const possible = querySelectorAll(document, selector);
++  const possible = querySelectorAll(getDndRoot(contextId), selector);
+   const draggable$1 = possible.find(el => {
+     return el.getAttribute(draggable.id) === draggableId;
+   });
+@@ -6018,7 +6007,51 @@ function getStore(lazyRef) {
+   !lazyRef.current ? process.env.NODE_ENV !== "production" ? invariant(false, 'Could not find store from lazy ref') : invariant() : void 0;
+   return lazyRef.current;
+ }
++const dndRoots = new Map();
++function useDndRoot(contextId, getRoot) {
++    const entry = useRef({ getRoot, release: null }).current;
++    entry.getRoot = getRoot;
++    dndRoots.set(contextId, entry);
++    useEffect(() => {
++        entry.release = null;
++        dndRoots.set(contextId, entry);
++        return () => {
++            const release = {};
++            entry.release = release;
++            queueMicrotask(() => {
++                if (entry.release === release && dndRoots.get(contextId) === entry)
++                    dndRoots.delete(contextId);
++            });
++        };
++    }, [contextId, entry]);
++}
++function getDndRoot(contextId) {
++    return dndRoots.get(contextId)?.getRoot?.() ?? document;
++}
++function getDndDocument(contextId) {
++    const root = getDndRoot(contextId);
++    return root.nodeType === 9 ? root : root.ownerDocument;
++}
++function getDndHead(contextId) {
++    const root = getDndRoot(contextId);
++    return root.nodeType === 9 ? root.head : root;
++}
++function getDndBody(contextId) {
++    const root = getDndRoot(contextId);
++    return root.nodeType === 9 ? root.body : root;
++}
++function getDndActiveElement(contextId) {
++    let active = getDndRoot(contextId).activeElement;
++    while (active?.shadowRoot?.activeElement)
++        active = active.shadowRoot.activeElement;
++    return active;
++}
++function getDndEventTarget(event) {
++    return event.composedPath?.().find(node => node.nodeType === 1) ?? event.target;
++}
++
+ function App(props) {
++  useDndRoot(props.contextId, props.getRoot);
+   const {
+     contextId,
+     setCallbacks,
+@@ -6137,6 +6170,7 @@ function DragDropContext(props) {
+   const contextId = useUniqueContextId();
+   const dragHandleUsageInstructions = props.dragHandleUsageInstructions || preset.dragHandleUsageInstructions;
+   return React.createElement(ErrorBoundary, null, setCallbacks => React.createElement(App, {
++    getRoot: props.getRoot,
+     nonce: props.nonce,
+     contextId: contextId,
+     setCallbacks: setCallbacks,
+diff --git a/src/view/dnd-root.ts b/src/view/dnd-root.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..4fa21f6c0c399acd978e54729af86541373d0aab
+--- /dev/null
++++ b/src/view/dnd-root.ts	
+@@ -0,0 +1,45 @@
++import { useRef, useEffect } from 'react';
++
++type RootGetter = () => Document | ShadowRoot;
++const dndRoots = new Map<string, { getRoot?: RootGetter; release: object | null }>();
++
++export function useDndRoot(contextId: string, getRoot?: RootGetter) {
++  const entry = useRef<{ getRoot?: RootGetter; release: object | null }>({ getRoot, release: null }).current;
++  entry.getRoot = getRoot;
++  dndRoots.set(contextId, entry);
++  useEffect(() => {
++    entry.release = null;
++    dndRoots.set(contextId, entry);
++    return () => {
++      const release = {};
++      entry.release = release;
++      queueMicrotask(() => {
++        if (entry.release === release && dndRoots.get(contextId) === entry) dndRoots.delete(contextId);
++      });
++    };
++  }, [contextId, entry]);
++}
++
++export function getDndRoot(contextId: string): Document | ShadowRoot {
++  return dndRoots.get(contextId)?.getRoot?.() ?? document;
++}
++export function getDndDocument(contextId: string): Document {
++  const root = getDndRoot(contextId);
++  return root.nodeType === 9 ? root as Document : root.ownerDocument!;
++}
++export function getDndHead(contextId: string): HTMLElement | ShadowRoot {
++  const root = getDndRoot(contextId);
++  return root.nodeType === 9 ? (root as Document).head : root as ShadowRoot;
++}
++export function getDndBody(contextId: string): HTMLElement | ShadowRoot {
++  const root = getDndRoot(contextId);
++  return root.nodeType === 9 ? (root as Document).body : root as ShadowRoot;
++}
++export function getDndActiveElement(contextId: string): Element | null {
++  let active = getDndRoot(contextId).activeElement;
++  while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
++  return active;
++}
++export function getDndEventTarget(event: Event): EventTarget | null {
++  return event.composedPath?.().find(node => (node as Node).nodeType === 1) ?? event.target;
++}
+diff --git a/src/view/drag-drop-context/app.tsx b/src/view/drag-drop-context/app.tsx
+index 49b6c014ca15e78f0da79821d7a267b111452e83..d54f4eeb8e4deace940eae8189a19f9edd016534 100644
+--- a/src/view/drag-drop-context/app.tsx
++++ b/src/view/drag-drop-context/app.tsx	
+@@ -1,3 +1,4 @@
++import { useDndRoot } from '../dnd-root';
+ import React, { useEffect, useRef } from 'react';
+ import { flushSync } from 'react-dom';
+ import type { ReactNode, MutableRefObject } from 'react';
+@@ -60,6 +61,7 @@ export interface Props extends Responders {
+   contextId: string;
+   setCallbacks: SetAppCallbacks;
+   nonce?: string;
++  getRoot?: () => Document | ShadowRoot;
+   // we do not technically need any children for this component
+   children: ReactNode | null;
+   // sensors
+@@ -113,6 +115,7 @@ export default function App(props: Props) {
+     nonce,
+     dragHandleUsageInstructions,
+   } = props;
++  useDndRoot(contextId, props.getRoot);
+   const lazyStoreRef: LazyStoreRef = useRef<Store | null>(null);
+ 
+   useStartupValidation();
+diff --git a/src/view/drag-drop-context/drag-drop-context.tsx b/src/view/drag-drop-context/drag-drop-context.tsx
+index 83d15879730421a75775fea935d8ae381108f518..f6b28f35ec2a214b1df67300b584d28ab750ac90 100644
+--- a/src/view/drag-drop-context/drag-drop-context.tsx
++++ b/src/view/drag-drop-context/drag-drop-context.tsx	
+@@ -16,6 +16,7 @@ export interface DragDropContextProps extends Responders {
+   // Used for strict content security policies
+   // See our [content security policy guide](/docs/guides/content-security-policy.md)
+   nonce?: string;
++  getRoot?: () => Document | ShadowRoot;
+   // See our [sensor api](/docs/sensors/sensor-api.md)
+   sensors?: Sensor[];
+   /**
+@@ -35,6 +36,7 @@ export default function DragDropContext(props: DragDropContextProps) {
+     <ErrorBoundary>
+       {(setCallbacks) => (
+         <App
++          getRoot={props.getRoot}
+           nonce={props.nonce}
+           contextId={contextId}
+           setCallbacks={setCallbacks}
+diff --git a/src/view/get-elements/find-drag-handle.ts b/src/view/get-elements/find-drag-handle.ts
+index de81d43a3ac918c2cbe53077df2327e989cda54d..eeea637163e755208a1b4a8e0ebc2a66e94d5959 100644
+--- a/src/view/get-elements/find-drag-handle.ts
++++ b/src/view/get-elements/find-drag-handle.ts	
+@@ -1,3 +1,4 @@
++import { getDndRoot } from '../dnd-root';
+ import type { DraggableId, ContextId } from '../../types';
+ import { dragHandle as dragHandleAttr } from '../data-attributes';
+ import { warning } from '../../dev-warning';
+@@ -10,7 +11,7 @@ export default function findDragHandle(
+ ): HTMLElement | null {
+   // cannot create a selector with the draggable id as it might not be a valid attribute selector
+   const selector = `[${dragHandleAttr.contextId}="${contextId}"]`;
+-  const possible = querySelectorAll(document, selector);
++  const possible = querySelectorAll(getDndRoot(contextId), selector);
+ 
+   if (!possible.length) {
+     warning(`Unable to find any drag handles in the context "${contextId}"`);
+diff --git a/src/view/get-elements/find-draggable.ts b/src/view/get-elements/find-draggable.ts
+index d1df0aad26ec3a5fafc6035715a111664a1992e8..7158e5eb57c3c85ad05af7f7d4bb271d6efb5f6e 100644
+--- a/src/view/get-elements/find-draggable.ts
++++ b/src/view/get-elements/find-draggable.ts	
+@@ -1,3 +1,4 @@
++import { getDndRoot } from '../dnd-root';
+ import type { DraggableId, ContextId } from '../../types';
+ import * as attributes from '../data-attributes';
+ import { querySelectorAll } from '../../query-selector-all';
+@@ -10,7 +11,7 @@ export default function findDraggable(
+ ): HTMLElement | null {
+   // cannot create a selector with the draggable id as it might not be a valid attribute selector
+   const selector = `[${attributes.draggable.contextId}="${contextId}"]`;
+-  const possible = querySelectorAll(document, selector);
++  const possible = querySelectorAll(getDndRoot(contextId), selector);
+ 
+   const draggable = possible.find((el): boolean => {
+     return el.getAttribute(attributes.draggable.id) === draggableId;
+diff --git a/src/view/use-announcer/use-announcer.ts b/src/view/use-announcer/use-announcer.ts
+index 47fe852bfdf2f53605a07555a7d7d7e17796dd64..e12fd8bead448dca087e7d1340fedd0fc433f561 100644
+--- a/src/view/use-announcer/use-announcer.ts
++++ b/src/view/use-announcer/use-announcer.ts	
+@@ -1,8 +1,8 @@
++import { getDndBody, getDndDocument } from '../dnd-root';
+ import { useRef, useEffect } from 'react';
+ import { useMemo, useCallback } from '../../use-memo-one';
+ import type { Announce, ContextId } from '../../types';
+ import { warning } from '../../dev-warning';
+-import getBodyElement from '../get-body-element';
+ import visuallyHidden from '../visually-hidden-style';
+ 
+ export const getId = (contextId: ContextId): string =>
+@@ -14,7 +14,7 @@ export default function useAnnouncer(contextId: ContextId): Announce {
+ 
+   useEffect(
+     function setup() {
+-      const el: HTMLElement = document.createElement('div');
++      const el: HTMLElement = getDndDocument(contextId).createElement('div');
+       // storing reference for usage in announce
+       ref.current = el;
+ 
+@@ -32,7 +32,7 @@ export default function useAnnouncer(contextId: ContextId): Announce {
+       Object.assign(el.style, visuallyHidden);
+ 
+       // Add to body
+-      getBodyElement().appendChild(el);
++      getDndBody(contextId).appendChild(el);
+ 
+       return function cleanup() {
+         // Not clearing the ref as it might be used by announce before the timeout expires
+@@ -41,10 +41,7 @@ export default function useAnnouncer(contextId: ContextId): Announce {
+         // during a mount be published
+         setTimeout(function remove() {
+           // checking if element exists as the body might have been changed by things like 'turbolinks'
+-          const body: HTMLBodyElement = getBodyElement();
+-          if (body.contains(el)) {
+-            body.removeChild(el);
+-          }
++          el.remove();
+           // if el was the current ref - clear it so that
+           // we can get a warning if announce is called
+           if (el === ref.current) {
+diff --git a/src/view/use-focus-marshal/use-focus-marshal.ts b/src/view/use-focus-marshal/use-focus-marshal.ts
+index 55ef11a3791c6ce80cbf05ceba6dbe8e4173d153..9d561b05530dc727ca2e75a1f5c488a498801ede 100644
+--- a/src/view/use-focus-marshal/use-focus-marshal.ts
++++ b/src/view/use-focus-marshal/use-focus-marshal.ts	
+@@ -1,3 +1,4 @@
++import { getDndActiveElement } from '../dnd-root';
+ import { useRef } from 'react';
+ import { useMemo, useCallback } from '../../use-memo-one';
+ import type { DraggableId, ContextId } from '../../types';
+@@ -45,7 +46,7 @@ export default function useFocusMarshal(contextId: ContextId): FocusMarshal {
+         tryGiveFocusTo,
+       );
+ 
+-      if (handle && handle !== document.activeElement) {
++      if (handle && handle !== getDndActiveElement(contextId)) {
+         handle.focus();
+       }
+     },
+@@ -89,7 +90,7 @@ export default function useFocusMarshal(contextId: ContextId): FocusMarshal {
+     // clear any existing record
+     recordRef.current = null;
+ 
+-    const focused: Element | null = document.activeElement;
++    const focused: Element | null = getDndActiveElement(contextId);
+ 
+     // no item focused so it cannot be our item
+     if (!focused) {
+diff --git a/src/view/use-hidden-text-element/use-hidden-text-element.ts b/src/view/use-hidden-text-element/use-hidden-text-element.ts
+index 6099b1a8d0ff045c454711e438a8e694e6a90652..2f381d68f6ace2439a8f34b156ed5963114ed2a6 100644
+--- a/src/view/use-hidden-text-element/use-hidden-text-element.ts
++++ b/src/view/use-hidden-text-element/use-hidden-text-element.ts	
+@@ -1,7 +1,7 @@
++import { getDndBody, getDndDocument } from '../dnd-root';
+ import { useEffect } from 'react';
+ import { useMemo } from '../../use-memo-one';
+ import type { ContextId, ElementId } from '../../types';
+-import getBodyElement from '../get-body-element';
+ import useUniqueId from '../use-unique-id';
+ 
+ interface GetIdArgs {
+@@ -30,7 +30,7 @@ export default function useHiddenTextElement({
+ 
+   useEffect(
+     function mount() {
+-      const el: HTMLElement = document.createElement('div');
++      const el: HTMLElement = getDndDocument(contextId).createElement('div');
+ 
+       // identifier
+       el.id = id;
+@@ -42,14 +42,11 @@ export default function useHiddenTextElement({
+       el.style.display = 'none';
+ 
+       // Add to body
+-      getBodyElement().appendChild(el);
++      getDndBody(contextId).appendChild(el);
+ 
+       return function unmount() {
+         // checking if element exists as the body might have been changed by things like 'turbolinks'
+-        const body: HTMLBodyElement = getBodyElement();
+-        if (body.contains(el)) {
+-          body.removeChild(el);
+-        }
++        el.remove();
+       };
+     },
+     [id, text],
+diff --git a/src/view/use-sensor-marshal/find-closest-draggable-id-from-event.ts b/src/view/use-sensor-marshal/find-closest-draggable-id-from-event.ts
+index a8c7c9b9a3d159e0876b24130235258407b13571..da88c7f1c78de75ac57708d19a42bc30e8882256 100644
+--- a/src/view/use-sensor-marshal/find-closest-draggable-id-from-event.ts
++++ b/src/view/use-sensor-marshal/find-closest-draggable-id-from-event.ts	
+@@ -1,3 +1,4 @@
++import { getDndEventTarget } from '../dnd-root';
+ import type { ContextId, DraggableId } from '../../types';
+ import * as attributes from '../data-attributes';
+ import isElement from '../is-type-of-element/is-element';
+@@ -13,7 +14,7 @@ function findClosestDragHandleFromEvent(
+   contextId: ContextId,
+   event: Event,
+ ): Element | null {
+-  const target = event.target;
++  const target = getDndEventTarget(event);
+ 
+   if (!isElement(target)) {
+     warning('event.target must be a Element');
+diff --git a/src/view/use-sensor-marshal/is-event-in-interactive-element.ts b/src/view/use-sensor-marshal/is-event-in-interactive-element.ts
+index db488108d9df566e6c989560f0b78175f56ce119..435e3c7aca46972061d762448aa18b26cec33f95 100644
+--- a/src/view/use-sensor-marshal/is-event-in-interactive-element.ts
++++ b/src/view/use-sensor-marshal/is-event-in-interactive-element.ts	
+@@ -1,4 +1,5 @@
+-import isHtmlElement from '../is-type-of-element/is-html-element';
++import { getDndEventTarget } from '../dnd-root';
++import isElement from '../is-type-of-element/is-element';
+ 
+ export type InteractiveTagNames = typeof interactiveTagNames;
+ export type InteractiveTagName = InteractiveTagNames[number];
+@@ -57,9 +58,9 @@ export default function isEventInInteractiveElement(
+   draggable: Element,
+   event: Event,
+ ): boolean {
+-  const target = event.target;
++  const target = getDndEventTarget(event);
+ 
+-  if (!isHtmlElement(target)) {
++  if (!isElement(target)) {
+     return false;
+   }
+ 
+diff --git a/src/view/use-style-marshal/use-style-marshal.ts b/src/view/use-style-marshal/use-style-marshal.ts
+index 802966d090454e35cb9dfd61e9c14b5b582fd43f..680363cf080d7ed8b248d91e1bdc06a35e009451 100644
+--- a/src/view/use-style-marshal/use-style-marshal.ts
++++ b/src/view/use-style-marshal/use-style-marshal.ts	
+@@ -1,3 +1,4 @@
++import { getDndHead, getDndDocument } from '../dnd-root';
+ import { useRef, MutableRefObject } from 'react';
+ import { useMemo, useCallback } from '../../use-memo-one';
+ import { memoizeOne } from '../../memoize-one';
+@@ -9,14 +10,8 @@ import type { Styles } from './get-styles';
+ import { prefix } from '../data-attributes';
+ import useLayoutEffect from '../use-isomorphic-layout-effect';
+ 
+-const getHead = (): HTMLHeadElement => {
+-  const head: HTMLHeadElement | null = document.querySelector('head');
+-  invariant(head, 'Cannot find the head to append a style to');
+-  return head;
+-};
+-
+-const createStyleEl = (nonce?: string): HTMLStyleElement => {
+-  const el: HTMLStyleElement = document.createElement('style');
++const createStyleEl = (contextId: string, nonce?: string): HTMLStyleElement => {
++  const el: HTMLStyleElement = getDndDocument(contextId).createElement('style');
+   if (nonce) {
+     el.setAttribute('nonce', nonce);
+   }
+@@ -53,8 +48,8 @@ export default function useStyleMarshal(contextId: ContextId, nonce?: string) {
+       'style elements already mounted',
+     );
+ 
+-    const always: HTMLStyleElement = createStyleEl(nonce);
+-    const dynamic: HTMLStyleElement = createStyleEl(nonce);
++    const always: HTMLStyleElement = createStyleEl(contextId, nonce);
++    const dynamic: HTMLStyleElement = createStyleEl(contextId, nonce);
+ 
+     // store their refs
+     alwaysRef.current = always;
+@@ -65,8 +60,8 @@ export default function useStyleMarshal(contextId: ContextId, nonce?: string) {
+     dynamic.setAttribute(`${prefix}-dynamic`, contextId);
+ 
+     // add style tags to head
+-    getHead().appendChild(always);
+-    getHead().appendChild(dynamic);
++    getDndHead(contextId).appendChild(always);
++    getDndHead(contextId).appendChild(dynamic);
+ 
+     // set initial style
+     setAlwaysStyle(styles.always);
+@@ -76,7 +71,7 @@ export default function useStyleMarshal(contextId: ContextId, nonce?: string) {
+       const remove = (ref: MutableRefObject<HTMLStyleElement | null>) => {
+         const current: HTMLStyleElement | null = ref.current;
+         invariant(current, 'Cannot unmount ref as it is not set');
+-        getHead().removeChild(current);
++        current.remove();
+         ref.current = null;
+       };
+ 

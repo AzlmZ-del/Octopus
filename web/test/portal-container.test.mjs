@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { SourceTextModule, SyntheticModule, createContext } from 'node:vm';
+import ts from 'typescript';
+
+const compile = url => ts.transpileModule(readFileSync(url, 'utf8'), { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
+
+async function fixture(kind, upstream = false) {
+  const context = createContext({});
+  const values = new Map();
+  const jsx = (type, props) => ({ type, props });
+  const react = { createContext: value => ({ initial: value }), useContext: ctx => values.has(ctx) ? values.get(ctx) : ctx.initial };
+  const primitive = Object.fromEntries(['Root', 'Provider', 'Trigger', 'Content', 'Portal', 'Arrow', 'Anchor', 'Group', 'Value', 'Icon', 'Viewport', 'Label', 'Item', 'ItemIndicator', 'ItemText', 'Separator', 'ScrollUpButton', 'ScrollDownButton'].map(name => [name, kind + ':' + name]));
+  const imports = {
+    react,
+    'react/jsx-runtime': { jsx, jsxs: jsx },
+    'radix-ui': { Tooltip: primitive },
+    '@radix-ui/react-popover': primitive,
+    '@radix-ui/react-select': primitive,
+    'lucide-react': { CheckIcon: 'check', ChevronDownIcon: 'down', ChevronUpIcon: 'up' },
+    '@/lib/utils': { cn: (...items) => items.filter(Boolean).join(' ') },
+  };
+  const portal = new SourceTextModule(compile(new URL('../src/provider/portal.tsx', import.meta.url)), { context });
+  async function linker(specifier) {
+    if (specifier === '@/provider/portal') return portal;
+    assert.ok(Object.hasOwn(imports, specifier), specifier);
+    const exports = imports[specifier];
+    return new SyntheticModule(Object.keys(exports), function () { for (const [key, value] of Object.entries(exports)) this.setExport(key, value); }, { context });
+  }
+  await portal.link(linker);
+  await portal.evaluate();
+  const path = upstream ? '../../reference/upstream-v0.13.13/web/src/components/ui/' : '../src/components/ui/';
+  const wrapper = new SourceTextModule(compile(new URL(path + kind + '.tsx', import.meta.url)), { context });
+  await wrapper.link(linker);
+  await wrapper.evaluate();
+  const name = { tooltip: 'TooltipContent', popover: 'PopoverContent', select: 'SelectContent' }[kind];
+  const within = (container, render) => {
+    const provider = portal.namespace.PortalProvider({ container, children: null });
+    const ctx = provider.type;
+    const previous = values.get(ctx), existed = values.has(ctx);
+    values.set(ctx, provider.props.value);
+    try { return render(); } finally { if (existed) values.set(ctx, previous); else values.delete(ctx); }
+  };
+  return { render: props => wrapper.namespace[name](props), within };
+}
+
+// Normalize local wrapper function identities when comparing the unchanged JSX tree.
+const shape = node => {
+  if (Array.isArray(node)) return Array.from(node, shape);
+  if (node === null || typeof node !== 'object') return typeof node === 'function' ? node.name : node;
+  return Object.fromEntries(Object.entries(node).map(([key, value]) => [key, shape(value)]));
+};
+
+for (const kind of ['tooltip', 'popover', 'select']) {
+  test(kind + ': absent provider retains default portal and all upstream content props', async () => {
+    const f = await fixture(kind), original = await fixture(kind, true);
+    const callback = () => {};
+    const props = { className: 'custom', children: 'content', side: 'bottom', align: 'end', sideOffset: 11, style: { opacity: 0.8 }, onEscapeKeyDown: callback };
+    const actual = f.render(props), expected = original.render(props);
+    assert.equal(actual.props.container, undefined);
+    const { container, ...actualPortal } = actual.props;
+    assert.deepEqual(shape(actualPortal), shape(expected.props));
+    assert.equal(actual.props.children.props.onEscapeKeyDown, callback);
+    assert.equal(actual.props.children.props.style, props.style);
+  });
+
+  test(kind + ': two provider roots and nested overrides remain independent', async () => {
+    const f = await fixture(kind);
+    const first = { root: 'first' }, second = { root: 'second' }, nested = { root: 'nested' };
+    f.within(first, () => {
+      assert.equal(f.render({}).props.container, first);
+      f.within(second, () => assert.equal(f.render({}).props.container, second));
+      assert.equal(f.render({}).props.container, first);
+      f.within(nested, () => assert.equal(f.render({}).props.container, nested));
+      assert.equal(f.render({}).props.container, first);
+    });
+    assert.equal(f.render({}).props.container, undefined);
+    f.within(second, () => assert.equal(f.render({}).props.container, second));
+  });
+
+  test(kind + ': explicit Content container overrides context and never leaks onto Content', async () => {
+    const f = await fixture(kind);
+    const shared = { root: 'shared' }, explicit = { root: 'explicit' };
+    f.within(shared, () => {
+      const tree = f.render({ container: explicit, className: 'kept' });
+      assert.equal(tree.props.container, explicit);
+      assert.equal(Object.hasOwn(tree.props.children.props, 'container'), false);
+      assert.equal(f.render({ container: null }).props.container, null);
+      assert.equal(f.render({ container: undefined }).props.container, shared);
+      assert.ok(tree.props.children.props.className.includes('kept'));
+    });
+  });
+}

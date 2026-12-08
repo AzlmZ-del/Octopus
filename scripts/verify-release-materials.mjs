@@ -43,18 +43,56 @@ export function verifyReleaseMaterials(directory) {
       assert.ok(entry.source?.url && entry.source?.evidenceStrength, 'Missing reference provenance: ' + pkg.slug);
       referenceLicenseFiles++;
     }
-    assert.ok(['ok', 'ok-source-tag', 'no-license-file'].includes(pkg.status), 'Unknown status: ' + pkg.slug);
+    assert.ok(['ok', 'ok-source-tag', 'ok-source-githead', 'ok-maintainer-supplement', 'no-license-file'].includes(pkg.status), 'Unknown status: ' + pkg.slug);
+    if (pkg.status === 'ok-source-githead' || pkg.status === 'ok-maintainer-supplement') {
+      assert.ok(pkg.source?.metadataUrl && pkg.source?.url && pkg.source?.evidenceStrength, 'Missing source provenance: ' + pkg.slug);
+      assert.match(pkg.source.commit, /^[a-f0-9]{40}$/, pkg.slug);
+      assert.ok(pkg.files.every(entry => entry.fromTarball === false), 'Supplement must not claim tarball origin: ' + pkg.slug);
+      if (pkg.status === 'ok-source-githead') {
+        assert.equal(pkg.source.type, 'npm-gitHead', pkg.slug);
+        assert.equal(pkg.source.gitHead, pkg.source.commit, pkg.slug);
+      } else {
+        assert.equal(pkg.source.type, 'maintainer-merged-license-supplement', pkg.slug);
+        assert.ok(pkg.source.pullRequest && pkg.source.mergedBy && pkg.source.mergedAt, 'Missing maintainer acceptance: ' + pkg.slug);
+        assert.deepEqual(pkg.source.comparison?.repositoryChangedFiles, ['LICENSE'], 'Supplement changed source code: ' + pkg.slug);
+        assert.deepEqual(pkg.source.comparison.diffFiles, ['package/package.json'], 'Tarball code differs: ' + pkg.slug);
+        assert.equal(pkg.source.comparison.sameFiles, pkg.source.comparison.totalFiles - 1, pkg.slug);
+      }
+    }
     if (pkg.status === 'no-license-file') missing.push(pkg.name + '@' + pkg.version);
     else assert.ok(pkg.files.length > 0, 'Empty successful record: ' + pkg.slug);
   }
   assert.equal(manifest.summary.total, manifest.packages.length);
   assert.equal(manifest.summary.failed, missing.length);
   assert.equal(manifest.summary.ok, manifest.packages.length - missing.length);
-  const blockers = missing.map(name => 'Missing version-specific license: ' + name);
-  if (existsSync(resolve(root, 'src/legacy/client-prefix.js.txt'))) {
-    blockers.push('Legacy bundled input remains; complete corresponding DSH frontend source and exact dependency provenance are not recovered');
+  for (const [field, status] of [['fromTarball', 'ok'], ['fromSourceTag', 'ok-source-tag'], ['fromSourceGitHead', 'ok-source-githead'], ['fromMaintainerSupplement', 'ok-maintainer-supplement']]) {
+    assert.equal(manifest.summary[field], manifest.packages.filter(pkg => pkg.status === status).length, field);
   }
-  return { referenceFiles: snapshot.files.length, packages: manifest.packages.length, licenseFiles, referenceLicenseFiles, missing, blockers,
+  const blockers = missing.map(name => 'Missing version-specific license: ' + name);
+  let releaseClient;
+  if (existsSync(resolve(root, 'lib/client-source.provenance.json'))) {
+    const provenance = json('lib/client-source.provenance.json');
+    const pkg = json('package.json');
+    assert.equal(pkg.exports['./client'], './lib/client-source.js', 'Release must load the source-built client');
+    assert.equal(provenance.entry, 'web/src/dsh/plugin.ts');
+    assert.equal(provenance.output, 'lib/client-source.js');
+    verify(provenance.output, provenance);
+    assert.ok(provenance.sources.length > 0, 'Release source records missing');
+    for (const entry of provenance.sources) verify(entry.path, entry);
+    const known = new Map(manifest.packages.map(pkg => [pkg.name + '@' + pkg.version, pkg]));
+    assert.ok(provenance.dependencies.length > 0, 'Release dependency records missing');
+    for (const dependency of provenance.dependencies) {
+      const record = known.get(dependency.name + '@' + dependency.version);
+      assert.ok(record && record.status !== 'no-license-file' && record.files.length, 'Missing release dependency notice: ' + dependency.name);
+    }
+    assert.deepEqual(provenance.styles.map(style => style.name), ['tailwindcss', 'tw-animate-css']);
+    for (const style of provenance.styles) verify(style.path, style);
+    assert.ok(!provenance.modules.inputs.some(path => path.includes('/legacy/')), 'Release includes legacy input');
+    releaseClient = { entry: provenance.entry, sha256: provenance.sha256, packages: provenance.dependencies.length };
+  } else {
+    blockers.push('Source-built release client and verified source records are missing');
+  }
+  return { referenceFiles: snapshot.files.length, packages: manifest.packages.length, licenseFiles, referenceLicenseFiles, missing, blockers, releaseClient,
     scope: 'Verifies saved file hashes and recorded integrity fields; does not re-download tarballs or prove bundle dependency correspondence' };
 }
 

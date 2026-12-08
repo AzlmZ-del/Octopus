@@ -1,0 +1,172 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { SourceTextModule, SyntheticModule, createContext } from 'node:vm';
+import ts from 'typescript';
+
+const sortValues = ['asc', 'desc', 'countAsc', 'countDesc', 'costAsc', 'costDesc'];
+
+test('sort labels match legacy copy in all shipped languages', () => {
+  const expected = {
+    zh_hans: ['使用次数升序', '使用次数降序', '本地开销升序', '本地开销降序'],
+    zh_hant: ['使用次數升序', '使用次數降序', '本地開銷升序', '本地開銷降序'],
+    en: ['Usage: Low to High', 'Usage: High to Low', 'Spend: Low to High', 'Spend: High to Low'],
+  };
+  for (const [locale, labels] of Object.entries(expected)) {
+    const messages = JSON.parse(readFileSync(new URL('../src/locales/' + locale + '.json', import.meta.url), 'utf8'));
+    assert.deepEqual(sortValues.slice(2).map(key => messages.toolbar.popover[key]), labels);
+  }
+});
+
+const metric = value => ({ raw: value, formatted: { value: String(value), unit: '' } });
+const metrics = value => ({ request_count: metric(value), request_success: metric(value - 1), request_failed: metric(1), total_cost: metric(value) });
+const row = (id, name, value, enabled = true) => ({ channel_id: id, channel_name: name, enabled, models: [], formatted: metrics(value) });
+
+async function fixture() {
+  let rows, balances, active, cursor;
+  let balanceCalls = 0;
+  const state = { searchTerms: {}, layouts: {}, sortOrders: {}, channelFilter: 'all' };
+  state.setSort = (page, value) => { state.sortOrders[page] = value; };
+  const context = createContext({});
+  const jsx = (type, props) => ({ type, props });
+  const react = {
+    useMemo: fn => fn(),
+    useRef(value) { const i = cursor++; return active[i] ??= { current: value }; },
+    useState(value) { const i = cursor++, owner = active; if (!(i in owner)) owner[i] = value; return [owner[i], next => { owner[i] = next; }]; },
+  };
+  const compile = path => ts.transpileModule(readFileSync(new URL(path, import.meta.url), 'utf8'), { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
+  const helper = new SourceTextModule(compile('../src/lib/channel-stats.ts'), { context });
+  await helper.link(() => { throw Error('Unexpected helper dependency'); }); await helper.evaluate();
+  const ui = Object.fromEntries(['MorphingDialog', 'MorphingDialogTrigger', 'MorphingDialogContainer', 'MorphingDialogContent', 'MorphingDialogDescription'].map(name => [name, name]));
+  const icons = Object.fromEntries(['ArrowUpAZ', 'CheckCircle2', 'DollarSign', 'Layers', 'MessageSquare', 'XCircle'].map(name => [name, name]));
+  const imports = {
+    react,
+    'react/jsx-runtime': { jsx, jsxs: jsx },
+    'lucide-react': icons,
+    'use-intl': { useTranslations: () => key => key },
+    '@/api/channel': { useChannelStats: () => ({ data: rows }), useChannelBalanceCache: () => { balanceCalls++; return { data: balances }; }, channelDisplayStats: helper.namespace.channelDisplayStats, useEnableChannel: () => ({ mutate() {}, isPending: false }) },
+    '@/components/common/PageActions': { PageActions: 'PageActions', usePageActionsStore: selector => selector(state) },
+    '@/components/ui/morphing-dialog': ui,
+    './Form': { ChannelForm: 'ChannelForm' },
+    './Stats': { ChannelStats: 'ChannelStats', BalanceMetrics: 'BalanceMetrics' },
+    '@/components/common/VirtualizedGrid': { VirtualizedGrid: 'VirtualizedGrid' },
+    'motion/react': { AnimatePresence: 'AnimatePresence', motion: { div: 'motion.div' } },
+    '@/components/ui/tooltip': { Tooltip: 'Tooltip', TooltipTrigger: 'TooltipTrigger', TooltipContent: 'TooltipContent' },
+    '@/components/ui/switch': { Switch: 'Switch' },
+    sonner: { toast: { success() {}, error() {} } },
+  };
+  const card = new SourceTextModule(compile('../src/components/modules/channel/Card.tsx'), { context });
+  const linker = specifier => {
+    if (specifier === './Card') return card;
+    const values = imports[specifier]; assert.ok(values, specifier);
+    return new SyntheticModule(Object.keys(values), function () { for (const [key, value] of Object.entries(values)) this.setExport(key, value); }, { context });
+  };
+  await card.link(linker); await card.evaluate();
+  const page = new SourceTextModule(compile('../src/components/modules/channel/index.tsx'), { context });
+  await page.link(linker); await page.evaluate();
+  const pageSlots = [], cardSlots = [];
+  return { state, setRows(value) { rows = value; }, setBalances(value) { balances = value; }, get balanceCalls() { return balanceCalls; },
+    page() { active = pageSlots; cursor = 0; return page.namespace.Channel(); },
+    actions() { active = []; cursor = 0; return page.namespace.ChannelActions(); },
+    card(channel, fresh = false) { active = fresh ? [] : cardSlots; cursor = 0; return card.namespace.Card({ channel }); },
+  };
+}
+test('toolbar accepts all six saved values and rejects unknown sort changes', async () => {
+  const f = await fixture();
+  assert.deepEqual(Array.from(f.actions().props.sortOptions, option => option.value), sortValues);
+  for (const sort of sortValues) {
+    f.actions().props.onSortChange(sort);
+    assert.equal(f.state.sortOrders.channel, sort);
+    assert.equal(f.actions().props.sortValue, sort);
+  }
+  f.actions().props.onSortChange('invalid');
+  assert.equal(f.state.sortOrders.channel, 'costDesc');
+});
+
+test('six orders compare displayed raw totals, break ties by name, and leave source intact', async () => {
+  const f = await fixture();
+  const rows = [row(1, 'Beta', 1000), row(2, 'Alpha', 10), row(3, 'Zero', 0), row(4, 'Delta', 10)];
+  rows[0].formatted.total_cost = metric(2.345);
+  rows[1].formatted.total_cost = metric(12);
+  rows[2].formatted.total_cost = metric(0);
+  rows[3].formatted.total_cost = metric(2.344);
+  // Deliberately equal displayed rounding; sorting must use raw precision.
+  rows[0].formatted.total_cost.formatted.value = '2.34';
+  rows[3].formatted.total_cost.formatted.value = '2.34';
+  Object.freeze(rows); f.setRows(rows); f.setBalances({});
+  const expected = { asc: [2, 1, 4, 3], desc: [3, 4, 1, 2], countAsc: [3, 2, 4, 1], countDesc: [1, 2, 4, 3], costAsc: [3, 4, 1, 2], costDesc: [2, 1, 4, 3] };
+  for (const [sort, ids] of Object.entries(expected)) {
+    f.state.sortOrders.channel = sort;
+    assert.deepEqual(Array.from(f.page().props.items, item => item.channel_id), ids, sort);
+  }
+  assert.deepEqual(rows.map(item => item.channel_id), [1, 2, 3, 4]);
+});
+
+test('metric ordering follows frozen baseline, failed checks and paired publication used by cards', async () => {
+  const f = await fixture(); f.state.sortOrders.channel = 'countAsc';
+  f.setRows([row(1, 'Alpha', 10), row(2, 'Beta', 20, false)]);
+  const ids = () => Array.from(f.page().props.items, item => item.channel_id);
+  assert.deepEqual(ids(), [1, 2]);
+  f.setRows([row(1, 'Alpha', 100), row(2, 'Beta', 20, false)]); assert.deepEqual(ids(), [1, 2]);
+  f.setBalances({ 1: { error: 'timeout' } }); assert.deepEqual(ids(), [1, 2]);
+  f.setBalances({ 1: { channel_stats: row(1, 'Alpha', 100) } }); assert.deepEqual(ids(), [2, 1]);
+  f.setRows([row(1, 'Alpha', 200), row(2, 'Beta', 300, false)]); assert.deepEqual(ids(), [1, 2]);
+  const paired = f.page().props.items[0]; assert.equal(paired.displayStats.request_count.raw, 100);
+  assert.ok(text(f.card(paired, true)).includes('100'));
+  f.state.channelFilter = 'disabled'; assert.deepEqual(ids(), [2]);
+  f.state.channelFilter = 'all'; f.state.searchTerms.channel = ' ALPHA '; assert.deepEqual(ids(), [1]);
+});
+
+const display = item => item.displayStats?.request_count.raw;
+const text = tree => {
+  if (tree == null || typeof tree === 'boolean') return '';
+  if (typeof tree !== 'object') return String(tree);
+  if (Array.isArray(tree)) return Array.from(tree, text).join(' ');
+  return text(tree.props?.children);
+};
+
+ test('page freezes initial totals until a pair exists, retains failed pair and uses live unconfigured rows', async () => {
+  const f = await fixture(); const initial = row(1, 'Alpha', 10);
+  f.setRows([initial]); let page = f.page(); assert.equal(display(page.props.items[0]), 10);
+  f.setRows([row(1, 'Alpha', 20)]); page = f.page(); assert.equal(display(page.props.items[0]), 10);
+  f.setBalances({ 1: { error: 'timeout' } }); assert.equal(display(f.page().props.items[0]), 10);
+  f.setBalances({ 1: { error: 'timeout', channel_stats: row(1, 'old', 15) } }); assert.equal(display(f.page().props.items[0]), 15);
+  f.setBalances({ 1: { channel_stats: row(1, 'paired', 18) } }); page = f.page(); assert.equal(display(page.props.items[0]), 18);
+  assert.equal(page.props.items[0].channel_name, 'Alpha'); assert.equal(page.props.items[0].formatted.request_count.raw, 20);
+  f.setRows([row(1, 'Alpha', 30)]); assert.equal(display(f.page().props.items[0]), 18);
+  f.setBalances({}); assert.equal(display(f.page().props.items[0]), 30);
+  assert.equal(initial.displayStats, undefined, 'do not mutate API rows');
+  assert.ok(f.balanceCalls > 0);
+});
+
+test('baseline tracks all source IDs independent of search and resets for disappeared or newly created IDs', async () => {
+  const f = await fixture(); f.setRows([row(1, 'Alpha', 10), row(2, 'Beta', 20)]); f.page();
+  f.state.searchTerms.channel = ' beta '; f.setRows([row(1, 'Alpha', 40), row(2, 'Beta', 50)]); f.page();
+  f.state.searchTerms.channel = ''; assert.equal(display(f.page().props.items[0]), 10);
+  f.setRows([row(2, 'Beta', 60), row(3, 'New', 70)]); let items = f.page().props.items; assert.equal(display(items.find(item => item.channel_id === 3)), 70);
+  f.setRows([row(1, 'Recreated', 99)]); assert.equal(display(f.page().props.items[0]), 99);
+  f.setRows(undefined); assert.equal(f.page().props.items.length, 0);
+  f.setRows([row(1, 'Recreated again', 100)]); assert.equal(display(f.page().props.items[0]), 100);
+});
+
+test('search filter name sorting and grid/list keep existing semantics without mutating input', async () => {
+  const f = await fixture(); const rows = [row(1, 'Beta', 10), row(2, 'Alpha', 20, false)]; f.setRows(rows); f.setBalances({});
+  assert.deepEqual(Array.from(f.page().props.items, item => item.channel_id), [2, 1]);
+  f.state.sortOrders.channel = 'desc'; assert.deepEqual(Array.from(f.page().props.items, item => item.channel_id), [1, 2]);
+  f.state.channelFilter = 'enabled'; assert.deepEqual(Array.from(f.page().props.items, item => item.channel_id), [1]);
+  f.state.channelFilter = 'disabled'; assert.deepEqual(Array.from(f.page().props.items, item => item.channel_id), [2]);
+  f.state.channelFilter = 'all'; f.state.searchTerms.channel = ' BETA '; assert.deepEqual(Array.from(f.page().props.items, item => item.channel_id), [1]);
+  for (const layout of ['grid', 'list']) { f.state.layouts.channel = layout; assert.equal(f.page().props.layout, layout); }
+  assert.deepEqual(rows.map(item => item.channel_id), [1, 2]);
+});
+
+test('actual Card uses page display stats in grid/list including virtual remount, and falls back for direct callers', async () => {
+  const f = await fixture(); f.setRows([row(1, 'Alpha', 901)]); f.setBalances({ 1: { channel_stats: row(1, 'pair', 123) } });
+  const page = f.page(), item = page.props.items[0]; assert.equal(page.props.renderItem(item).props.channel, item);
+  for (const layout of ['grid', 'list']) {
+    f.state.layouts.channel = layout;
+    const tree = f.card(item, true); const output = text(tree);
+    assert.ok(output.includes('123')); assert.equal(output.includes('901'), false);
+  }
+  assert.ok(text(f.card(row(2, 'Direct', 456), true)).includes('456'));
+});

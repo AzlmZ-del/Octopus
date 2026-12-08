@@ -2,11 +2,23 @@
 
 基于 [xiaocqaq/octopus](https://github.com/xiaocqaq/octopus) 精简移植的 DeepSeek Harness 原生聚合与故障转移插件包。
 
+## 安装与升级
+
+1.0.0 以 GitHub Release 安装包 `octopus-1.0.0.tgz` 分发；仓库保持私有，需有仓库访问权限才能获取附件。包内同时提供源码、锁文件、依赖补丁、构建脚本与第三方许可，可直接安装已构建的插件。`private: true` 用于防止误发 npm，不影响 GitHub Release。
+
+- 运行要求：Node.js >= 22.19.0。当前回归使用 Windows、Node.js 24.22.1；DSH 中的实际安装与运行兼容范围尚待最终发行包验收，不承诺其他宿主版本。
+- 安装本地副本：在目标 DSH 的“插件”页面选择“添加插件”，选择解压后包含 `package.json` 和 `cordis.patch.yml` 的目录。Desktop 使用自己的 profile；Web 使用启动时指定的 profile。
+- 安装或升级后，根据插件管理器提示重启宿主并刷新客户端，确认 Octopus 入口、版本及日志没有加载错误。配置渠道和分组后，在对话中选择对应分组的 `octopus-g<ID>` 提供方及模型；空分组列表不会注册提供方。
+- 升级前从设置页导出备份，并保留数据库副本。渠道备份可能包含模型 API 密钥，应按凭据保管；余额专用访问令牌存于宿主凭据库，不随备份导出，迁移后需重新填写。
+- 回退时保留旧插件包和升级前备份；卸载插件与删除数据库是不同操作。不要用旧版程序直接覆盖升级后的数据，先确认备份恢复和数据格式兼容。
+
+开发者先执行 `pnpm --dir web install --frozen-lockfile --ignore-scripts`，再运行 `npm run build` 和 `npm run release:check`。仓库宿主及历史回归使用 `npm test`；前端先构建再执行 `pnpm --dir web test`。具体命令见 [构建说明](docs/BUILD.md)，验证范围见 [发布状态](docs/RELEASE-STATUS.md)。
+
 ## 功能概览
 
 - **面板管理界面**：通过左侧栏底部 `sidebar.footer.action` 入口弹出居中悬浮窗（同时兼容 `main` 插槽），包含主页统计、渠道管理、分组路由、模型价格、实时日志、模型监控与设置（含备份导出/导入）页面，采用 Shadow DOM 与 DSH 宿主的样式及 React 版本完全隔离，并自动同步 DSH 主题与语言。
 - **本地持久化**：使用 Node 内置 `node:sqlite`（`DatabaseSync`）将数据存储于 `~/.dsh/octopus/octopus.db`。
-- **原生 LLM 适配**：通过 `ctx.llm.registerAdapter(['octopus'], ...)` 将配置好的分组暴露为 `octopus` 提供方下的可选模型，支持手动指定（Manual）与故障转移（Failover，含成员优先级、冷却、亲和期、健康分衰减、强制优先、重试与多协议转换）。
+- **原生 LLM 适配**：每个分组注册独立的 `octopus-g<ID>` 提供方（`ID` 为分组编号），在 DSH 对话中选择相应分组及模型。支持手动指定（Manual）与故障转移（Failover，含成员优先级、冷却、亲和期、健康分衰减、强制优先、重试与多协议转换）。
 - **Agent 工具**：提供 `octopus_gateway` 工具用于查看分组状态、测活或切换当前活动成员。
 - **渠道余额**：渠道编辑提供独立“余额”页，可填写 `/v1/usage` 等查询接口路径，自动拼接渠道 Base URL（兼容已有完整 URL）、`$.balance` / `$.data.balance` / `$.items[0].balance` 等 JSON 节点，选择已保存且启用的渠道密钥，或手动输入仅用于本次查询的密钥。使用 GET 和 `Authorization: Bearer <key>`，由宿主请求拼接后的上游 URL，复用渠道代理，不受浏览器 CORS 限制；不进行额外 DNS/私网预检或域名确认。URL、节点和密钥选择随渠道保存及备份导出，手动密钥不写入配置。仅手动查询或刷新，失败不当作零，接口原值保留，页面余额四舍五入显示两位小数、不推断币种。
 
@@ -47,7 +59,7 @@
 
 ## 构建与许可证材料
 
-当前版本为独立 DSH 插件 `1.0.0`。上游许可证正文见 [LICENSE](LICENSE)，来源及第三方许可覆盖范围见 [NOTICE](NOTICE.md)。构建、测试命令和源码恢复限制见 [构建说明](docs/BUILD.md)。`npm run build` 可确定性组装当前客户端；遗留压缩代码的完整定制 TypeScript 源码尚未找回，不能将本仓库视为已完成对应源码整理的正式发行材料。
+当前版本为独立 DSH 插件 `1.0.0`。上游 AGPL-3.0 正文见 [LICENSE](LICENSE)，第三方许可及来源边界见 [NOTICE](NOTICE.md)。发行入口 `lib/client-source.js` 由 `web/src/` 中的可维护源码编译，构建材料随包提供；`lib/client-source.provenance.json` 记录源码、产物哈希和精确依赖。旧 `lib/client.js` 与 legacy 拼接输入仅在 Git 中作回归基线，正式安装包排除。详见 [源码来源](docs/SOURCE-PROVENANCE.md)。
 
 ## 源码打包
 
@@ -55,4 +67,4 @@
 
 ## 精简说明
 
-移除了独立 HTTP 服务器端口、账户登录/API Key 鉴权、外部 MySQL/PostgreSQL、CORS、自动更新与 models.dev 后台同步等在 DSH 本地插件场景下冗余的组件。
+移除了独立 HTTP 服务器端口、独立应用的账户登录/API Key 鉴权、外部 MySQL/PostgreSQL、CORS 和应用自动更新等在 DSH 本地插件场景下冗余的组件。模型规格与参考价格保留每日首次启动同步，行为见“模型参数配置”。

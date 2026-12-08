@@ -1,0 +1,5 @@
+minimumReleaseAgeExclude:
+  - '@zumer/snapdom@2.24.10'
+  - '@thesvg/react@3.3.2'
+patchedDependencies:
+  '@hello-pangea/dnd@18.0.1': patches/@hello-pangea__dnd@18.0.1.patch

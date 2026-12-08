@@ -18,6 +18,7 @@ node_modules/
 tmp/
 coverage/
 web/dist/
+web/plugin-dist/
 *.log
 *.jsonl
 *.tgz

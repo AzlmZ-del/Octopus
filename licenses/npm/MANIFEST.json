@@ -1,14 +1,17 @@
 {
  "generatedAt": "2026-12-07",
  "sourceLock": "upstream v0.13.13 checkout: web/pnpm-lock.yaml",
- "method": "download npm tarball, verify pnpm-lock sha512 integrity, read LICENSE/COPYING/NOTICE/UNLICENSE/COPYRIGHT raw via tarfile; for 1 package with no license file in tarball, fetch repo LICENSE at exact version tag; no install, no scripts executed",
+ "method": "download npm tarball, verify pnpm-lock sha512 integrity, read license files without executing package code; supplement absent license files from an exact version tag, npm registry gitHead, or a maintainer-merged license-only commit for matching code; record each source separately",
+ "sourceReviewAt": "2026-12-08",
  "caveat": "Versions come from the upstream lockfile; they are reference material and do not prove the current Octopus/lib/client.js bundle contains these exact packages. See ../../NOTICE.md sections 4-5.",
  "summary": {
   "total": 139,
-  "ok": 137,
-  "failed": 2,
+  "ok": 139,
+  "failed": 0,
   "fromTarball": 136,
-  "fromSourceTag": 1
+  "fromSourceTag": 1,
+  "fromSourceGitHead": 1,
+  "fromMaintainerSupplement": 1
  },
  "packages": [
   {
@@ -1512,16 +1515,33 @@
    "sha256": "1e65cc0ecad743832a891aefdc21e14dd1bafa96d207f8e95481ff08eb2e1f29",
    "integrityVerified": true,
    "packageLicense": "MIT",
-   "files": [],
-   "status": "no-license-file",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1073,
+     "sha256": "872f31f366abf7225ef12fc28320977c6287ed01f6569f40070a48ac890186dd",
+     "fromTarball": false
+    }
+   ],
+   "status": "ok-source-githead",
    "packageName": "@schummar/icu-type-parser",
    "packageVersion": "1.21.5",
-   "sourceAttempt": {
+   "source": {
+    "type": "npm-gitHead",
+    "metadataUrl": "https://registry.npmjs.org/@schummar/icu-type-parser/1.21.5",
     "repository": "https://github.com/schummar/schummar-translate",
+    "gitHead": "de1cde15a76f4f60874dbe9b7c5395ae2d38b610",
+    "commit": "de1cde15a76f4f60874dbe9b7c5395ae2d38b610",
+    "url": "https://github.com/schummar/schummar-translate/blob/de1cde15a76f4f60874dbe9b7c5395ae2d38b610/LICENSE",
+    "packageJsonAtCommit": "packages/icu-type-parser/package.json name=@schummar/icu-type-parser version=0.0.0 license=MIT author=Marco Schumacher; version injected at publish",
+    "evidenceStrength": "high: exact npm version metadata declares MIT and gitHead; root LICENSE at that commit matches saved bytes; no package-level license override",
+    "caveat": "The tarball has no license file; registry gitHead is publisher-supplied provenance, not a reproducible build proof",
+    "verifiedAt": "2026-12-08"
+   },
+   "sourceAttempt": {
     "npmPublished": "2024-11-12T06:44:45Z",
-    "observed": "monorepo path packages/icu-type-parser/package.json has version 0.0.0 (version injected at publish); tags checked: no v1.21.5 (v1.21.0, v1.21.1, v.1.21.2, then v1.22.0); nearest commit de1cde15a76f4f60874dbe9b7c5395ae2d38b610 at 2024-11-12T06:40:37Z; no gitHead in npm package.json; task-25: tarball package.json equals de1cde15 except version; dist/index.d.ts contains export type {GetICUArgs,GetICUArgsOptions}, matching later commit bb611c tree (publish 41 min before that commit)",
-    "evidenceStrength": "medium-high content correspondence, no exact commit/tag: package.json <-> de1cde15 except version; d.ts <-> bb611c; publish precedes bb611c",
-    "conclusion": "内容的对应已核实，候选原文保存为 LICENSE.reference；仍为 no-license-file，不视为精确覆盖"
+    "observed": "No exact version tag and no gitHead inside tarball package.json; exact npm registry version metadata does contain gitHead de1cde15a76f4f60874dbe9b7c5395ae2d38b610",
+    "conclusion": "Full MIT license associated through exact-version registry gitHead; absence of a tag does not invalidate this source"
    },
    "referenceFiles": [
     {
@@ -1534,9 +1554,9 @@
       "repository": "https://github.com/schummar/schummar-translate",
       "commit": "bb611c81666684ddffe8a4ab8a725aa4af909e43",
       "alsoPresentAt": "de1cde15a76f4f60874dbe9b7c5395ae2d38b610",
-      "evidenceStrength": "medium-high: repo LICENSE identical at de1cde15 and bb611c; tarball package.json matches de1cde15 except version; d.ts export {GetICUArgs,GetICUArgsOptions} matches bb611c tree; npm publish 2024-11-12T06:44:45Z precedes bb611c commit 07:25:57Z, so exact publish commit is unprovable"
+      "evidenceStrength": "Historical content comparison: identical LICENSE at de1cde15 and bb611c; exact npm registry version metadata now identifies de1cde15 as gitHead, superseding the prior no-exact-source conclusion"
      },
-     "note": "reference candidate only; not an exact-version license file; package remains no-license-file and is not counted in summary.ok"
+     "note": "Retained historical candidate; identical to LICENSE now verified at the exact npm registry gitHead; not counted as an additional license file"
     }
    ]
   },
@@ -2616,16 +2636,44 @@
    "sha256": "ccc872d7a2dc007cbf9d755f30d56b8d80eabdbe22c44c95a709129bfdc46f01",
    "integrityVerified": true,
    "packageLicense": "MIT",
-   "files": [],
-   "status": "no-license-file",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1093,
+     "sha256": "a79aae0c0f21990d9d963bb3c5a79cdcea9a46f8523ba55c58d7fe776b6ebc84",
+     "fromTarball": false
+    }
+   ],
+   "status": "ok-maintainer-supplement",
    "packageName": "react-remove-scroll-bar",
    "packageVersion": "2.3.8",
-   "sourceAttempt": {
+   "source": {
+    "type": "maintainer-merged-license-supplement",
+    "metadataUrl": "https://registry.npmjs.org/react-remove-scroll-bar/2.3.8",
     "repository": "https://github.com/theKashey/react-remove-scroll-bar",
+    "commit": "8ca9ba5ea52de03308fe8ced94f7b159a44d28ff",
+    "url": "https://github.com/theKashey/react-remove-scroll-bar/blob/8ca9ba5ea52de03308fe8ced94f7b159a44d28ff/LICENSE",
+    "licenseCommit": "7301c160fda44cb8cf2b9fdfde61efad35736196",
+    "baseCommit": "29e9fcd1eecf7d3b77a767941c4a57fe461fc1e4",
+    "pullRequest": "https://github.com/theKashey/react-remove-scroll-bar/pull/76",
+    "mergedBy": "theKashey",
+    "mergedAt": "2025-05-26T00:29:27Z",
+    "comparison": {
+     "repositoryChangedFiles": ["LICENSE"],
+     "tarballVersions": ["2.3.7", "2.3.8"],
+     "sameFiles": 26,
+     "totalFiles": 27,
+     "diffFiles": ["package/package.json"],
+     "packageJsonChanges": "version 2.3.7->2.3.8; react-style-singleton ^2.2.1->^2.2.2"
+    },
+    "evidenceStrength": "high: both npm versions declare MIT; 26/27 tarball files identical, only package metadata differs; upstream maintainer merged PR explicitly supplying the missing MIT text; only LICENSE added relative to v2.3.7 source",
+    "caveat": "Full text was added in 2025, not included in the 2.3.8 tarball; npm registry gitHead b3b1287aad81def2e2ae707274b74531b61ddbaf is not resolvable in the public repository",
+    "verifiedAt": "2026-12-08"
+   },
+   "sourceAttempt": {
     "npmPublished": "2024-12-15T02:08:28Z",
-    "observed": "repo master latest commit 29e9fcd1eecf7d3b77a767941c4a57fe461fc1e4 (v2.3.7, 2024-12-15T01:14:33Z); tags max v2.3.7; branches checked (add-storybook 2.3.4, correct-nested-invocation 2.3.5, improve-scroll-behavior 2.3.4, master 2.3.7); no gitHead in npm package.json; task-25: 26/27 tarball files byte-identical between 2.3.7 and 2.3.8, only package.json differs (version + react-style-singleton range); repo tree at 29e9fcd has no LICENSE/COPYING/NOTICE file",
-    "evidenceStrength": "high code identity with v2.3.7 commit 29e9fcd (26/27 files identical; only package.json differs); but upstream has no license file at all",
-    "conclusion": "README 许可声明摘录保存为 reference；上游无许可全文，仍为 no-license-file，不伪造 MIT 版权行"
+    "observed": "Original tarball and v2.3.7 source tree have MIT declarations but no full license; registry metadata contains an unresolvable gitHead; later maintainer-accepted license-only change supplies the full text for unchanged code",
+    "conclusion": "Use upstream maintainer-merged supplemental MIT text with original 2025 copyright line; do not claim it came from the original tarball or an exact release commit"
    },
    "referenceFiles": [
     {
@@ -2649,7 +2697,7 @@
       "tarball2.3.8Sha256": "ccc872d7a2dc007cbf9d755f30d56b8d80eabdbe22c44c95a709129bfdc46f01",
       "tarball2.3.7Sha256": "5ee31e784254a1a0c80b2a14a569c3dc254af4c75d709a04f79ff409e856df91"
      },
-     "note": "README only declares MIT, no copyright line and no full license text; no license file exists upstream; package remains no-license-file and is not counted in summary.ok"
+     "note": "Historical MIT declaration retained as supporting evidence; full upstream maintainer-merged supplemental text is now saved as LICENSE and counted separately"
     }
    ]
   },

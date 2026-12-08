@@ -4,6 +4,10 @@ src/dsh/*.js.txt -text
 licenses/** -text
 reference/** -text
 LICENSE -text
+web/** -text
+scripts/*.mjs -text
+lib/model-config-ui.js -text
+lib/client-source* -text
 *.png binary
 *.jpg binary
 *.webp binary

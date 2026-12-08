@@ -7,20 +7,34 @@ import { fileURLToPath } from 'node:url';
 import { verifyReleaseMaterials } from '../scripts/verify-release-materials.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-test('saved provenance materials validate while unresolved release conditions remain explicit', () => {
+test('saved provenance materials validate the source-built release entry', () => {
   const result = verifyReleaseMaterials(root);
   assert.equal(result.packages, 139);
-  assert.equal(result.licenseFiles, 154);
-  assert.equal(result.referenceLicenseFiles, 2, 'Candidates must be checked without counting as exact license coverage');
+  assert.equal(result.licenseFiles, 156);
+  assert.equal(result.referenceLicenseFiles, 2, 'Historical references must not count as additional license files');
   assert.equal(result.referenceFiles, 144);
-  assert.deepEqual(result.missing, ['@schummar/icu-type-parser@1.21.5', 'react-remove-scroll-bar@2.3.8']);
-  assert.equal(result.blockers.length, 3);
+  assert.deepEqual(result.missing, []);
+  assert.deepEqual(result.blockers, []);
+  assert.equal(result.releaseClient.entry, 'web/src/dsh/plugin.ts');
+  assert.ok(result.releaseClient.packages > 0);
 });
 
 test('material verification rejects altered, missing and escaping files', t => {
   const temporary = mkdtempSync(join(tmpdir(), 'octopus-materials-'));
   t.after(() => rmSync(temporary, { recursive: true, force: true }));
-  for (const path of ['LICENSE', 'reference', 'licenses']) cpSync(join(root, path), join(temporary, path), { recursive: true });
+  for (const path of ['LICENSE', 'reference', 'licenses', 'package.json', 'lib/client-source.js', 'lib/client-source.provenance.json']) cpSync(join(root, path), join(temporary, path), { recursive: true });
+  const provenance = JSON.parse(readFileSync(join(root, 'lib/client-source.provenance.json'), 'utf8'));
+  for (const { path } of provenance.sources) cpSync(join(root, path), join(temporary, path), { recursive: true });
+  const runtimePath = join(temporary, 'lib/client-source.js');
+  const runtime = readFileSync(runtimePath);
+  writeFileSync(runtimePath, 'modified runtime');
+  assert.throws(() => verifyReleaseMaterials(temporary), /client-source.js/);
+  writeFileSync(runtimePath, runtime);
+  const sourcePath = join(temporary, provenance.sources[0].path);
+  const sourceBytes = readFileSync(sourcePath);
+  writeFileSync(sourcePath, 'modified source');
+  assert.throws(() => verifyReleaseMaterials(temporary), /AssertionError/);
+  writeFileSync(sourcePath, sourceBytes);
   const original = readFileSync(join(temporary, 'LICENSE'));
   writeFileSync(join(temporary, 'LICENSE'), 'modified');
   assert.throws(() => verifyReleaseMaterials(temporary), /LICENSE/);
@@ -32,7 +46,24 @@ test('material verification rejects altered, missing and escaping files', t => {
   writeFileSync(snapshot, JSON.stringify(manifest));
   assert.throws(() => verifyReleaseMaterials(temporary), /escapes repository/);
   writeFileSync(snapshot, source);
-  const notices = JSON.parse(readFileSync(join(temporary, 'licenses/npm/MANIFEST.json'), 'utf8'));
+  const noticesPath = join(temporary, 'licenses/npm/MANIFEST.json');
+  const noticesSource = readFileSync(noticesPath, 'utf8');
+  const notices = JSON.parse(noticesSource);
+  const gitHead = notices.packages.find(pkg => pkg.status === 'ok-source-githead');
+  gitHead.source.gitHead = '0'.repeat(40);
+  writeFileSync(noticesPath, JSON.stringify(notices));
+  assert.throws(() => verifyReleaseMaterials(temporary), /icu-type-parser/);
+  gitHead.source.gitHead = gitHead.source.commit;
+  const supplemental = notices.packages.find(pkg => pkg.status === 'ok-maintainer-supplement');
+  supplemental.source.comparison.repositoryChangedFiles.push('src/index.ts');
+  writeFileSync(noticesPath, JSON.stringify(notices));
+  assert.throws(() => verifyReleaseMaterials(temporary), /Supplement changed source code/);
+  writeFileSync(noticesPath, noticesSource);
+  const supplementalPath = join(temporary, 'licenses/npm', supplemental.slug, supplemental.files[0].path);
+  const supplementalBytes = readFileSync(supplementalPath);
+  writeFileSync(supplementalPath, 'modified license');
+  assert.throws(() => verifyReleaseMaterials(temporary), /LICENSE/);
+  writeFileSync(supplementalPath, supplementalBytes);
   const candidate = notices.packages.find(pkg => pkg.referenceFiles?.length);
   const candidatePath = join(temporary, 'licenses/npm', candidate.slug, candidate.referenceFiles[0].path);
   const candidateBytes = readFileSync(candidatePath);
