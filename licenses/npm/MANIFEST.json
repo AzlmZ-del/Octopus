@@ -1,0 +1,3074 @@
+{
+ "generatedAt": "2026-12-07",
+ "sourceLock": "upstream v0.13.13 checkout: web/pnpm-lock.yaml",
+ "method": "download npm tarball, verify pnpm-lock sha512 integrity, read LICENSE/COPYING/NOTICE/UNLICENSE/COPYRIGHT raw via tarfile; for 1 package with no license file in tarball, fetch repo LICENSE at exact version tag; no install, no scripts executed",
+ "caveat": "Versions come from the upstream lockfile; they are reference material and do not prove the current Octopus/lib/client.js bundle contains these exact packages. See ../../NOTICE.md sections 4-5.",
+ "summary": {
+  "total": 139,
+  "ok": 137,
+  "failed": 2,
+  "fromTarball": 136,
+  "fromSourceTag": 1
+ },
+ "packages": [
+  {
+   "name": "@babel/runtime",
+   "version": "7.29.7",
+   "slug": "@babel/runtime@7.29.7",
+   "tarball": "https://registry.npmjs.org/@babel/runtime/-/runtime-7.29.7.tgz",
+   "lockIntegrity": "sha512-Nq8OhGWiZIZGV6hLHoyAKLLcJihP/xFeBMGJoUrxTX2psI8dCifzLhZISFb+VWS3wFMRDmCGw5R+dOySCqPLhw==",
+   "sha512": "Nq8OhGWiZIZGV6hLHoyAKLLcJihP/xFeBMGJoUrxTX2psI8dCifzLhZISFb+VWS3wFMRDmCGw5R+dOySCqPLhw==",
+   "sha256": "4d7f1bd502a1a64d47625cc738d13284865f0666d2ed01f244de0adf05b69aa5",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1106,
+     "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@babel/runtime",
+   "packageVersion": "7.29.7"
+  },
+  {
+   "name": "@date-fns/tz",
+   "version": "1.5.0",
+   "slug": "@date-fns/tz@1.5.0",
+   "tarball": "https://registry.npmjs.org/@date-fns/tz/-/tz-1.5.0.tgz",
+   "lockIntegrity": "sha512-lwYN/vDPeNRULcepoE/LO2Pgx+7/RV+S9ARfbc9lr2DtGkOD7pAiruHvbR1RX3Qyf6ja47EWJDMsNK5vK08DJg==",
+   "sha512": "lwYN/vDPeNRULcepoE/LO2Pgx+7/RV+S9ARfbc9lr2DtGkOD7pAiruHvbR1RX3Qyf6ja47EWJDMsNK5vK08DJg==",
+   "sha256": "21bd94e11c66522dab4a27ccc9c6284a4b6190dfdcc1491de84b902830dfd041",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE.md",
+     "bytes": 1074,
+     "sha256": "cc7267726f809c066c35c81a17d7525bccf588ecc826b15ca65a15d34106c804"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@date-fns/tz",
+   "packageVersion": "1.5.0"
+  },
+  {
+   "name": "@floating-ui/core",
+   "version": "1.8.0",
+   "slug": "@floating-ui/core@1.8.0",
+   "tarball": "https://registry.npmjs.org/@floating-ui/core/-/core-1.8.0.tgz",
+   "lockIntegrity": "sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ==",
+   "sha512": "0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ==",
+   "sha256": "c86371bdb19948a71591d36f23ec33d2b54e06503bd5c2e00a2dbbfa389622fd",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1089,
+     "sha256": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@floating-ui/core",
+   "packageVersion": "1.8.0"
+  },
+  {
+   "name": "@floating-ui/dom",
+   "version": "1.8.0",
+   "slug": "@floating-ui/dom@1.8.0",
+   "tarball": "https://registry.npmjs.org/@floating-ui/dom/-/dom-1.8.0.tgz",
+   "lockIntegrity": "sha512-yXSrzeHZBTZadLOlfyhCkJHNeLJnHRnRInwdZ40L7ZiaAtrBwoYlsDrX3v5zB1Utk7CLfzcOVnVVWoXEky7Ceg==",
+   "sha512": "yXSrzeHZBTZadLOlfyhCkJHNeLJnHRnRInwdZ40L7ZiaAtrBwoYlsDrX3v5zB1Utk7CLfzcOVnVVWoXEky7Ceg==",
+   "sha256": "b9511cc8fd8898c7c67143ff8dd93a3d427108632c801a546ae72ab1df3cd6a5",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1089,
+     "sha256": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@floating-ui/dom",
+   "packageVersion": "1.8.0"
+  },
+  {
+   "name": "@floating-ui/react-dom",
+   "version": "2.1.9",
+   "slug": "@floating-ui/react-dom@2.1.9",
+   "tarball": "https://registry.npmjs.org/@floating-ui/react-dom/-/react-dom-2.1.9.tgz",
+   "lockIntegrity": "sha512-JDjEFGCpImxDCA7JJKviA0M9+RtmJdj0m/NVU5IMgBK+AmZouAQQ7/+2GLH0GXXY0YMw9oXPB8hKdbPYg5QLYg==",
+   "sha512": "JDjEFGCpImxDCA7JJKviA0M9+RtmJdj0m/NVU5IMgBK+AmZouAQQ7/+2GLH0GXXY0YMw9oXPB8hKdbPYg5QLYg==",
+   "sha256": "c60ae5915affc398222f7c24350069f2e4a3a18dd2ef641bc45ad6e0d4148739",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1089,
+     "sha256": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@floating-ui/react-dom",
+   "packageVersion": "2.1.9"
+  },
+  {
+   "name": "@floating-ui/utils",
+   "version": "0.2.12",
+   "slug": "@floating-ui/utils@0.2.12",
+   "tarball": "https://registry.npmjs.org/@floating-ui/utils/-/utils-0.2.12.tgz",
+   "lockIntegrity": "sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==",
+   "sha512": "HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==",
+   "sha256": "fe0800a3de3d9c819bf63e525bf26080ce692969dda400c715780141a187928f",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1089,
+     "sha256": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@floating-ui/utils",
+   "packageVersion": "0.2.12"
+  },
+  {
+   "name": "@formatjs/fast-memoize",
+   "version": "3.1.7",
+   "slug": "@formatjs/fast-memoize@3.1.7",
+   "tarball": "https://registry.npmjs.org/@formatjs/fast-memoize/-/fast-memoize-3.1.7.tgz",
+   "lockIntegrity": "sha512-zXfhLpvA6T7+efdt9JLbBwZ00tT7NsBMDVnDu8rpHeNNv8KfRZAMo2gkG0k9lK/Nzc//3kJ9pImsfuJxk3KhUA==",
+   "sha512": "zXfhLpvA6T7+efdt9JLbBwZ00tT7NsBMDVnDu8rpHeNNv8KfRZAMo2gkG0k9lK/Nzc//3kJ9pImsfuJxk3KhUA==",
+   "sha256": "c3c1959c517f5ff31774fc90d47a3d8bec6e5eb59e1388bfcb66ef21f6821a02",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE.md",
+     "bytes": 1065,
+     "sha256": "b1cc980e28e9e48f377db191578a9361494ca7117185b69dd66cabaf5b460fb7"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@formatjs/fast-memoize",
+   "packageVersion": "3.1.7"
+  },
+  {
+   "name": "@formatjs/icu-messageformat-parser",
+   "version": "3.5.17",
+   "slug": "@formatjs/icu-messageformat-parser@3.5.17",
+   "tarball": "https://registry.npmjs.org/@formatjs/icu-messageformat-parser/-/icu-messageformat-parser-3.5.17.tgz",
+   "lockIntegrity": "sha512-cN9jhVqT7u0K9tix43fhjoUwL0nazyW6zsNIXs2QdPADr+nurPfYyssUiMqcSCGlPcCiqnYVxgSn7zBSuI+5Bg==",
+   "sha512": "cN9jhVqT7u0K9tix43fhjoUwL0nazyW6zsNIXs2QdPADr+nurPfYyssUiMqcSCGlPcCiqnYVxgSn7zBSuI+5Bg==",
+   "sha256": "5ffe81b543fd1f7f0f666d0cab9c53ca51f91f2bd2f160e09beab8f05d60542b",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE.md",
+     "bytes": 1065,
+     "sha256": "b1cc980e28e9e48f377db191578a9361494ca7117185b69dd66cabaf5b460fb7"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@formatjs/icu-messageformat-parser",
+   "packageVersion": "3.5.17"
+  },
+  {
+   "name": "@formatjs/icu-skeleton-parser",
+   "version": "2.1.11",
+   "slug": "@formatjs/icu-skeleton-parser@2.1.11",
+   "tarball": "https://registry.npmjs.org/@formatjs/icu-skeleton-parser/-/icu-skeleton-parser-2.1.11.tgz",
+   "lockIntegrity": "sha512-j8cUmOJzVgkHuS0QiQ6ga76UIoLOFSAMWhs7aZJztH3aAdCOAE6vpC8KVvFB4cU10ON0y2/5oOVmPJ43s2lTwA==",
+   "sha512": "j8cUmOJzVgkHuS0QiQ6ga76UIoLOFSAMWhs7aZJztH3aAdCOAE6vpC8KVvFB4cU10ON0y2/5oOVmPJ43s2lTwA==",
+   "sha256": "51d3bcc8ddb18defba111290caf23a489d9b27829dd3aa79ec3671d2e0902dba",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE.md",
+     "bytes": 1065,
+     "sha256": "b1cc980e28e9e48f377db191578a9361494ca7117185b69dd66cabaf5b460fb7"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@formatjs/icu-skeleton-parser",
+   "packageVersion": "2.1.11"
+  },
+  {
+   "name": "@hello-pangea/dnd",
+   "version": "18.0.1",
+   "slug": "@hello-pangea/dnd@18.0.1",
+   "tarball": "https://registry.npmjs.org/@hello-pangea/dnd/-/dnd-18.0.1.tgz",
+   "lockIntegrity": "sha512-xojVWG8s/TGrKT1fC8K2tIWeejJYTAeJuj36zM//yEm/ZrnZUSFGS15BpO+jGZT1ybWvyXmeDJwPYb4dhWlbZQ==",
+   "sha512": "xojVWG8s/TGrKT1fC8K2tIWeejJYTAeJuj36zM//yEm/ZrnZUSFGS15BpO+jGZT1ybWvyXmeDJwPYb4dhWlbZQ==",
+   "sha256": "984fc23e5457ce4f7ad57b98434f419aa73866ab1e37ba1992842cfb9eb2cf70",
+   "integrityVerified": true,
+   "packageLicense": "Apache-2.0",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 591,
+     "sha256": "98b597ef51f93f0ff73222e87e4c70a6b732ebcdbf787054d54bb31527df3e13"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@hello-pangea/dnd",
+   "packageVersion": "18.0.1"
+  },
+  {
+   "name": "@radix-ui/number",
+   "version": "1.1.3",
+   "slug": "@radix-ui/number@1.1.3",
+   "tarball": "https://registry.npmjs.org/@radix-ui/number/-/number-1.1.3.tgz",
+   "lockIntegrity": "sha512-Road2bidD0uu/1BGDOWNdPI06g0lIRy6IF9GZcIrDK2KGItfor8IQwQa+yM2ERgHM1MmHxaxpTzk0/Jp42lNfA==",
+   "sha512": "Road2bidD0uu/1BGDOWNdPI06g0lIRy6IF9GZcIrDK2KGItfor8IQwQa+yM2ERgHM1MmHxaxpTzk0/Jp42lNfA==",
+   "sha256": "d671e5fbc4bd5713614cde634b1de6bbb3d8f26836d1ff8633178e74c0566ed6",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/number",
+   "packageVersion": "1.1.3"
+  },
+  {
+   "name": "@radix-ui/primitive",
+   "version": "1.1.7",
+   "slug": "@radix-ui/primitive@1.1.7",
+   "tarball": "https://registry.npmjs.org/@radix-ui/primitive/-/primitive-1.1.7.tgz",
+   "lockIntegrity": "sha512-rqWnm76nYT8HoNNqEjpgJ7Pw/DrBj5iBTrmEPo6HTX5+VJyBNOqTdv4g89G63HuR5g0AaENoAcH7Is5fF2kZ8Q==",
+   "sha512": "rqWnm76nYT8HoNNqEjpgJ7Pw/DrBj5iBTrmEPo6HTX5+VJyBNOqTdv4g89G63HuR5g0AaENoAcH7Is5fF2kZ8Q==",
+   "sha256": "aeb0887b22ceb9445f736d02848b2ae56de9a38e0621e8db2ec5c5ee4baf7930",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/primitive",
+   "packageVersion": "1.1.7"
+  },
+  {
+   "name": "@radix-ui/react-accessible-icon",
+   "version": "1.1.15",
+   "slug": "@radix-ui/react-accessible-icon@1.1.15",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-accessible-icon/-/react-accessible-icon-1.1.15.tgz",
+   "lockIntegrity": "sha512-WTQwcAvQf5sOcuUyi90lKPbhwcvQ+j55cjrSmeaN+L2vKU3DooOvlKw2MDeiJ5IkV5N905KW0/fGojKOBhD11A==",
+   "sha512": "WTQwcAvQf5sOcuUyi90lKPbhwcvQ+j55cjrSmeaN+L2vKU3DooOvlKw2MDeiJ5IkV5N905KW0/fGojKOBhD11A==",
+   "sha256": "ab2c16ae015d6d6e5fbb91aa22374528fdb85748f3a0cd6797c600ab48915ee6",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-accessible-icon",
+   "packageVersion": "1.1.15"
+  },
+  {
+   "name": "@radix-ui/react-accordion",
+   "version": "1.2.20",
+   "slug": "@radix-ui/react-accordion@1.2.20",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-accordion/-/react-accordion-1.2.20.tgz",
+   "lockIntegrity": "sha512-jDhG9FvAEnlhnjrsINbNXcUa4G+L1KqSkJSunkbKEzFRcAb52jvM0PjPxPRvhe1HNc5F5yc0yzzWeeqlH4yBIg==",
+   "sha512": "jDhG9FvAEnlhnjrsINbNXcUa4G+L1KqSkJSunkbKEzFRcAb52jvM0PjPxPRvhe1HNc5F5yc0yzzWeeqlH4yBIg==",
+   "sha256": "77c24a7da646eb301a3b1aaa038a1192df4eb00901a33e3ec5ad744798b9e054",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-accordion",
+   "packageVersion": "1.2.20"
+  },
+  {
+   "name": "@radix-ui/react-alert-dialog",
+   "version": "1.1.23",
+   "slug": "@radix-ui/react-alert-dialog@1.1.23",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-alert-dialog/-/react-alert-dialog-1.1.23.tgz",
+   "lockIntegrity": "sha512-VAYOiQRqj3GPpYJE0I9J+X8Ip05cyVlNdKOFeiGS2Ou1HHGfpl0BxOyZm6nmVDyU+W+NF3/XLzmjHmVGydhwgA==",
+   "sha512": "VAYOiQRqj3GPpYJE0I9J+X8Ip05cyVlNdKOFeiGS2Ou1HHGfpl0BxOyZm6nmVDyU+W+NF3/XLzmjHmVGydhwgA==",
+   "sha256": "e7fb0fcd766fd32d0a457d1e49e571de2150d7586a13db6f89bd9204339cabd6",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-alert-dialog",
+   "packageVersion": "1.1.23"
+  },
+  {
+   "name": "@radix-ui/react-arrow",
+   "version": "1.1.15",
+   "slug": "@radix-ui/react-arrow@1.1.15",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-arrow/-/react-arrow-1.1.15.tgz",
+   "lockIntegrity": "sha512-v4zggRcjadnI+ClKDuijlQEW4tw3NoaeHc/PwpKnLoLLKNUG4InLegkstooLcRIUWCs+8L22dGURCVuFfOKfnA==",
+   "sha512": "v4zggRcjadnI+ClKDuijlQEW4tw3NoaeHc/PwpKnLoLLKNUG4InLegkstooLcRIUWCs+8L22dGURCVuFfOKfnA==",
+   "sha256": "c727584bac33ac1b33f88463a7b9016175bd7b1d063a1c57d75a2258ea884148",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-arrow",
+   "packageVersion": "1.1.15"
+  },
+  {
+   "name": "@radix-ui/react-aspect-ratio",
+   "version": "1.1.15",
+   "slug": "@radix-ui/react-aspect-ratio@1.1.15",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-aspect-ratio/-/react-aspect-ratio-1.1.15.tgz",
+   "lockIntegrity": "sha512-fy+dyVR+90nelK8rqIznFlxzx7uPcGbhxH8Nfr2bHb4UfSe+e3hklOC0luK0hDwVwnRX7xTRySpsrQVeW+/oNQ==",
+   "sha512": "fy+dyVR+90nelK8rqIznFlxzx7uPcGbhxH8Nfr2bHb4UfSe+e3hklOC0luK0hDwVwnRX7xTRySpsrQVeW+/oNQ==",
+   "sha256": "568243d4062961b1c41458ef6719bdbff2391eed4858eba7c550dde43901258f",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-aspect-ratio",
+   "packageVersion": "1.1.15"
+  },
+  {
+   "name": "@radix-ui/react-avatar",
+   "version": "1.2.6",
+   "slug": "@radix-ui/react-avatar@1.2.6",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-avatar/-/react-avatar-1.2.6.tgz",
+   "lockIntegrity": "sha512-4ULOTJ/mqy2hT9GlWa/MFHxHSvH3nJzHnZM1waNsc5Bonv7i70aNenghXmD97S6OJ81ekXONGGt4nT1r0PfEdA==",
+   "sha512": "4ULOTJ/mqy2hT9GlWa/MFHxHSvH3nJzHnZM1waNsc5Bonv7i70aNenghXmD97S6OJ81ekXONGGt4nT1r0PfEdA==",
+   "sha256": "cb3451637dc64fdd96644fb5a1d953905d17e766102263317a5cade4989dc519",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-avatar",
+   "packageVersion": "1.2.6"
+  },
+  {
+   "name": "@radix-ui/react-checkbox",
+   "version": "1.3.11",
+   "slug": "@radix-ui/react-checkbox@1.3.11",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-checkbox/-/react-checkbox-1.3.11.tgz",
+   "lockIntegrity": "sha512-Gnptr9pDDQxD3hgq2dtPbtrp/c2qH1mBwIzw3X/ivrMb2e1t0jMTi606fVEqFPaQR1ggXIVQWKj3P2WW9v7zGQ==",
+   "sha512": "Gnptr9pDDQxD3hgq2dtPbtrp/c2qH1mBwIzw3X/ivrMb2e1t0jMTi606fVEqFPaQR1ggXIVQWKj3P2WW9v7zGQ==",
+   "sha256": "c0e4ca1e410e422ed8e8f2955969716b5c1d40a8b5411d9b164dc2791a7bc4d5",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-checkbox",
+   "packageVersion": "1.3.11"
+  },
+  {
+   "name": "@radix-ui/react-collapsible",
+   "version": "1.1.20",
+   "slug": "@radix-ui/react-collapsible@1.1.20",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-collapsible/-/react-collapsible-1.1.20.tgz",
+   "lockIntegrity": "sha512-mcGesGplBnzN2sbvJETzpCNfSMyPnb29q1GRLU+Ib7bJrpIG2ywmRoh2V5VbA2uNvKikKUlVbAPks7JDjz4A8Q==",
+   "sha512": "mcGesGplBnzN2sbvJETzpCNfSMyPnb29q1GRLU+Ib7bJrpIG2ywmRoh2V5VbA2uNvKikKUlVbAPks7JDjz4A8Q==",
+   "sha256": "596b57f4fae1a9372c50c84c1a93df14668a6d268a462b2047d34af61cbbeccf",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-collapsible",
+   "packageVersion": "1.1.20"
+  },
+  {
+   "name": "@radix-ui/react-collection",
+   "version": "1.1.15",
+   "slug": "@radix-ui/react-collection@1.1.15",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-collection/-/react-collection-1.1.15.tgz",
+   "lockIntegrity": "sha512-9W+B9NPF0NaaPh/1NJd3+KqsnlLqU9H7T2rvww+fp+T/evVXdNAyYcnfRQZFOjkR1ajQp3yORlqnI8soawLvNA==",
+   "sha512": "9W+B9NPF0NaaPh/1NJd3+KqsnlLqU9H7T2rvww+fp+T/evVXdNAyYcnfRQZFOjkR1ajQp3yORlqnI8soawLvNA==",
+   "sha256": "7f500bdd923323dd1072836b6631b396b982636657047c0049d434f6ac7d87bf",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-collection",
+   "packageVersion": "1.1.15"
+  },
+  {
+   "name": "@radix-ui/react-compose-refs",
+   "version": "1.1.5",
+   "slug": "@radix-ui/react-compose-refs@1.1.5",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-compose-refs/-/react-compose-refs-1.1.5.tgz",
+   "lockIntegrity": "sha512-+48PbAAbq3didjJxa+OaWY2ZwgAKsNiRGyeHKszblZMQ+kcpd9pAaT11cMkGEie0vsOi3QdeTE6d5Fe3Gn61kA==",
+   "sha512": "+48PbAAbq3didjJxa+OaWY2ZwgAKsNiRGyeHKszblZMQ+kcpd9pAaT11cMkGEie0vsOi3QdeTE6d5Fe3Gn61kA==",
+   "sha256": "a355b15dc60311aaf0d21e3f503a75b7799950f7ff03dcdc3265ec31d6bb4797",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-compose-refs",
+   "packageVersion": "1.1.5"
+  },
+  {
+   "name": "@radix-ui/react-context",
+   "version": "1.2.2",
+   "slug": "@radix-ui/react-context@1.2.2",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-context/-/react-context-1.2.2.tgz",
+   "lockIntegrity": "sha512-RHCUGwKHDr0hDGg4X7ma4JG4/+12qxw8rkh5QKdDldlCvtja6nUx1Ef/8HVrJze81lEsgLQlqjzjGNHantgnQA==",
+   "sha512": "RHCUGwKHDr0hDGg4X7ma4JG4/+12qxw8rkh5QKdDldlCvtja6nUx1Ef/8HVrJze81lEsgLQlqjzjGNHantgnQA==",
+   "sha256": "756bd1183c8e459586b8c03b9ebae5f04b3572436fb3edc370cdec7713cc97b4",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-context",
+   "packageVersion": "1.2.2"
+  },
+  {
+   "name": "@radix-ui/react-context-menu",
+   "version": "2.3.7",
+   "slug": "@radix-ui/react-context-menu@2.3.7",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-context-menu/-/react-context-menu-2.3.7.tgz",
+   "lockIntegrity": "sha512-CtXP35dxaB5T3zXSd+E3uHe/QpXcpYnZmxp6OaIbfthtfW4wyb77M23BG+bwIJDtsMwEP/YssdsmNyZu7jhWew==",
+   "sha512": "CtXP35dxaB5T3zXSd+E3uHe/QpXcpYnZmxp6OaIbfthtfW4wyb77M23BG+bwIJDtsMwEP/YssdsmNyZu7jhWew==",
+   "sha256": "02e288c524a823a9b8a47050daffdc361b330f7442d3f2a683b9ed0fe617462b",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-context-menu",
+   "packageVersion": "2.3.7"
+  },
+  {
+   "name": "@radix-ui/react-dialog",
+   "version": "1.1.23",
+   "slug": "@radix-ui/react-dialog@1.1.23",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-dialog/-/react-dialog-1.1.23.tgz",
+   "lockIntegrity": "sha512-Ksw4WeROkO4rC9k/onilX/Ao2Cr1ku1unMNH+XSCcP4jSXYu7HDsg9n4ojMjVb22XpYjAQ9qfrFlVbru1vXDUA==",
+   "sha512": "Ksw4WeROkO4rC9k/onilX/Ao2Cr1ku1unMNH+XSCcP4jSXYu7HDsg9n4ojMjVb22XpYjAQ9qfrFlVbru1vXDUA==",
+   "sha256": "fa3f7e8612eecfc7b889266c0a5f640463de7d534cd54c3aac6c644b6a8294d2",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-dialog",
+   "packageVersion": "1.1.23"
+  },
+  {
+   "name": "@radix-ui/react-direction",
+   "version": "1.1.4",
+   "slug": "@radix-ui/react-direction@1.1.4",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-direction/-/react-direction-1.1.4.tgz",
+   "lockIntegrity": "sha512-5pzg4FGQNpExhnhT2zlrP1wZFaYCd1K0nYWoFAdcYoYK868IEigqMX3B3f8yIoRlAhAeDWciLI6ZdCKHF9P4Vg==",
+   "sha512": "5pzg4FGQNpExhnhT2zlrP1wZFaYCd1K0nYWoFAdcYoYK868IEigqMX3B3f8yIoRlAhAeDWciLI6ZdCKHF9P4Vg==",
+   "sha256": "0edc541afcb1d57e7129c153ed2a9c0bd255f6b9921dfdf9583b6d18dc92cff4",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-direction",
+   "packageVersion": "1.1.4"
+  },
+  {
+   "name": "@radix-ui/react-dismissable-layer",
+   "version": "1.1.19",
+   "slug": "@radix-ui/react-dismissable-layer@1.1.19",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-dismissable-layer/-/react-dismissable-layer-1.1.19.tgz",
+   "lockIntegrity": "sha512-8g4pfOL9HoKKLWGiypT+dphVqjFfmcXO5GBnhsG6zI+lxAx/8feQpr+1LSN8Re3hiZ+XkLNS4O9ztK11/LzQ6w==",
+   "sha512": "8g4pfOL9HoKKLWGiypT+dphVqjFfmcXO5GBnhsG6zI+lxAx/8feQpr+1LSN8Re3hiZ+XkLNS4O9ztK11/LzQ6w==",
+   "sha256": "87b2b03c48fdf2770660031d97540d637288552612698d1f7ce3440e7958a0cc",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-dismissable-layer",
+   "packageVersion": "1.1.19"
+  },
+  {
+   "name": "@radix-ui/react-dropdown-menu",
+   "version": "2.1.24",
+   "slug": "@radix-ui/react-dropdown-menu@2.1.24",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-dropdown-menu/-/react-dropdown-menu-2.1.24.tgz",
+   "lockIntegrity": "sha512-geq8l2rJkxvkXsT9RMgtUE3P8pITFpTsvYpbySi1IH4fZEABD/Gp85myayFgxk0ktljGMJnCbeFkyTusvSvv7g==",
+   "sha512": "geq8l2rJkxvkXsT9RMgtUE3P8pITFpTsvYpbySi1IH4fZEABD/Gp85myayFgxk0ktljGMJnCbeFkyTusvSvv7g==",
+   "sha256": "611afe4ccb51032fa5bde4efeb247e466f21cbe6ea749eaa2fb698bed7e6d056",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-dropdown-menu",
+   "packageVersion": "2.1.24"
+  },
+  {
+   "name": "@radix-ui/react-focus-guards",
+   "version": "1.1.6",
+   "slug": "@radix-ui/react-focus-guards@1.1.6",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-focus-guards/-/react-focus-guards-1.1.6.tgz",
+   "lockIntegrity": "sha512-RNOJjfZMTyBM6xYmV3IVGXkPjIhcBAuv48POevAXwrGJhkWZ9p1rFoIS1JFooPuT193AZmRsCPhpoVJxx6OPoQ==",
+   "sha512": "RNOJjfZMTyBM6xYmV3IVGXkPjIhcBAuv48POevAXwrGJhkWZ9p1rFoIS1JFooPuT193AZmRsCPhpoVJxx6OPoQ==",
+   "sha256": "5ab483e86bfce17782977b6b7990b8435991dd320ae0afda09c6f2529ee2d341",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-focus-guards",
+   "packageVersion": "1.1.6"
+  },
+  {
+   "name": "@radix-ui/react-focus-scope",
+   "version": "1.1.16",
+   "slug": "@radix-ui/react-focus-scope@1.1.16",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-focus-scope/-/react-focus-scope-1.1.16.tgz",
+   "lockIntegrity": "sha512-wmRZ2WWLvmt6KHy2rNPOdPUjwq5xOHY02+m+udwJTn0aNIox/rkskAvJTyTLGhPK6KgrUjlJUJpgmx/+wFiFIQ==",
+   "sha512": "wmRZ2WWLvmt6KHy2rNPOdPUjwq5xOHY02+m+udwJTn0aNIox/rkskAvJTyTLGhPK6KgrUjlJUJpgmx/+wFiFIQ==",
+   "sha256": "7e661ca20062722ee1899d243a1ec2b40e453da0977f141f11518dcbfce11c95",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-focus-scope",
+   "packageVersion": "1.1.16"
+  },
+  {
+   "name": "@radix-ui/react-form",
+   "version": "0.1.16",
+   "slug": "@radix-ui/react-form@0.1.16",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-form/-/react-form-0.1.16.tgz",
+   "lockIntegrity": "sha512-Q4TLEn2A7TAypxwmd6R9EwrlXDvkfYSDMrq9/887AXAGh+G1rH+kYJKSTv+Si9Y0JPKTwKYv6PviAJosysNimA==",
+   "sha512": "Q4TLEn2A7TAypxwmd6R9EwrlXDvkfYSDMrq9/887AXAGh+G1rH+kYJKSTv+Si9Y0JPKTwKYv6PviAJosysNimA==",
+   "sha256": "a7979fb8f062b331735c82ddb5df0d861b153e9fd7f6728513be6f7a67f1d5bf",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-form",
+   "packageVersion": "0.1.16"
+  },
+  {
+   "name": "@radix-ui/react-hover-card",
+   "version": "1.1.23",
+   "slug": "@radix-ui/react-hover-card@1.1.23",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-hover-card/-/react-hover-card-1.1.23.tgz",
+   "lockIntegrity": "sha512-H8qONfZd3ltrU3+jHCIgITbWo6e1iTKvP9DHdrvYbX48ooRM5FjEDTn16AMwdfuOGkWdZEhpl3PLL/Wk/AnHDQ==",
+   "sha512": "H8qONfZd3ltrU3+jHCIgITbWo6e1iTKvP9DHdrvYbX48ooRM5FjEDTn16AMwdfuOGkWdZEhpl3PLL/Wk/AnHDQ==",
+   "sha256": "5793c741f9566f0d91d0836ef2db5ea5557b660aba5150d8bed6dadcaecbb5aa",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-hover-card",
+   "packageVersion": "1.1.23"
+  },
+  {
+   "name": "@radix-ui/react-id",
+   "version": "1.1.4",
+   "slug": "@radix-ui/react-id@1.1.4",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-id/-/react-id-1.1.4.tgz",
+   "lockIntegrity": "sha512-TMQp2llA+RYn7JcjnrMnz7wN4pcVttPZnRZo52PLQsoLVKzNlVwUeHmfePgTgRluXFvlD3GD5g5MOVVTJCO0qA==",
+   "sha512": "TMQp2llA+RYn7JcjnrMnz7wN4pcVttPZnRZo52PLQsoLVKzNlVwUeHmfePgTgRluXFvlD3GD5g5MOVVTJCO0qA==",
+   "sha256": "d4a52062e411906b99b152eff6320ae0da6327789a62dccefb0ae58220916570",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-id",
+   "packageVersion": "1.1.4"
+  },
+  {
+   "name": "@radix-ui/react-label",
+   "version": "2.1.15",
+   "slug": "@radix-ui/react-label@2.1.15",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-label/-/react-label-2.1.15.tgz",
+   "lockIntegrity": "sha512-o/rdYEwZTTo5tjknnPeyQFU45kUC4i/XyeDPP+HGyi6XqpOP6Zf5Ya5vh/Yfe9Id5JiuWnnAx2XqIeD3UYZt0g==",
+   "sha512": "o/rdYEwZTTo5tjknnPeyQFU45kUC4i/XyeDPP+HGyi6XqpOP6Zf5Ya5vh/Yfe9Id5JiuWnnAx2XqIeD3UYZt0g==",
+   "sha256": "f09d0718f1063ef7342e0a500e44029f9ec7037de7c2d821f56d783a8e6d0ab6",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-label",
+   "packageVersion": "2.1.15"
+  },
+  {
+   "name": "@radix-ui/react-menu",
+   "version": "2.1.24",
+   "slug": "@radix-ui/react-menu@2.1.24",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-menu/-/react-menu-2.1.24.tgz",
+   "lockIntegrity": "sha512-uW7RVuU6Lp/ZtfeY4b3kL32zccgEWvPv1+cf17ubYzHa9cL8AHokmk36cG/XEiH/smbQvumnieXX9j/e9RqJWA==",
+   "sha512": "uW7RVuU6Lp/ZtfeY4b3kL32zccgEWvPv1+cf17ubYzHa9cL8AHokmk36cG/XEiH/smbQvumnieXX9j/e9RqJWA==",
+   "sha256": "c1888e20d6832c2b9483d99ee9d6dfe238e0db3f8a1b285eb35925cd2097613f",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-menu",
+   "packageVersion": "2.1.24"
+  },
+  {
+   "name": "@radix-ui/react-menubar",
+   "version": "1.1.24",
+   "slug": "@radix-ui/react-menubar@1.1.24",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-menubar/-/react-menubar-1.1.24.tgz",
+   "lockIntegrity": "sha512-eeVs0vf7cuqXaM0qLQCPcufImiJNVBXdJDLu7ZGYl2732UH23Qat/foNGrr6vYV3/DdTsBqASoggUFgH14OcZA==",
+   "sha512": "eeVs0vf7cuqXaM0qLQCPcufImiJNVBXdJDLu7ZGYl2732UH23Qat/foNGrr6vYV3/DdTsBqASoggUFgH14OcZA==",
+   "sha256": "c3f2e8e21d8cbe8f999f666d9ae7bb24d45950abf31c74038e75402aa4eed418",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-menubar",
+   "packageVersion": "1.1.24"
+  },
+  {
+   "name": "@radix-ui/react-navigation-menu",
+   "version": "1.2.22",
+   "slug": "@radix-ui/react-navigation-menu@1.2.22",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-navigation-menu/-/react-navigation-menu-1.2.22.tgz",
+   "lockIntegrity": "sha512-ou7iLEJ+yrhQndkkA4U21XIdS/CS45F4iXIkTZcb6/Ne9EMsOuDudVmCwmDnfFZZ+y1FZqXRNSIgBy+YMvZVZg==",
+   "sha512": "ou7iLEJ+yrhQndkkA4U21XIdS/CS45F4iXIkTZcb6/Ne9EMsOuDudVmCwmDnfFZZ+y1FZqXRNSIgBy+YMvZVZg==",
+   "sha256": "670154f04b932be6e8e15b7165415471a56912178501f126024e0c8381f97237",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-navigation-menu",
+   "packageVersion": "1.2.22"
+  },
+  {
+   "name": "@radix-ui/react-one-time-password-field",
+   "version": "0.1.16",
+   "slug": "@radix-ui/react-one-time-password-field@0.1.16",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-one-time-password-field/-/react-one-time-password-field-0.1.16.tgz",
+   "lockIntegrity": "sha512-Tj9P6ntAJEw52oq/F0AGknXR4XncxEt7XU47O3xJQOiWfLzEy3d9gtgKfvjSzGxzHkfL+VzvxGu2KTFsloJqXw==",
+   "sha512": "Tj9P6ntAJEw52oq/F0AGknXR4XncxEt7XU47O3xJQOiWfLzEy3d9gtgKfvjSzGxzHkfL+VzvxGu2KTFsloJqXw==",
+   "sha256": "4692f7462f463a89b862c72f72aa2570294b41ea60ee80f5c112fd4ab8b80f2b",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-one-time-password-field",
+   "packageVersion": "0.1.16"
+  },
+  {
+   "name": "@radix-ui/react-password-toggle-field",
+   "version": "0.1.11",
+   "slug": "@radix-ui/react-password-toggle-field@0.1.11",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-password-toggle-field/-/react-password-toggle-field-0.1.11.tgz",
+   "lockIntegrity": "sha512-4gvFnmDXu3dgj21CqsufzIameRvlRd4SBqaWhcrlrNhRo0Y5i/49AmRJYe1fdAM3G2VNBbmin4b0D6cdQocwgw==",
+   "sha512": "4gvFnmDXu3dgj21CqsufzIameRvlRd4SBqaWhcrlrNhRo0Y5i/49AmRJYe1fdAM3G2VNBbmin4b0D6cdQocwgw==",
+   "sha256": "2f93a22582a0b8aa9499b92fd52d10e981769ea1b6e54d0b3e3f8d7e9ac45174",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-password-toggle-field",
+   "packageVersion": "0.1.11"
+  },
+  {
+   "name": "@radix-ui/react-popover",
+   "version": "1.1.23",
+   "slug": "@radix-ui/react-popover@1.1.23",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-popover/-/react-popover-1.1.23.tgz",
+   "lockIntegrity": "sha512-mw58MrBlyHWFisTOYignD0vf/3gdcgAR+9of1s9G/38CbFiUwH1nCDkc0AUM9IrXFgN5Ue8n45j9WCgyM1sbiQ==",
+   "sha512": "mw58MrBlyHWFisTOYignD0vf/3gdcgAR+9of1s9G/38CbFiUwH1nCDkc0AUM9IrXFgN5Ue8n45j9WCgyM1sbiQ==",
+   "sha256": "c003d54e1716f00bafc5b7ccd4f3f126ffeded2ada9ae4146c272d1cb463e639",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-popover",
+   "packageVersion": "1.1.23"
+  },
+  {
+   "name": "@radix-ui/react-popper",
+   "version": "1.3.7",
+   "slug": "@radix-ui/react-popper@1.3.7",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-popper/-/react-popper-1.3.7.tgz",
+   "lockIntegrity": "sha512-UsJrrd7w4wuKKTdvd/DNERVlwSlUcyXzjhyDwBk+3aPOsCjOY6ZSbxuw8E6lZTjjfP8Cpd0J8VVkrYUWyGYXyg==",
+   "sha512": "UsJrrd7w4wuKKTdvd/DNERVlwSlUcyXzjhyDwBk+3aPOsCjOY6ZSbxuw8E6lZTjjfP8Cpd0J8VVkrYUWyGYXyg==",
+   "sha256": "d0c45096fbbb78613260f8c3611a6e98719b07305d53e91e77d973672affefb4",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-popper",
+   "packageVersion": "1.3.7"
+  },
+  {
+   "name": "@radix-ui/react-portal",
+   "version": "1.1.17",
+   "slug": "@radix-ui/react-portal@1.1.17",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-portal/-/react-portal-1.1.17.tgz",
+   "lockIntegrity": "sha512-vKQLcWypUnwZVvfV7UkGahH2g6ySe8M8R+zYBwPrv5byZ9QAW6cQVvNKo7GgmD+p8aYb6D9JBuvy8/WhOno2wQ==",
+   "sha512": "vKQLcWypUnwZVvfV7UkGahH2g6ySe8M8R+zYBwPrv5byZ9QAW6cQVvNKo7GgmD+p8aYb6D9JBuvy8/WhOno2wQ==",
+   "sha256": "5a770d26c759ae06eccf2e908fc9582bf1c6b45dc1c7a992f0497da7a06f226d",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-portal",
+   "packageVersion": "1.1.17"
+  },
+  {
+   "name": "@radix-ui/react-presence",
+   "version": "1.1.10",
+   "slug": "@radix-ui/react-presence@1.1.10",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-presence/-/react-presence-1.1.10.tgz",
+   "lockIntegrity": "sha512-3wyzCQ6+ubRA+D4uv9m95JYLXxmOHp05qjrkjeA7uKHHtjpPggQzc6DAb0URl7j67oR0K2foO4ip27TiX037Bw==",
+   "sha512": "3wyzCQ6+ubRA+D4uv9m95JYLXxmOHp05qjrkjeA7uKHHtjpPggQzc6DAb0URl7j67oR0K2foO4ip27TiX037Bw==",
+   "sha256": "53a71dbc834bf932d44b49c9fb0c730f68e1aee195646c815d2832d6aa09e01d",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-presence",
+   "packageVersion": "1.1.10"
+  },
+  {
+   "name": "@radix-ui/react-primitive",
+   "version": "2.1.10",
+   "slug": "@radix-ui/react-primitive@2.1.10",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-primitive/-/react-primitive-2.1.10.tgz",
+   "lockIntegrity": "sha512-MucOnzh6hR5mid6VpkbglRAMYMjKLqRnGBbjXkzjK52fuQDd1qbkx78a5P40mkcnVXJdEVxm26E9OPAiUq7nBg==",
+   "sha512": "MucOnzh6hR5mid6VpkbglRAMYMjKLqRnGBbjXkzjK52fuQDd1qbkx78a5P40mkcnVXJdEVxm26E9OPAiUq7nBg==",
+   "sha256": "0304bedc337d07ae1a630758319104ade8ae00668ca6a8851f37192e7b443c56",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-primitive",
+   "packageVersion": "2.1.10"
+  },
+  {
+   "name": "@radix-ui/react-progress",
+   "version": "1.1.16",
+   "slug": "@radix-ui/react-progress@1.1.16",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-progress/-/react-progress-1.1.16.tgz",
+   "lockIntegrity": "sha512-5XnomAsoZZCY+KNTxbIghpGqPruZvKFNlvcAljVAOdDRDsH4/OZQxhtwo5wdtoDM5R6MhJBb2sPnDuRFep3lzg==",
+   "sha512": "5XnomAsoZZCY+KNTxbIghpGqPruZvKFNlvcAljVAOdDRDsH4/OZQxhtwo5wdtoDM5R6MhJBb2sPnDuRFep3lzg==",
+   "sha256": "d727f8e098db307734769db43c90492f72705e0f9f33ee2869c09c473fb3cbcd",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-progress",
+   "packageVersion": "1.1.16"
+  },
+  {
+   "name": "@radix-ui/react-radio-group",
+   "version": "1.4.7",
+   "slug": "@radix-ui/react-radio-group@1.4.7",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-radio-group/-/react-radio-group-1.4.7.tgz",
+   "lockIntegrity": "sha512-cgYFEkntCxppHZgtSZ+7vh0wbZQ+IC7PPMw8DSnRG27B6kDd32/Zw0OJt7dGDigCoprMuWHjg2PvUn3PYvPFoQ==",
+   "sha512": "cgYFEkntCxppHZgtSZ+7vh0wbZQ+IC7PPMw8DSnRG27B6kDd32/Zw0OJt7dGDigCoprMuWHjg2PvUn3PYvPFoQ==",
+   "sha256": "a4d1bd8384d4176dc7446ad0ace9b31073afdb1151df00c477acfe7f004a9c5d",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-radio-group",
+   "packageVersion": "1.4.7"
+  },
+  {
+   "name": "@radix-ui/react-roving-focus",
+   "version": "1.1.19",
+   "slug": "@radix-ui/react-roving-focus@1.1.19",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-roving-focus/-/react-roving-focus-1.1.19.tgz",
+   "lockIntegrity": "sha512-V9jI6hDjT7l3jsCQD9bLNvDLM3tH/gdbOTp7Tefp3hbbgCGQoK7tUvrWiRlcoBHIZ809ElXwNQwVo0B98LuTXQ==",
+   "sha512": "V9jI6hDjT7l3jsCQD9bLNvDLM3tH/gdbOTp7Tefp3hbbgCGQoK7tUvrWiRlcoBHIZ809ElXwNQwVo0B98LuTXQ==",
+   "sha256": "6d08280f4cd73059949cc4e72fd437232e3446a1eed541d55c52c21d9635cd8c",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-roving-focus",
+   "packageVersion": "1.1.19"
+  },
+  {
+   "name": "@radix-ui/react-scroll-area",
+   "version": "1.2.18",
+   "slug": "@radix-ui/react-scroll-area@1.2.18",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-scroll-area/-/react-scroll-area-1.2.18.tgz",
+   "lockIntegrity": "sha512-Zn5Cd171wxsO3Dfg8HaW6RifTb9CYTKQJHs/G4+LN1GfmJpaQMZQyQxMprVPHpaz7QY4l9BxK2JwQuzHsXC8nA==",
+   "sha512": "Zn5Cd171wxsO3Dfg8HaW6RifTb9CYTKQJHs/G4+LN1GfmJpaQMZQyQxMprVPHpaz7QY4l9BxK2JwQuzHsXC8nA==",
+   "sha256": "8ececd00fa4d18cd2a160e7be15170ae27e67f3a69ed8d5f1819a1ad44a003c4",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-scroll-area",
+   "packageVersion": "1.2.18"
+  },
+  {
+   "name": "@radix-ui/react-select",
+   "version": "2.3.7",
+   "slug": "@radix-ui/react-select@2.3.7",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-select/-/react-select-2.3.7.tgz",
+   "lockIntegrity": "sha512-WFGImkmbzcfxeIwq/+4HvRN0pizBwbwQUED4I13ezQsDdfl38ZntN6TmR8XaSzPBqoCToe8rF75j6NPNDSzhbg==",
+   "sha512": "WFGImkmbzcfxeIwq/+4HvRN0pizBwbwQUED4I13ezQsDdfl38ZntN6TmR8XaSzPBqoCToe8rF75j6NPNDSzhbg==",
+   "sha256": "2b87c7aae9df937564c0134b83c247c7e6393fb3fb40482c401ab8847a347c7b",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-select",
+   "packageVersion": "2.3.7"
+  },
+  {
+   "name": "@radix-ui/react-separator",
+   "version": "1.1.15",
+   "slug": "@radix-ui/react-separator@1.1.15",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-separator/-/react-separator-1.1.15.tgz",
+   "lockIntegrity": "sha512-jOLO4lssEzWpoDu7G+Ze4VjwMRUBt291pnZD0gmalREZipnTX3wadQo7Fy48GCTfe14/YRN6rw/rOJqrE85Wxw==",
+   "sha512": "jOLO4lssEzWpoDu7G+Ze4VjwMRUBt291pnZD0gmalREZipnTX3wadQo7Fy48GCTfe14/YRN6rw/rOJqrE85Wxw==",
+   "sha256": "a787915a3edd57b2d2a450e51eee310d7c8a1ff9572fb0dc182363009ead316b",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-separator",
+   "packageVersion": "1.1.15"
+  },
+  {
+   "name": "@radix-ui/react-slider",
+   "version": "1.4.7",
+   "slug": "@radix-ui/react-slider@1.4.7",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-slider/-/react-slider-1.4.7.tgz",
+   "lockIntegrity": "sha512-mTSLf1GC/C0moWjTbvCM6Qn/gBjvlFt1azuWF2v7MN5C3Zq2U2J2lN3ZEYkpujuOU5Ro7A28wkviSxaKnG0BYg==",
+   "sha512": "mTSLf1GC/C0moWjTbvCM6Qn/gBjvlFt1azuWF2v7MN5C3Zq2U2J2lN3ZEYkpujuOU5Ro7A28wkviSxaKnG0BYg==",
+   "sha256": "7c1132760e3efb600e922d9f03c2717e8c4f653633720aec7bf829192e7b953f",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-slider",
+   "packageVersion": "1.4.7"
+  },
+  {
+   "name": "@radix-ui/react-slot",
+   "version": "1.3.3",
+   "slug": "@radix-ui/react-slot@1.3.3",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-slot/-/react-slot-1.3.3.tgz",
+   "lockIntegrity": "sha512-qx7oqnYbxnK9kYI9m317qmFmEgo6ywqWvbTogdj7cL9p3/yx4M48p7Rnw5z3H890cL/ow/EeWJsuTykeZVXP5Q==",
+   "sha512": "qx7oqnYbxnK9kYI9m317qmFmEgo6ywqWvbTogdj7cL9p3/yx4M48p7Rnw5z3H890cL/ow/EeWJsuTykeZVXP5Q==",
+   "sha256": "43c36a34fb20ae97acbbf332d053b4cebbf34a2bb69e0af929514afd2dbad46f",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-slot",
+   "packageVersion": "1.3.3"
+  },
+  {
+   "name": "@radix-ui/react-switch",
+   "version": "1.3.7",
+   "slug": "@radix-ui/react-switch@1.3.7",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-switch/-/react-switch-1.3.7.tgz",
+   "lockIntegrity": "sha512-48tB/4dn2UVLBCYhTu9AuR63IHl73l/qLbLgxd86noTUor4/K4LFDAcYjK+isP5313qxaFpjPVogE7+Y0/V3Kw==",
+   "sha512": "48tB/4dn2UVLBCYhTu9AuR63IHl73l/qLbLgxd86noTUor4/K4LFDAcYjK+isP5313qxaFpjPVogE7+Y0/V3Kw==",
+   "sha256": "692fce9082de6fcc9268927d681d49e1fcedcaa7da63374a2a4b9dd7fc95d263",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-switch",
+   "packageVersion": "1.3.7"
+  },
+  {
+   "name": "@radix-ui/react-tabs",
+   "version": "1.1.21",
+   "slug": "@radix-ui/react-tabs@1.1.21",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-tabs/-/react-tabs-1.1.21.tgz",
+   "lockIntegrity": "sha512-UKxJlZid7FVtsk/WTxj4i4uSEgj2Au+KBbS7SQyTlzMhhn+86Cz3tISZdTa87bfEfcuvZezf2ZsxD4xuEKtkog==",
+   "sha512": "UKxJlZid7FVtsk/WTxj4i4uSEgj2Au+KBbS7SQyTlzMhhn+86Cz3tISZdTa87bfEfcuvZezf2ZsxD4xuEKtkog==",
+   "sha256": "93dcb4cbff123e8e2377b8af1d60ab082e80602beb2a7ad8d7179ad2939d11ca",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-tabs",
+   "packageVersion": "1.1.21"
+  },
+  {
+   "name": "@radix-ui/react-toast",
+   "version": "1.2.23",
+   "slug": "@radix-ui/react-toast@1.2.23",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-toast/-/react-toast-1.2.23.tgz",
+   "lockIntegrity": "sha512-ofhyAsYaocRGOs/n0XWdUOSVzEAG6BfrMVM8z0c0kLEWY38w/0WuMFPTJP/HVaZPYkMvHZoKIIhNcjbTCBILPg==",
+   "sha512": "ofhyAsYaocRGOs/n0XWdUOSVzEAG6BfrMVM8z0c0kLEWY38w/0WuMFPTJP/HVaZPYkMvHZoKIIhNcjbTCBILPg==",
+   "sha256": "96a14e9a028352709cb1b2ce08ae4e46d56b26af8430adb809c9759e9f559a76",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-toast",
+   "packageVersion": "1.2.23"
+  },
+  {
+   "name": "@radix-ui/react-toggle",
+   "version": "1.1.18",
+   "slug": "@radix-ui/react-toggle@1.1.18",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-toggle/-/react-toggle-1.1.18.tgz",
+   "lockIntegrity": "sha512-7lonPlKfSacd20GlOBx2ltuVKz9oqWYZz+oMQyOltw6t1y2nyftj2ZmwwUHYn49kqfDWcp8dNZm5NgV+5Z+mug==",
+   "sha512": "7lonPlKfSacd20GlOBx2ltuVKz9oqWYZz+oMQyOltw6t1y2nyftj2ZmwwUHYn49kqfDWcp8dNZm5NgV+5Z+mug==",
+   "sha256": "35e40b38e5cb28a0c7ff9fa0a4c828e8122ef9ecc180fa2451f7fb6f6898bd78",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-toggle",
+   "packageVersion": "1.1.18"
+  },
+  {
+   "name": "@radix-ui/react-toggle-group",
+   "version": "1.1.19",
+   "slug": "@radix-ui/react-toggle-group@1.1.19",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-toggle-group/-/react-toggle-group-1.1.19.tgz",
+   "lockIntegrity": "sha512-OtnwuSVjd1Ofi+AdnvhsjQdyuhCDwYs1w9RyB5BN/OavXOVQo42SYqQjwUnbPnaiPFBpQ9aX70dWeee+v2oBLA==",
+   "sha512": "OtnwuSVjd1Ofi+AdnvhsjQdyuhCDwYs1w9RyB5BN/OavXOVQo42SYqQjwUnbPnaiPFBpQ9aX70dWeee+v2oBLA==",
+   "sha256": "516c602305f44995fa801644affa0d545aafe08056a03e3ce110aa4b41ad7091",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-toggle-group",
+   "packageVersion": "1.1.19"
+  },
+  {
+   "name": "@radix-ui/react-toolbar",
+   "version": "1.1.19",
+   "slug": "@radix-ui/react-toolbar@1.1.19",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-toolbar/-/react-toolbar-1.1.19.tgz",
+   "lockIntegrity": "sha512-Ph0IvtYw4VB12ZnZg+YtrGs8yJQsnizwo/zu0R4Y/nWugtJzA7Pg1eWeuDR9+LSqn+xjamss+UOSOJJJ4gx8jw==",
+   "sha512": "Ph0IvtYw4VB12ZnZg+YtrGs8yJQsnizwo/zu0R4Y/nWugtJzA7Pg1eWeuDR9+LSqn+xjamss+UOSOJJJ4gx8jw==",
+   "sha256": "e998b793b8c6100e814712d0a0cc8daba9e8a53e024c3b2e729027f75002cac0",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-toolbar",
+   "packageVersion": "1.1.19"
+  },
+  {
+   "name": "@radix-ui/react-tooltip",
+   "version": "1.2.16",
+   "slug": "@radix-ui/react-tooltip@1.2.16",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-tooltip/-/react-tooltip-1.2.16.tgz",
+   "lockIntegrity": "sha512-6EamKFRRnlpdadndbZ6LMwycfwkwPte1B42hs6QA0gYhjaOKqW4PZ4pjaW9UrlDX5eVt/OjncE7BFTPL5nmZhg==",
+   "sha512": "6EamKFRRnlpdadndbZ6LMwycfwkwPte1B42hs6QA0gYhjaOKqW4PZ4pjaW9UrlDX5eVt/OjncE7BFTPL5nmZhg==",
+   "sha256": "694f4194eaa0631f12335328f614163705b591e76dcb90f1dcdbe3ba9cb455e0",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-tooltip",
+   "packageVersion": "1.2.16"
+  },
+  {
+   "name": "@radix-ui/react-use-callback-ref",
+   "version": "1.1.4",
+   "slug": "@radix-ui/react-use-callback-ref@1.1.4",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-use-callback-ref/-/react-use-callback-ref-1.1.4.tgz",
+   "lockIntegrity": "sha512-R6OUY2e2fA6Yn6s+VSx5KBV6Nx8LQEhu+cz7LCej18rQ1HLyg9PSC9jP/ZNx0o6FAIK9c0F1kHylzSxKsdlkrQ==",
+   "sha512": "R6OUY2e2fA6Yn6s+VSx5KBV6Nx8LQEhu+cz7LCej18rQ1HLyg9PSC9jP/ZNx0o6FAIK9c0F1kHylzSxKsdlkrQ==",
+   "sha256": "2b8287f7ca3f54df491a63a9e9a2e7070f289c4979056f1dab96a30188eadb35",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-use-callback-ref",
+   "packageVersion": "1.1.4"
+  },
+  {
+   "name": "@radix-ui/react-use-controllable-state",
+   "version": "1.2.6",
+   "slug": "@radix-ui/react-use-controllable-state@1.2.6",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-use-controllable-state/-/react-use-controllable-state-1.2.6.tgz",
+   "lockIntegrity": "sha512-uEQJGT97ZA/TgP/Hydw47lHu+/vQj6z/0jA+WeTbK1o9Rx45GImjpD0tc3W5ad3D6XTSR6e1yEO0FvGq6WQfVQ==",
+   "sha512": "uEQJGT97ZA/TgP/Hydw47lHu+/vQj6z/0jA+WeTbK1o9Rx45GImjpD0tc3W5ad3D6XTSR6e1yEO0FvGq6WQfVQ==",
+   "sha256": "75c4ccec673739cb505d8791516d4343c0fb5690500c7774c74029276c05528d",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-use-controllable-state",
+   "packageVersion": "1.2.6"
+  },
+  {
+   "name": "@radix-ui/react-use-effect-event",
+   "version": "0.0.5",
+   "slug": "@radix-ui/react-use-effect-event@0.0.5",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-use-effect-event/-/react-use-effect-event-0.0.5.tgz",
+   "lockIntegrity": "sha512-7cshFL8HGS/7HEiHH+9kL9HBwp2sa9yX18Knwek6KYWmXwM7pegMgta2AXMQKI+rq3JnfSj9x8wYqFMTdG1Jgg==",
+   "sha512": "7cshFL8HGS/7HEiHH+9kL9HBwp2sa9yX18Knwek6KYWmXwM7pegMgta2AXMQKI+rq3JnfSj9x8wYqFMTdG1Jgg==",
+   "sha256": "0add7f5ca8c7127902b93cfc2277e3c27d9f33bb9cf9a381741fdde361415eb2",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-use-effect-event",
+   "packageVersion": "0.0.5"
+  },
+  {
+   "name": "@radix-ui/react-use-escape-keydown",
+   "version": "1.1.5",
+   "slug": "@radix-ui/react-use-escape-keydown@1.1.5",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-use-escape-keydown/-/react-use-escape-keydown-1.1.5.tgz",
+   "lockIntegrity": "sha512-ge3ipobwSXTj4JyVtswQ7qZj0ZHdtbGuOno/LrgAAeSxtsJ6Vs4Gz5IkPH2bmqpjcLUFoqGhA/mueuIf63UXlA==",
+   "sha512": "ge3ipobwSXTj4JyVtswQ7qZj0ZHdtbGuOno/LrgAAeSxtsJ6Vs4Gz5IkPH2bmqpjcLUFoqGhA/mueuIf63UXlA==",
+   "sha256": "7b3dab6e7b74414fbe337176c3ecbdbbec6d7901018add05eb30c92d7fece907",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-use-escape-keydown",
+   "packageVersion": "1.1.5"
+  },
+  {
+   "name": "@radix-ui/react-use-is-hydrated",
+   "version": "0.1.3",
+   "slug": "@radix-ui/react-use-is-hydrated@0.1.3",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-use-is-hydrated/-/react-use-is-hydrated-0.1.3.tgz",
+   "lockIntegrity": "sha512-umO/aJ+82CpOnhDZUTbILCQf7kU/g0iv+oGs/Q8jw7IkhWBzaEP4sA268PhFAJTFetbwp3ICc6ktpI4TqtxcIw==",
+   "sha512": "umO/aJ+82CpOnhDZUTbILCQf7kU/g0iv+oGs/Q8jw7IkhWBzaEP4sA268PhFAJTFetbwp3ICc6ktpI4TqtxcIw==",
+   "sha256": "cc309145b7f5ff83c68f0282bc0cb15df7bb32877d46b9f46b0a7120854e677f",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-use-is-hydrated",
+   "packageVersion": "0.1.3"
+  },
+  {
+   "name": "@radix-ui/react-use-layout-effect",
+   "version": "1.1.4",
+   "slug": "@radix-ui/react-use-layout-effect@1.1.4",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-use-layout-effect/-/react-use-layout-effect-1.1.4.tgz",
+   "lockIntegrity": "sha512-K20DkRkUwDnxEYMBPcg3Y6voLkEy5p5QQmszZgLngKKiC7dzBR/aEuK3w1qlx2JWDUNH6FluahYdgR3BP+QbYw==",
+   "sha512": "K20DkRkUwDnxEYMBPcg3Y6voLkEy5p5QQmszZgLngKKiC7dzBR/aEuK3w1qlx2JWDUNH6FluahYdgR3BP+QbYw==",
+   "sha256": "7bc22fe5fb82a07133c61b640d50a9a3553b0da16ae8e6458c19053206563ed9",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-use-layout-effect",
+   "packageVersion": "1.1.4"
+  },
+  {
+   "name": "@radix-ui/react-use-previous",
+   "version": "1.1.4",
+   "slug": "@radix-ui/react-use-previous@1.1.4",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-use-previous/-/react-use-previous-1.1.4.tgz",
+   "lockIntegrity": "sha512-XoSLhbRbqxFtgJoi2fNHA3C6pDlY34x508vUpUGoFZfvePfHXHbE1lC4FYFMnJWgiCRroSTw6fOsXQoVS9RwZg==",
+   "sha512": "XoSLhbRbqxFtgJoi2fNHA3C6pDlY34x508vUpUGoFZfvePfHXHbE1lC4FYFMnJWgiCRroSTw6fOsXQoVS9RwZg==",
+   "sha256": "893e6ce4eba1249d3bd6f308f1b350c4a572c60077b498e2d92144436cd90f98",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-use-previous",
+   "packageVersion": "1.1.4"
+  },
+  {
+   "name": "@radix-ui/react-use-rect",
+   "version": "1.1.4",
+   "slug": "@radix-ui/react-use-rect@1.1.4",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-use-rect/-/react-use-rect-1.1.4.tgz",
+   "lockIntegrity": "sha512-cSOCh6JlkmfjLyNcLiu2nB4v+nm+dkZ+Q5KHWk/soo4U7ZLiEQFKHK9/YmtBHjfCEaU43IBKQOc4/uJmCaiCTQ==",
+   "sha512": "cSOCh6JlkmfjLyNcLiu2nB4v+nm+dkZ+Q5KHWk/soo4U7ZLiEQFKHK9/YmtBHjfCEaU43IBKQOc4/uJmCaiCTQ==",
+   "sha256": "cf7caba094c925dd58b7a175070682066a3d59b2c42b9fbc6d6baad3bbd234d9",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-use-rect",
+   "packageVersion": "1.1.4"
+  },
+  {
+   "name": "@radix-ui/react-use-size",
+   "version": "1.1.4",
+   "slug": "@radix-ui/react-use-size@1.1.4",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-use-size/-/react-use-size-1.1.4.tgz",
+   "lockIntegrity": "sha512-D3anSY15EJoxrihpsXI6SMrmmonnQtR2ni7arO+Lfdg3O95b9hNXxONk8jA5C8ANdF/h5HMAxejgs8PWJ6rlhw==",
+   "sha512": "D3anSY15EJoxrihpsXI6SMrmmonnQtR2ni7arO+Lfdg3O95b9hNXxONk8jA5C8ANdF/h5HMAxejgs8PWJ6rlhw==",
+   "sha256": "51cdbce85969ecd9ba13c9c6df83affb8bcb181db2b8f57f5b0ebff4c7fb0631",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-use-size",
+   "packageVersion": "1.1.4"
+  },
+  {
+   "name": "@radix-ui/react-visually-hidden",
+   "version": "1.2.11",
+   "slug": "@radix-ui/react-visually-hidden@1.2.11",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-visually-hidden/-/react-visually-hidden-1.2.11.tgz",
+   "lockIntegrity": "sha512-NFS86RYYZb4/exihaESBGOpMJFz8MGLAfu3mOBSGByVnVPC9JPASfYubxd/8KbkQK0sYAv8lVQDEQukDX/qXvQ==",
+   "sha512": "NFS86RYYZb4/exihaESBGOpMJFz8MGLAfu3mOBSGByVnVPC9JPASfYubxd/8KbkQK0sYAv8lVQDEQukDX/qXvQ==",
+   "sha256": "aa663962d91c68d6855e89accb861c7240f15f26de974d6dc4af1c61188168e5",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/react-visually-hidden",
+   "packageVersion": "1.2.11"
+  },
+  {
+   "name": "@radix-ui/rect",
+   "version": "1.1.3",
+   "slug": "@radix-ui/rect@1.1.3",
+   "tarball": "https://registry.npmjs.org/@radix-ui/rect/-/rect-1.1.3.tgz",
+   "lockIntegrity": "sha512-JtyZR+mqgBibTo8xea3B6ZRmzZiM/YeVBtUkas6zMuXjAlfIFIW2FgqeM9eLyvEaYX66vr6DJMK+4U6LV0KhNw==",
+   "sha512": "JtyZR+mqgBibTo8xea3B6ZRmzZiM/YeVBtUkas6zMuXjAlfIFIW2FgqeM9eLyvEaYX66vr6DJMK+4U6LV0KhNw==",
+   "sha256": "0dfd24afe3d0faf68408774f8c77d52a83d1188dbb38f082ddac12cce5c28953",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@radix-ui/rect",
+   "packageVersion": "1.1.3"
+  },
+  {
+   "name": "@reduxjs/toolkit",
+   "version": "2.12.0",
+   "slug": "@reduxjs/toolkit@2.12.0",
+   "tarball": "https://registry.npmjs.org/@reduxjs/toolkit/-/toolkit-2.12.0.tgz",
+   "lockIntegrity": "sha512-KiT+RzZbp6mQET+Mg+h2c97+9j1sNflUxQkIHI7Yuzf6Peu+OYpmkn6nbHWmLLWj+1ZODUJFwGZ7gx3L9R9EOw==",
+   "sha512": "KiT+RzZbp6mQET+Mg+h2c97+9j1sNflUxQkIHI7Yuzf6Peu+OYpmkn6nbHWmLLWj+1ZODUJFwGZ7gx3L9R9EOw==",
+   "sha256": "8cd62ba6cf128a4c7f13c304625ee8a3cadd9383f8e0c97e081dfa0d72718d68",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1069,
+     "sha256": "49784961ec6c4941437b7a2c54d8977d0528076a9e7c73dd40f7d0942b8f106d"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@reduxjs/toolkit",
+   "packageVersion": "2.12.0"
+  },
+  {
+   "name": "@schummar/icu-type-parser",
+   "version": "1.21.5",
+   "slug": "@schummar/icu-type-parser@1.21.5",
+   "tarball": "https://registry.npmjs.org/@schummar/icu-type-parser/-/icu-type-parser-1.21.5.tgz",
+   "lockIntegrity": "sha512-bXHSaW5jRTmke9Vd0h5P7BtWZG9Znqb8gSDxZnxaGSJnGwPLDPfS+3g0BKzeWqzgZPsIVZkM7m2tbo18cm5HBw==",
+   "sha512": "bXHSaW5jRTmke9Vd0h5P7BtWZG9Znqb8gSDxZnxaGSJnGwPLDPfS+3g0BKzeWqzgZPsIVZkM7m2tbo18cm5HBw==",
+   "sha256": "1e65cc0ecad743832a891aefdc21e14dd1bafa96d207f8e95481ff08eb2e1f29",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [],
+   "status": "no-license-file",
+   "packageName": "@schummar/icu-type-parser",
+   "packageVersion": "1.21.5",
+   "sourceAttempt": {
+    "repository": "https://github.com/schummar/schummar-translate",
+    "npmPublished": "2024-11-12T06:44:45Z",
+    "observed": "monorepo path packages/icu-type-parser/package.json has version 0.0.0 (version injected at publish); tags checked: no v1.21.5 (v1.21.0, v1.21.1, v.1.21.2, then v1.22.0); nearest commit de1cde15a76f4f60874dbe9b7c5395ae2d38b610 at 2024-11-12T06:40:37Z; no gitHead in npm package.json; task-25: tarball package.json equals de1cde15 except version; dist/index.d.ts contains export type {GetICUArgs,GetICUArgsOptions}, matching later commit bb611c tree (publish 41 min before that commit)",
+    "evidenceStrength": "medium-high content correspondence, no exact commit/tag: package.json <-> de1cde15 except version; d.ts <-> bb611c; publish precedes bb611c",
+    "conclusion": "内容的对应已核实，候选原文保存为 LICENSE.reference；仍为 no-license-file，不视为精确覆盖"
+   },
+   "referenceFiles": [
+    {
+     "path": "LICENSE.reference",
+     "bytes": 1073,
+     "sha256": "872f31f366abf7225ef12fc28320977c6287ed01f6569f40070a48ac890186dd",
+     "kind": "license-text-candidate-not-exact",
+     "source": {
+      "url": "https://raw.githubusercontent.com/schummar/schummar-translate/bb611c81666684ddffe8a4ab8a725aa4af909e43/LICENSE",
+      "repository": "https://github.com/schummar/schummar-translate",
+      "commit": "bb611c81666684ddffe8a4ab8a725aa4af909e43",
+      "alsoPresentAt": "de1cde15a76f4f60874dbe9b7c5395ae2d38b610",
+      "evidenceStrength": "medium-high: repo LICENSE identical at de1cde15 and bb611c; tarball package.json matches de1cde15 except version; d.ts export {GetICUArgs,GetICUArgsOptions} matches bb611c tree; npm publish 2024-11-12T06:44:45Z precedes bb611c commit 07:25:57Z, so exact publish commit is unprovable"
+     },
+     "note": "reference candidate only; not an exact-version license file; package remains no-license-file and is not counted in summary.ok"
+    }
+   ]
+  },
+  {
+   "name": "@standard-schema/spec",
+   "version": "1.1.0",
+   "slug": "@standard-schema/spec@1.1.0",
+   "tarball": "https://registry.npmjs.org/@standard-schema/spec/-/spec-1.1.0.tgz",
+   "lockIntegrity": "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==",
+   "sha512": "l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==",
+   "sha256": "a7cb7268be280ab518d450f8c3b07c86f23417225c0ab53691ed59b3067cceaf",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1071,
+     "sha256": "653b779005a3a4d64a7288c940f7b9a0e8f0b1e0375f6aa6af9473caf131e564"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@standard-schema/spec",
+   "packageVersion": "1.1.0"
+  },
+  {
+   "name": "@standard-schema/utils",
+   "version": "0.3.0",
+   "slug": "@standard-schema/utils@0.3.0",
+   "tarball": "https://registry.npmjs.org/@standard-schema/utils/-/utils-0.3.0.tgz",
+   "lockIntegrity": "sha512-e7Mew686owMaPJVNNLs55PUvgz371nKgwsc4vxE49zsODpJEnxgxRo2y/OKrqueavXgZNMDVj3DdHFlaSAeU8g==",
+   "sha512": "e7Mew686owMaPJVNNLs55PUvgz371nKgwsc4vxE49zsODpJEnxgxRo2y/OKrqueavXgZNMDVj3DdHFlaSAeU8g==",
+   "sha256": "b3dc5850b2debe2ef2eda131c6aa0e5c2528cb766130e144d72343298abe4adc",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1069,
+     "sha256": "9cf2166507311f427e083ef7671da566949391cb745789abcff8bd43ac26d1f1"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@standard-schema/utils",
+   "packageVersion": "0.3.0"
+  },
+  {
+   "name": "@tanstack/query-core",
+   "version": "5.102.8",
+   "slug": "@tanstack/query-core@5.102.8",
+   "tarball": "https://registry.npmjs.org/@tanstack/query-core/-/query-core-5.102.8.tgz",
+   "lockIntegrity": "sha512-ZNjkJ33CqvPNec/6lZBnHqLc3EVGPZ9ySLhYahU9TcuRFdmwXewuj0c4hwSWcGHqEUwcSrKeZ+oGcvPBqXcQcg==",
+   "sha512": "ZNjkJ33CqvPNec/6lZBnHqLc3EVGPZ9ySLhYahU9TcuRFdmwXewuj0c4hwSWcGHqEUwcSrKeZ+oGcvPBqXcQcg==",
+   "sha256": "bed96a959b15a8a105648d55a9f04aac27b82007e26e04d02ff6650b5b6ead80",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1079,
+     "sha256": "a405ee70c632bb938acb7ac5f210e814409b3760ea9d2329d8ed8ffcfd11a0e7"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@tanstack/query-core",
+   "packageVersion": "5.102.8"
+  },
+  {
+   "name": "@tanstack/react-query",
+   "version": "5.102.8",
+   "slug": "@tanstack/react-query@5.102.8",
+   "tarball": "https://registry.npmjs.org/@tanstack/react-query/-/react-query-5.102.8.tgz",
+   "lockIntegrity": "sha512-TYBea4OuXWD7MhaSHq069TWbFe7rcwWN6kzT7JF0OKi1K6c1gTv2IzD6A6ExJsCMozdkqBWeuIUZmu4KQg0O5A==",
+   "sha512": "TYBea4OuXWD7MhaSHq069TWbFe7rcwWN6kzT7JF0OKi1K6c1gTv2IzD6A6ExJsCMozdkqBWeuIUZmu4KQg0O5A==",
+   "sha256": "885a94ab724af465ce463c2100669d5229b0a4227c306fe2a9e9e7314fc9a587",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1079,
+     "sha256": "a405ee70c632bb938acb7ac5f210e814409b3760ea9d2329d8ed8ffcfd11a0e7"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@tanstack/react-query",
+   "packageVersion": "5.102.8"
+  },
+  {
+   "name": "@tanstack/react-virtual",
+   "version": "3.14.10",
+   "slug": "@tanstack/react-virtual@3.14.10",
+   "tarball": "https://registry.npmjs.org/@tanstack/react-virtual/-/react-virtual-3.14.10.tgz",
+   "lockIntegrity": "sha512-SRyoUbdFMRHuYXMijV5H4ZarQWpXkj3iANq8OFre+pybeVap8ZJjZ3Nz9bVjx4d8PfobVUQUdKyyyHYk3E+djw==",
+   "sha512": "SRyoUbdFMRHuYXMijV5H4ZarQWpXkj3iANq8OFre+pybeVap8ZJjZ3Nz9bVjx4d8PfobVUQUdKyyyHYk3E+djw==",
+   "sha256": "87b7c3fbb93fe5454659fb3a932c34d14f2aed248024d716091b1dfba784af67",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1079,
+     "sha256": "a405ee70c632bb938acb7ac5f210e814409b3760ea9d2329d8ed8ffcfd11a0e7"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@tanstack/react-virtual",
+   "packageVersion": "3.14.10"
+  },
+  {
+   "name": "@tanstack/virtual-core",
+   "version": "3.17.8",
+   "slug": "@tanstack/virtual-core@3.17.8",
+   "tarball": "https://registry.npmjs.org/@tanstack/virtual-core/-/virtual-core-3.17.8.tgz",
+   "lockIntegrity": "sha512-BfEvehNpOT75r5Ksc5xW6NZuXujTfb7nlSEyVu4XHG3gdxNg1KqXruWbDewXOUaUYIo4oRbSfkjIajz4MAT8tA==",
+   "sha512": "BfEvehNpOT75r5Ksc5xW6NZuXujTfb7nlSEyVu4XHG3gdxNg1KqXruWbDewXOUaUYIo4oRbSfkjIajz4MAT8tA==",
+   "sha256": "dc03caca5b27753fe820c496ec6f7c2761aa45f0727256fe4c354a28da712911",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1079,
+     "sha256": "a405ee70c632bb938acb7ac5f210e814409b3760ea9d2329d8ed8ffcfd11a0e7"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@tanstack/virtual-core",
+   "packageVersion": "3.17.8"
+  },
+  {
+   "name": "@thesvg/react",
+   "version": "3.3.2",
+   "slug": "@thesvg/react@3.3.2",
+   "tarball": "https://registry.npmjs.org/@thesvg/react/-/react-3.3.2.tgz",
+   "lockIntegrity": "sha512-1pccJgkFbyE0b7BG1RXQgHQuTpeeW0jeqSZfkjyEQKfyJ39pur5TsOLTDibelK3mWFSXdzUiqiKZNuh1evWxsQ==",
+   "sha512": "1pccJgkFbyE0b7BG1RXQgHQuTpeeW0jeqSZfkjyEQKfyJ39pur5TsOLTDibelK3mWFSXdzUiqiKZNuh1evWxsQ==",
+   "sha256": "d7aeedaeda2f535b00c147fbf09174655075e833a93fddbadbf984e4abc822e7",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "dist/unlicense.cjs",
+     "bytes": 2313,
+     "sha256": "70bafa0848ed9e38e805311ba6ababbed85ed4b10bb81fe60436f0cb1f1997ae"
+    },
+    {
+     "path": "dist/unlicense.js",
+     "bytes": 2251,
+     "sha256": "265be5210c5a3e9fc8c0e563184a3067e032eec617699d512ae777714bb88813"
+    },
+    {
+     "path": "dist/unlicense.d.ts",
+     "bytes": 484,
+     "sha256": "0b2af3157fc0d3dfa2a4e59d9fdd9b7518026be61a681266eeebc071d507997e"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@thesvg/react",
+   "packageVersion": "3.3.2"
+  },
+  {
+   "name": "@uidotdev/usehooks",
+   "version": "2.4.1",
+   "slug": "@uidotdev/usehooks@2.4.1",
+   "tarball": "https://registry.npmjs.org/@uidotdev/usehooks/-/usehooks-2.4.1.tgz",
+   "lockIntegrity": "sha512-1I+RwWyS+kdv3Mv0Vmc+p0dPYH0DTRAo04HLyXReYBL9AeseDWUJyi4THuksBJcu9F0Pih69Ak150VDnqbVnXg==",
+   "sha512": "1I+RwWyS+kdv3Mv0Vmc+p0dPYH0DTRAo04HLyXReYBL9AeseDWUJyi4THuksBJcu9F0Pih69Ak150VDnqbVnXg==",
+   "sha256": "2bdbc89718aa2ea24a66b0c0b557fc7caa6a307e097aa24ff7da9bd2d7d0735b",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "f2c5daa0e32eec6ba21fe630b2089d66d075cd8e4d8013a3f6c5331946962808"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@uidotdev/usehooks",
+   "packageVersion": "2.4.1"
+  },
+  {
+   "name": "@uiw/react-json-view",
+   "version": "2.0.0-alpha.43",
+   "slug": "@uiw/react-json-view@2.0.0-alpha.43",
+   "tarball": "https://registry.npmjs.org/@uiw/react-json-view/-/react-json-view-2.0.0-alpha.43.tgz",
+   "lockIntegrity": "sha512-PMj+6xRDCPbVGccfLUDhx7yGrmVBSeFx3py6bqDds4QIYScXo9GEgtTbWXn3gXpoehsmOu//6dveYTf872wu3Q==",
+   "sha512": "PMj+6xRDCPbVGccfLUDhx7yGrmVBSeFx3py6bqDds4QIYScXo9GEgtTbWXn3gXpoehsmOu//6dveYTf872wu3Q==",
+   "sha256": "583fd62225d402f7fe7cd2df589098db8dd8f5804c13ff6815b26f94ae5cb464",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1062,
+     "sha256": "d6c29a4acc00299dddc5ffb5d07a6480c1ddcc73adf3ade50743988b13c43808",
+     "fromTarball": false
+    }
+   ],
+   "status": "ok-source-tag",
+   "packageName": "@uiw/react-json-view",
+   "packageVersion": "2.0.0-alpha.43",
+   "source": {
+    "type": "git-tag",
+    "repository": "https://github.com/uiwjs/react-json-view",
+    "tag": "v2.0.0-alpha.43",
+    "tagObject": "d545a0208f5738c6710a363bb53c82a7dc7e9659",
+    "commit": "30b9760d22c4163d68c01c03854fd14bf5ae9bd9",
+    "url": "https://raw.githubusercontent.com/uiwjs/react-json-view/30b9760d22c4163d68c01c03854fd14bf5ae9bd9/LICENSE",
+    "packageJsonAtCommit": "core/package.json name=@uiw/react-json-view version=2.0.0-alpha.43 license=MIT",
+    "evidenceStrength": "high: exact version tag; package.json at same commit matches name+version; repo LICENSE at same tree",
+    "verifiedAt": "2026-12-07"
+   }
+  },
+  {
+   "name": "@zumer/snapdom",
+   "version": "2.24.15",
+   "slug": "@zumer/snapdom@2.24.15",
+   "tarball": "https://registry.npmjs.org/@zumer/snapdom/-/snapdom-2.24.15.tgz",
+   "lockIntegrity": "sha512-4YE+3ekbBFEAxMyHr++wxOSGt/k+n721eeNT9N9Map27A+ra5sBut3qkYyheYlRj9dJ3HtZaUN1/yrh/aCiuKw==",
+   "sha512": "4YE+3ekbBFEAxMyHr++wxOSGt/k+n721eeNT9N9Map27A+ra5sBut3qkYyheYlRj9dJ3HtZaUN1/yrh/aCiuKw==",
+   "sha256": "e706ee8f60ddfa031d828419d461917b86d8093008e3e889ddd2dbe10d854cde",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1065,
+     "sha256": "c5fbd8d2221c17ff18fc7f3fee7ecf3346fb5a3f5bb2dbd3eb08f1c0397ed1a2"
+    }
+   ],
+   "status": "ok",
+   "packageName": "@zumer/snapdom",
+   "packageVersion": "2.24.15"
+  },
+  {
+   "name": "aria-hidden",
+   "version": "1.2.6",
+   "slug": "aria-hidden@1.2.6",
+   "tarball": "https://registry.npmjs.org/aria-hidden/-/aria-hidden-1.2.6.tgz",
+   "lockIntegrity": "sha512-ik3ZgC9dY/lYVVM++OISsaYDeg1tb0VtP5uL3ouh1koGOaUMDPpbFIei4JkFimWUFPn90sbMNMXQAIVOlnYKJA==",
+   "sha512": "ik3ZgC9dY/lYVVM++OISsaYDeg1tb0VtP5uL3ouh1koGOaUMDPpbFIei4JkFimWUFPn90sbMNMXQAIVOlnYKJA==",
+   "sha256": "bb3ff0d0a5b0c4a5ab5e579d79e91fbd41cd1700028ddf91ebd3154b3c13749e",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1071,
+     "sha256": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9"
+    }
+   ],
+   "status": "ok",
+   "packageName": "aria-hidden",
+   "packageVersion": "1.2.6"
+  },
+  {
+   "name": "class-variance-authority",
+   "version": "0.7.1",
+   "slug": "class-variance-authority@0.7.1",
+   "tarball": "https://registry.npmjs.org/class-variance-authority/-/class-variance-authority-0.7.1.tgz",
+   "lockIntegrity": "sha512-Ka+9Trutv7G8M6WT6SeiRWz792K5qEqIGEGzXKhAE6xOWAY6pPH8U+9IY3oCMv6kqTmLsv7Xh/2w2RigkePMsg==",
+   "sha512": "Ka+9Trutv7G8M6WT6SeiRWz792K5qEqIGEGzXKhAE6xOWAY6pPH8U+9IY3oCMv6kqTmLsv7Xh/2w2RigkePMsg==",
+   "sha256": "a8bcf3309162b18c914f4f2440d0a5b176e3735e0787108b3be2d4ae7f470611",
+   "integrityVerified": true,
+   "packageLicense": "Apache-2.0",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 10753,
+     "sha256": "0ccbf956cffc8dcf515809433cb5242ee67c94513d46e48c261d68d0880de406"
+    }
+   ],
+   "status": "ok",
+   "packageName": "class-variance-authority",
+   "packageVersion": "0.7.1"
+  },
+  {
+   "name": "clsx",
+   "version": "2.1.1",
+   "slug": "clsx@2.1.1",
+   "tarball": "https://registry.npmjs.org/clsx/-/clsx-2.1.1.tgz",
+   "lockIntegrity": "sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==",
+   "sha512": "eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==",
+   "sha256": "6320104b491ca645120e8f99589ce663ff1fb337ba80066719a011bd95320303",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "license",
+     "bytes": 1104,
+     "sha256": "9a9edad7baae52622bddf3c15b2ef8a33d2c89f2d25408ad13e8a7481c6b0c97"
+    }
+   ],
+   "status": "ok",
+   "packageName": "clsx",
+   "packageVersion": "2.1.1"
+  },
+  {
+   "name": "css-box-model",
+   "version": "1.2.1",
+   "slug": "css-box-model@1.2.1",
+   "tarball": "https://registry.npmjs.org/css-box-model/-/css-box-model-1.2.1.tgz",
+   "lockIntegrity": "sha512-a7Vr4Q/kd/aw96bnJG332W9V9LkJO69JRcaCYDUqjp6/z0w6VcZjgAcTbgFxEPfBgdnAwlh3iwu+hLopa+flJw==",
+   "sha512": "a7Vr4Q/kd/aw96bnJG332W9V9LkJO69JRcaCYDUqjp6/z0w6VcZjgAcTbgFxEPfBgdnAwlh3iwu+hLopa+flJw==",
+   "sha256": "3f56d16c16498757f59d244f471062b4ad5702994de3994f240b3c00eac98e42",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1069,
+     "sha256": "75238a9ac0cb846f9a7e0d26e6fcb81f6527606a81bde99d2e7b7783b2d6a5de"
+    }
+   ],
+   "status": "ok",
+   "packageName": "css-box-model",
+   "packageVersion": "1.2.1"
+  },
+  {
+   "name": "d3-array",
+   "version": "3.2.4",
+   "slug": "d3-array@3.2.4",
+   "tarball": "https://registry.npmjs.org/d3-array/-/d3-array-3.2.4.tgz",
+   "lockIntegrity": "sha512-tdQAmyA18i4J7wprpYq8ClcxZy3SC31QMeByyCFyRt7BVHdREQZ5lpzoe5mFEYZUWe+oq8HBvk9JjpibyEV4Jg==",
+   "sha512": "tdQAmyA18i4J7wprpYq8ClcxZy3SC31QMeByyCFyRt7BVHdREQZ5lpzoe5mFEYZUWe+oq8HBvk9JjpibyEV4Jg==",
+   "sha256": "6dbf3f2be39e48f86775be6e166a5d3e5a585ca7144453cd6ad1912f5ae4417f",
+   "integrityVerified": true,
+   "packageLicense": "ISC",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 731,
+     "sha256": "3e6849627f74ff73c257a3ae1efb574015d94fc1035c05ec3c15805165efcbc4"
+    }
+   ],
+   "status": "ok",
+   "packageName": "d3-array",
+   "packageVersion": "3.2.4"
+  },
+  {
+   "name": "d3-color",
+   "version": "3.1.0",
+   "slug": "d3-color@3.1.0",
+   "tarball": "https://registry.npmjs.org/d3-color/-/d3-color-3.1.0.tgz",
+   "lockIntegrity": "sha512-zg/chbXyeBtMQ1LbD/WSoW2DpC3I0mpmPdW+ynRTj/x2DAWYrIY7qeZIHidozwV24m4iavr15lNwIwLxRmOxhA==",
+   "sha512": "zg/chbXyeBtMQ1LbD/WSoW2DpC3I0mpmPdW+ynRTj/x2DAWYrIY7qeZIHidozwV24m4iavr15lNwIwLxRmOxhA==",
+   "sha256": "d41bbcd99dd4f00e696546bffc73fed9b8fb6c3354905b6ea1721bff25f33b42",
+   "integrityVerified": true,
+   "packageLicense": "ISC",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 731,
+     "sha256": "faa682e3e430941f958d26180458f5934a62f58dac4d70ccdd15608c15d0f884"
+    }
+   ],
+   "status": "ok",
+   "packageName": "d3-color",
+   "packageVersion": "3.1.0"
+  },
+  {
+   "name": "d3-ease",
+   "version": "3.0.1",
+   "slug": "d3-ease@3.0.1",
+   "tarball": "https://registry.npmjs.org/d3-ease/-/d3-ease-3.0.1.tgz",
+   "lockIntegrity": "sha512-wR/XK3D3XcLIZwpbvQwQ5fK+8Ykds1ip7A2Txe0yxncXSdq1L9skcG7blcedkOX+ZcgxGAmLX1FrRGbADwzi0w==",
+   "sha512": "wR/XK3D3XcLIZwpbvQwQ5fK+8Ykds1ip7A2Txe0yxncXSdq1L9skcG7blcedkOX+ZcgxGAmLX1FrRGbADwzi0w==",
+   "sha256": "b249afe4aa8b741beeaf2d14f625ccf49270adb645e3f1c755d11476c1fdbe2a",
+   "integrityVerified": true,
+   "packageLicense": "BSD-3-Clause",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1504,
+     "sha256": "b989d9085148d21ff64a75e14462aefa06b2589a55553b07b1460c70081c7d08"
+    }
+   ],
+   "status": "ok",
+   "packageName": "d3-ease",
+   "packageVersion": "3.0.1"
+  },
+  {
+   "name": "d3-format",
+   "version": "3.1.2",
+   "slug": "d3-format@3.1.2",
+   "tarball": "https://registry.npmjs.org/d3-format/-/d3-format-3.1.2.tgz",
+   "lockIntegrity": "sha512-AJDdYOdnyRDV5b6ArilzCPPwc1ejkHcoyFarqlPqT7zRYjhavcT3uSrqcMvsgh2CgoPbK3RCwyHaVyxYcP2Arg==",
+   "sha512": "AJDdYOdnyRDV5b6ArilzCPPwc1ejkHcoyFarqlPqT7zRYjhavcT3uSrqcMvsgh2CgoPbK3RCwyHaVyxYcP2Arg==",
+   "sha256": "5bc80e685f5707846d9405e8fd7aec4425960d83cc98200bb94d64d6e6f63c10",
+   "integrityVerified": true,
+   "packageLicense": "ISC",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 731,
+     "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3"
+    }
+   ],
+   "status": "ok",
+   "packageName": "d3-format",
+   "packageVersion": "3.1.2"
+  },
+  {
+   "name": "d3-interpolate",
+   "version": "3.0.1",
+   "slug": "d3-interpolate@3.0.1",
+   "tarball": "https://registry.npmjs.org/d3-interpolate/-/d3-interpolate-3.0.1.tgz",
+   "lockIntegrity": "sha512-3bYs1rOD33uo8aqJfKP3JWPAibgw8Zm2+L9vBKEHJ2Rg+viTR7o5Mmv5mZcieN+FRYaAOWX5SJATX6k1PWz72g==",
+   "sha512": "3bYs1rOD33uo8aqJfKP3JWPAibgw8Zm2+L9vBKEHJ2Rg+viTR7o5Mmv5mZcieN+FRYaAOWX5SJATX6k1PWz72g==",
+   "sha256": "7e8df78d233cd102a0bb518658dc0b7d5c38442b6f2dbc8b95ffc14ba87c7c33",
+   "integrityVerified": true,
+   "packageLicense": "ISC",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 731,
+     "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee"
+    }
+   ],
+   "status": "ok",
+   "packageName": "d3-interpolate",
+   "packageVersion": "3.0.1"
+  },
+  {
+   "name": "d3-path",
+   "version": "3.1.0",
+   "slug": "d3-path@3.1.0",
+   "tarball": "https://registry.npmjs.org/d3-path/-/d3-path-3.1.0.tgz",
+   "lockIntegrity": "sha512-p3KP5HCf/bvjBSSKuXid6Zqijx7wIfNW+J/maPs+iwR35at5JCbLUT0LzF1cnjbCHWhqzQTIN2Jpe8pRebIEFQ==",
+   "sha512": "p3KP5HCf/bvjBSSKuXid6Zqijx7wIfNW+J/maPs+iwR35at5JCbLUT0LzF1cnjbCHWhqzQTIN2Jpe8pRebIEFQ==",
+   "sha256": "94e9b69f82f113ed4ada36703c05f6b7406723c55affe2a443d69729d6d5da14",
+   "integrityVerified": true,
+   "packageLicense": "ISC",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 731,
+     "sha256": "a09b0d6d76e768fca2085fad05743ee81ddd11946bcda160a3cf5e1081a479aa"
+    }
+   ],
+   "status": "ok",
+   "packageName": "d3-path",
+   "packageVersion": "3.1.0"
+  },
+  {
+   "name": "d3-scale",
+   "version": "4.0.2",
+   "slug": "d3-scale@4.0.2",
+   "tarball": "https://registry.npmjs.org/d3-scale/-/d3-scale-4.0.2.tgz",
+   "lockIntegrity": "sha512-GZW464g1SH7ag3Y7hXjf8RoUuAFIqklOAq3MRl4OaWabTFJY9PN/E1YklhXLh+OQ3fM9yS2nOkCoS+WLZ6kvxQ==",
+   "sha512": "GZW464g1SH7ag3Y7hXjf8RoUuAFIqklOAq3MRl4OaWabTFJY9PN/E1YklhXLh+OQ3fM9yS2nOkCoS+WLZ6kvxQ==",
+   "sha256": "bf50a1f34ba0e6fa25cb7ae902abe0b9e2f85ced39fdca7b18fbe863fbaa39a7",
+   "integrityVerified": true,
+   "packageLicense": "ISC",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 731,
+     "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee"
+    }
+   ],
+   "status": "ok",
+   "packageName": "d3-scale",
+   "packageVersion": "4.0.2"
+  },
+  {
+   "name": "d3-shape",
+   "version": "3.2.0",
+   "slug": "d3-shape@3.2.0",
+   "tarball": "https://registry.npmjs.org/d3-shape/-/d3-shape-3.2.0.tgz",
+   "lockIntegrity": "sha512-SaLBuwGm3MOViRq2ABk3eLoxwZELpH6zhl3FbAoJ7Vm1gofKx6El1Ib5z23NUEhF9AsGl7y+dzLe5Cw2AArGTA==",
+   "sha512": "SaLBuwGm3MOViRq2ABk3eLoxwZELpH6zhl3FbAoJ7Vm1gofKx6El1Ib5z23NUEhF9AsGl7y+dzLe5Cw2AArGTA==",
+   "sha256": "8b4b2bc9daa99a957abe17656c5944fd3f28efb88f788e6b4fdba346cb80e602",
+   "integrityVerified": true,
+   "packageLicense": "ISC",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 731,
+     "sha256": "faa682e3e430941f958d26180458f5934a62f58dac4d70ccdd15608c15d0f884"
+    }
+   ],
+   "status": "ok",
+   "packageName": "d3-shape",
+   "packageVersion": "3.2.0"
+  },
+  {
+   "name": "d3-time",
+   "version": "3.1.0",
+   "slug": "d3-time@3.1.0",
+   "tarball": "https://registry.npmjs.org/d3-time/-/d3-time-3.1.0.tgz",
+   "lockIntegrity": "sha512-VqKjzBLejbSMT4IgbmVgDjpkYrNWUYJnbCGo874u7MMKIWsILRX+OpX/gTk8MqjpT1A/c6HY2dCA77ZN0lkQ2Q==",
+   "sha512": "VqKjzBLejbSMT4IgbmVgDjpkYrNWUYJnbCGo874u7MMKIWsILRX+OpX/gTk8MqjpT1A/c6HY2dCA77ZN0lkQ2Q==",
+   "sha256": "a9f2c8e177b76e7068e7c9c77722c4924c71c9e54f9b1e245d27ef11b28dbc08",
+   "integrityVerified": true,
+   "packageLicense": "ISC",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 731,
+     "sha256": "faa682e3e430941f958d26180458f5934a62f58dac4d70ccdd15608c15d0f884"
+    }
+   ],
+   "status": "ok",
+   "packageName": "d3-time",
+   "packageVersion": "3.1.0"
+  },
+  {
+   "name": "d3-time-format",
+   "version": "4.1.0",
+   "slug": "d3-time-format@4.1.0",
+   "tarball": "https://registry.npmjs.org/d3-time-format/-/d3-time-format-4.1.0.tgz",
+   "lockIntegrity": "sha512-dJxPBlzC7NugB2PDLwo9Q8JiTR3M3e4/XANkreKSUxF8vvXKqm1Yfq4Q5dl8budlunRVlUUaDUgFt7eA8D6NLg==",
+   "sha512": "dJxPBlzC7NugB2PDLwo9Q8JiTR3M3e4/XANkreKSUxF8vvXKqm1Yfq4Q5dl8budlunRVlUUaDUgFt7eA8D6NLg==",
+   "sha256": "46f1492ef6be8afe04a844876a644a4a964da7f87937e90e93f9585acff9d30e",
+   "integrityVerified": true,
+   "packageLicense": "ISC",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 731,
+     "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee"
+    }
+   ],
+   "status": "ok",
+   "packageName": "d3-time-format",
+   "packageVersion": "4.1.0"
+  },
+  {
+   "name": "d3-timer",
+   "version": "3.0.1",
+   "slug": "d3-timer@3.0.1",
+   "tarball": "https://registry.npmjs.org/d3-timer/-/d3-timer-3.0.1.tgz",
+   "lockIntegrity": "sha512-ndfJ/JxxMd3nw31uyKoY2naivF+r29V+Lc0svZxe1JvvIRmi8hUsrMvdOwgS1o6uBHmiz91geQ0ylPP0aj1VUA==",
+   "sha512": "ndfJ/JxxMd3nw31uyKoY2naivF+r29V+Lc0svZxe1JvvIRmi8hUsrMvdOwgS1o6uBHmiz91geQ0ylPP0aj1VUA==",
+   "sha256": "05cdf901e1876a7f24f4c365a879252752e22e3cc52b131ca616639f07e8ed05",
+   "integrityVerified": true,
+   "packageLicense": "ISC",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 731,
+     "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee"
+    }
+   ],
+   "status": "ok",
+   "packageName": "d3-timer",
+   "packageVersion": "3.0.1"
+  },
+  {
+   "name": "date-fns",
+   "version": "4.4.0",
+   "slug": "date-fns@4.4.0",
+   "tarball": "https://registry.npmjs.org/date-fns/-/date-fns-4.4.0.tgz",
+   "lockIntegrity": "sha512-+1UMbeh68lH1SegH83CGWwpb6OHHbpSgr3+s5Eww5M4CAgswBpoWS0AjTOfEJ33HiYKz1hdj/KTFprzXHmq/6w==",
+   "sha512": "+1UMbeh68lH1SegH83CGWwpb6OHHbpSgr3+s5Eww5M4CAgswBpoWS0AjTOfEJ33HiYKz1hdj/KTFprzXHmq/6w==",
+   "sha256": "eb106d1e9276213d6144b221c103e4abb7d92186734f7505f5a3860427b41a06",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE.md",
+     "bytes": 1117,
+     "sha256": "8d3951c38967b964b1fe259bfd200c2647cc04c858b55a4414e3122a60f1ef4b"
+    }
+   ],
+   "status": "ok",
+   "packageName": "date-fns",
+   "packageVersion": "4.4.0"
+  },
+  {
+   "name": "dayjs",
+   "version": "1.11.23",
+   "slug": "dayjs@1.11.23",
+   "tarball": "https://registry.npmjs.org/dayjs/-/dayjs-1.11.23.tgz",
+   "lockIntegrity": "sha512-QDTCU0M0MxR3hQfnlDJfwekQiaanm1ubOD231u73WBckQ/fsamwRLiE2GBz6D3a/xF1NgfiDLJjXBa1hYOYTtQ==",
+   "sha512": "QDTCU0M0MxR3hQfnlDJfwekQiaanm1ubOD231u73WBckQ/fsamwRLiE2GBz6D3a/xF1NgfiDLJjXBa1hYOYTtQ==",
+   "sha256": "7da0ff55ddb6d4050b91ea0a11a8e9d92c048305155039387373f20be080e594",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1072,
+     "sha256": "5faab7526d055651be3aab769d58897be6bd91f3d39d137f25f12dba1b31d5dc"
+    }
+   ],
+   "status": "ok",
+   "packageName": "dayjs",
+   "packageVersion": "1.11.23"
+  },
+  {
+   "name": "decimal.js-light",
+   "version": "2.5.1",
+   "slug": "decimal.js-light@2.5.1",
+   "tarball": "https://registry.npmjs.org/decimal.js-light/-/decimal.js-light-2.5.1.tgz",
+   "lockIntegrity": "sha512-qIMFpTMZmny+MMIitAB6D7iVPEorVw6YQRWkvarTkT4tBeSLLiHzcwj6q0MmYSFCiVpiqPJTJEYIrpcPzVEIvg==",
+   "sha512": "qIMFpTMZmny+MMIitAB6D7iVPEorVw6YQRWkvarTkT4tBeSLLiHzcwj6q0MmYSFCiVpiqPJTJEYIrpcPzVEIvg==",
+   "sha256": "8787a0a31cffb73b5ae183a6c2567704c915ee2ae67a57876f640dd8d3c6e9c1",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENCE.md",
+     "bytes": 1110,
+     "sha256": "fc0397fbd5c128bec7edef4e8d3f45e15db5fd043cdd0a2edfc4f14d47fbc3e4"
+    }
+   ],
+   "status": "ok",
+   "packageName": "decimal.js-light",
+   "packageVersion": "2.5.1"
+  },
+  {
+   "name": "detect-node-es",
+   "version": "1.1.0",
+   "slug": "detect-node-es@1.1.0",
+   "tarball": "https://registry.npmjs.org/detect-node-es/-/detect-node-es-1.1.0.tgz",
+   "lockIntegrity": "sha512-ypdmJU/TbBby2Dxibuv7ZLW3Bs1QEmM7nHjEANfohJLvE0XVujisn1qPJcZxg+qDucsr+bP6fLD1rPS3AhJ7EQ==",
+   "sha512": "ypdmJU/TbBby2Dxibuv7ZLW3Bs1QEmM7nHjEANfohJLvE0XVujisn1qPJcZxg+qDucsr+bP6fLD1rPS3AhJ7EQ==",
+   "sha256": "bc0bc6ee6c25bfd3db4e44dbaa210011dc5a1937a381bbbd92ad857bf5183678",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1068,
+     "sha256": "54b32293ea560d22cd9b62af9b2cda1a030d910a48c6601d227c5ff2338d95f8"
+    }
+   ],
+   "status": "ok",
+   "packageName": "detect-node-es",
+   "packageVersion": "1.1.0"
+  },
+  {
+   "name": "es-toolkit",
+   "version": "1.52.0",
+   "slug": "es-toolkit@1.52.0",
+   "tarball": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.52.0.tgz",
+   "lockIntegrity": "sha512-XTNEJQh1tY1ZJVcf6ayP/2n4ZPyaHlW2FWs7xvw5ddPuhUVjLD3olQVQS7kf58JbAB48iL0uL/jerTrjtV3lDA==",
+   "sha512": "XTNEJQh1tY1ZJVcf6ayP/2n4ZPyaHlW2FWs7xvw5ddPuhUVjLD3olQVQS7kf58JbAB48iL0uL/jerTrjtV3lDA==",
+   "sha256": "53dc1473d25c8bfca5a2f85a3afe48c7a9c27162c8f99b2708349bb69c5a12c0",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1077,
+     "sha256": "51f3674294d988d89dbebd31273baaeb3c697a15482d9699b14d1fded2e132a7"
+    },
+    {
+     "path": "NOTICE",
+     "bytes": 1698,
+     "sha256": "11ee5e3bce9b0a4dde7f73811caf98978e710228d891c3111ad8ef8d7d2a916f"
+    }
+   ],
+   "status": "ok",
+   "packageName": "es-toolkit",
+   "packageVersion": "1.52.0"
+  },
+  {
+   "name": "eventemitter3",
+   "version": "5.0.4",
+   "slug": "eventemitter3@5.0.4",
+   "tarball": "https://registry.npmjs.org/eventemitter3/-/eventemitter3-5.0.4.tgz",
+   "lockIntegrity": "sha512-mlsTRyGaPBjPedk6Bvw+aqbsXDtoAyAzm5MO7JgU+yVRyMQ5O8bD4Kcci7BS85f93veegeCPkL8R4GLClnjLFw==",
+   "sha512": "mlsTRyGaPBjPedk6Bvw+aqbsXDtoAyAzm5MO7JgU+yVRyMQ5O8bD4Kcci7BS85f93veegeCPkL8R4GLClnjLFw==",
+   "sha256": "21d4a36175672b9e6640c39a68613af73f9a4c47a4a4da39993e8cd085564eb6",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1082,
+     "sha256": "3aecc12b1cb28832b5f65ab64291de96568c3f236a74d646281b4491f7bcadbf"
+    }
+   ],
+   "status": "ok",
+   "packageName": "eventemitter3",
+   "packageVersion": "5.0.4"
+  },
+  {
+   "name": "framer-motion",
+   "version": "13.1.1",
+   "slug": "framer-motion@13.1.1",
+   "tarball": "https://registry.npmjs.org/framer-motion/-/framer-motion-13.1.1.tgz",
+   "lockIntegrity": "sha512-B/xn2TPS4f61cEBLFjiYlQFnBZUW1YVj/LM+C+N4OP8Rs95VLEI2ot/RlfBg111la/EiyECFaJJi/A3FWA8MUA==",
+   "sha512": "B/xn2TPS4f61cEBLFjiYlQFnBZUW1YVj/LM+C+N4OP8Rs95VLEI2ot/RlfBg111la/EiyECFaJJi/A3FWA8MUA==",
+   "sha256": "0766f1f22fec94929937a661217f714b6cf5e5a774ea4ee4c2128f19dd7cf4a2",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE.md",
+     "bytes": 1078,
+     "sha256": "5ff46083b88563822b0560dd6221ab89d2f74bc97a52d4c97a75020fd62c6f32"
+    }
+   ],
+   "status": "ok",
+   "packageName": "framer-motion",
+   "packageVersion": "13.1.1"
+  },
+  {
+   "name": "get-nonce",
+   "version": "1.0.1",
+   "slug": "get-nonce@1.0.1",
+   "tarball": "https://registry.npmjs.org/get-nonce/-/get-nonce-1.0.1.tgz",
+   "lockIntegrity": "sha512-FJhYRoDaiatfEkUK8HKlicmu/3SGFD51q3itKDGoSTysQJBnfOcxU5GxnhE1E6soB76MbT0MBtnKJuXyAx+96Q==",
+   "sha512": "FJhYRoDaiatfEkUK8HKlicmu/3SGFD51q3itKDGoSTysQJBnfOcxU5GxnhE1E6soB76MbT0MBtnKJuXyAx+96Q==",
+   "sha256": "943112eb62102f2ef56bad6eb50a3fe12bc0b386da0893614d81c735baa05897",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1071,
+     "sha256": "acf3b087b348d2f2e731b9d4131af185aad694c1204ce14a46909483fd42da05"
+    }
+   ],
+   "status": "ok",
+   "packageName": "get-nonce",
+   "packageVersion": "1.0.1"
+  },
+  {
+   "name": "icu-minify",
+   "version": "4.14.1",
+   "slug": "icu-minify@4.14.1",
+   "tarball": "https://registry.npmjs.org/icu-minify/-/icu-minify-4.14.1.tgz",
+   "lockIntegrity": "sha512-I8lz1epVvPmTSCfElYrOVZPMlxXYO6u/HDAd8bAksU0WmL8774lqg/h4PSHIisEYbqYcxXGU2y5b5sbhzCIi0A==",
+   "sha512": "I8lz1epVvPmTSCfElYrOVZPMlxXYO6u/HDAd8bAksU0WmL8774lqg/h4PSHIisEYbqYcxXGU2y5b5sbhzCIi0A==",
+   "sha256": "60aef6a9f96dfd6b94c81ddabc94cd3ddfc46a9c079544f15a025e9f6b070940",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1065,
+     "sha256": "3b438242e38b0d127759910e579d4d024fb9e5a7a3d9948ed0eac814f391543e"
+    }
+   ],
+   "status": "ok",
+   "packageName": "icu-minify",
+   "packageVersion": "4.14.1"
+  },
+  {
+   "name": "immer",
+   "version": "11.1.18",
+   "slug": "immer@11.1.18",
+   "tarball": "https://registry.npmjs.org/immer/-/immer-11.1.18.tgz",
+   "lockIntegrity": "sha512-EQyQtLiYW029lyoczMl/Hh4Xu7cDecSc58JRYpHyL4tIAu3eqd1yJzQX04d2BZHDkzFFvm6qJEJWOtfDSWAXbQ==",
+   "sha512": "EQyQtLiYW029lyoczMl/Hh4Xu7cDecSc58JRYpHyL4tIAu3eqd1yJzQX04d2BZHDkzFFvm6qJEJWOtfDSWAXbQ==",
+   "sha256": "681456111ff0f2971f3efac9904942d7b7aa267f468ccdd1a3a018fdce8f0280",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1074,
+     "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+    }
+   ],
+   "status": "ok",
+   "packageName": "immer",
+   "packageVersion": "11.1.18"
+  },
+  {
+   "name": "internmap",
+   "version": "2.0.3",
+   "slug": "internmap@2.0.3",
+   "tarball": "https://registry.npmjs.org/internmap/-/internmap-2.0.3.tgz",
+   "lockIntegrity": "sha512-5Hh7Y1wQbvY5ooGgPbDaL5iYLAPzMTUrjMulskHLH6wnv/A+1q5rgEaiuqEjB+oxGXIVZs1FF+R/KPN3ZSQYYg==",
+   "sha512": "5Hh7Y1wQbvY5ooGgPbDaL5iYLAPzMTUrjMulskHLH6wnv/A+1q5rgEaiuqEjB+oxGXIVZs1FF+R/KPN3ZSQYYg==",
+   "sha256": "39d1936831a4d3f2bd6e088db28a10de4458d823f652c36b2c808bf5b978c48d",
+   "integrityVerified": true,
+   "packageLicense": "ISC",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 726,
+     "sha256": "9ea8903938dab5f12c4572d60725069bec2d1b0dc3bcc210b09bae946a5ebb1f"
+    }
+   ],
+   "status": "ok",
+   "packageName": "internmap",
+   "packageVersion": "2.0.3"
+  },
+  {
+   "name": "intl-messageformat",
+   "version": "11.2.14",
+   "slug": "intl-messageformat@11.2.14",
+   "tarball": "https://registry.npmjs.org/intl-messageformat/-/intl-messageformat-11.2.14.tgz",
+   "lockIntegrity": "sha512-9f2VD1HFuxUvMw0RxsaP8WmMns6JRTnsNB/zghTFrp11ZktiXWwVDeZBPQchBKEmo+Gx/ZhxI7Qht7YglFD4PA==",
+   "sha512": "9f2VD1HFuxUvMw0RxsaP8WmMns6JRTnsNB/zghTFrp11ZktiXWwVDeZBPQchBKEmo+Gx/ZhxI7Qht7YglFD4PA==",
+   "sha256": "5161895b3914b750d0bfcafe0843f5b43dd46aa85733d88fcd61d234e1c2921a",
+   "integrityVerified": true,
+   "packageLicense": "BSD-3-Clause",
+   "files": [
+    {
+     "path": "LICENSE.md",
+     "bytes": 1560,
+     "sha256": "cc4143615b27c66eafbe913f132a9e41ac14c1e2ec6b2df24dafeaa97f028850"
+    }
+   ],
+   "status": "ok",
+   "packageName": "intl-messageformat",
+   "packageVersion": "11.2.14"
+  },
+  {
+   "name": "lucide-react",
+   "version": "1.38.0",
+   "slug": "lucide-react@1.38.0",
+   "tarball": "https://registry.npmjs.org/lucide-react/-/lucide-react-1.38.0.tgz",
+   "lockIntegrity": "sha512-xZCyBd/wiVUDactoCc+42TjL0aB7EBOXsuX+tjz+W/sGzw2KhHpL1NOH3FIaVUcpimvUBpIYfz34Ofj9S5JEzQ==",
+   "sha512": "xZCyBd/wiVUDactoCc+42TjL0aB7EBOXsuX+tjz+W/sGzw2KhHpL1NOH3FIaVUcpimvUBpIYfz34Ofj9S5JEzQ==",
+   "sha256": "ba2984783c53fe246145bffa88f0be8ea680687ae80f73cc1a935dc1d746bff3",
+   "integrityVerified": true,
+   "packageLicense": "ISC",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 3208,
+     "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+    },
+    {
+     "path": "dist/esm/icons/copyright.mjs.map",
+     "bytes": 2202,
+     "sha256": "276fbb649bda6b64528dedc0db040efc6ec73a3a1881a737f850ffdcef114501"
+    },
+    {
+     "path": "dist/esm/icons/copyright.mjs",
+     "bytes": 528,
+     "sha256": "fc68770eca290c9b04c67d0d501d76cda12b038718f376c6089e2e48f0cb3179"
+    }
+   ],
+   "status": "ok",
+   "packageName": "lucide-react",
+   "packageVersion": "1.38.0"
+  },
+  {
+   "name": "motion",
+   "version": "13.1.1",
+   "slug": "motion@13.1.1",
+   "tarball": "https://registry.npmjs.org/motion/-/motion-13.1.1.tgz",
+   "lockIntegrity": "sha512-WNZoK6xiF+kkTqkZ5K7FDDh6A8BG4i5Hc7KXtW8gtTxkpJFds+hIOrDaQGKjQj/AE/i4hJqAaUHEqp/Qo02y6Q==",
+   "sha512": "WNZoK6xiF+kkTqkZ5K7FDDh6A8BG4i5Hc7KXtW8gtTxkpJFds+hIOrDaQGKjQj/AE/i4hJqAaUHEqp/Qo02y6Q==",
+   "sha256": "5ec24dad39d932a3387a0630c5bc8fab5210e1e7079a1cc6439ce5b61609a0a3",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE.md",
+     "bytes": 1100,
+     "sha256": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1"
+    }
+   ],
+   "status": "ok",
+   "packageName": "motion",
+   "packageVersion": "13.1.1"
+  },
+  {
+   "name": "motion-dom",
+   "version": "13.1.1",
+   "slug": "motion-dom@13.1.1",
+   "tarball": "https://registry.npmjs.org/motion-dom/-/motion-dom-13.1.1.tgz",
+   "lockIntegrity": "sha512-XSf8VYWSB6G/0IY3rWVbyLcxWXtAVHkN1PQE2agTaCv3u8RGvbwu56TyyR/MNzBqqNavEBTZzErcxI1TxBrjcA==",
+   "sha512": "XSf8VYWSB6G/0IY3rWVbyLcxWXtAVHkN1PQE2agTaCv3u8RGvbwu56TyyR/MNzBqqNavEBTZzErcxI1TxBrjcA==",
+   "sha256": "8844e0b83dafbcf791c05d052aadc328d4dabe460a77b03256dbb9885112dc28",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE.md",
+     "bytes": 1100,
+     "sha256": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1"
+    }
+   ],
+   "status": "ok",
+   "packageName": "motion-dom",
+   "packageVersion": "13.1.1"
+  },
+  {
+   "name": "motion-utils",
+   "version": "13.0.0",
+   "slug": "motion-utils@13.0.0",
+   "tarball": "https://registry.npmjs.org/motion-utils/-/motion-utils-13.0.0.tgz",
+   "lockIntegrity": "sha512-7DnN7TmbLcYXcG4RVadXIihWlyuM9afoUww8Y5Agg431kGKiuL2/OMyP4mJ5wLz+pvN3t5ySClLOaVXJ+wekRQ==",
+   "sha512": "7DnN7TmbLcYXcG4RVadXIihWlyuM9afoUww8Y5Agg431kGKiuL2/OMyP4mJ5wLz+pvN3t5ySClLOaVXJ+wekRQ==",
+   "sha256": "792e9fb1b2b9535e6aa2efca9882ee3bbde5c94e04c885b25de624c02ae56f28",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE.md",
+     "bytes": 1100,
+     "sha256": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1"
+    }
+   ],
+   "status": "ok",
+   "packageName": "motion-utils",
+   "packageVersion": "13.0.0"
+  },
+  {
+   "name": "radix-ui",
+   "version": "1.6.7",
+   "slug": "radix-ui@1.6.7",
+   "tarball": "https://registry.npmjs.org/radix-ui/-/radix-ui-1.6.7.tgz",
+   "lockIntegrity": "sha512-QBdhh1arIEUvPC0dQ5+nwWAxt7+N+oP/9jPwjJkGFoSk/sqxg32gJtSXGtFh8frAIcS6oC9cx2Q+7KYCQLOAeA==",
+   "sha512": "QBdhh1arIEUvPC0dQ5+nwWAxt7+N+oP/9jPwjJkGFoSk/sqxg32gJtSXGtFh8frAIcS6oC9cx2Q+7KYCQLOAeA==",
+   "sha256": "1ae5be4717a64b5fca8d1d671a72e839d00470df272556d6af348aa3c8e5c1a4",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1063,
+     "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+   ],
+   "status": "ok",
+   "packageName": "radix-ui",
+   "packageVersion": "1.6.7"
+  },
+  {
+   "name": "raf-schd",
+   "version": "4.0.3",
+   "slug": "raf-schd@4.0.3",
+   "tarball": "https://registry.npmjs.org/raf-schd/-/raf-schd-4.0.3.tgz",
+   "lockIntegrity": "sha512-tQkJl2GRWh83ui2DiPTJz9wEiMN20syf+5oKfB03yYP7ioZcJwsIK8FjrtLwH1m7C7e+Tt2yYBlrOpdT+dyeIQ==",
+   "sha512": "tQkJl2GRWh83ui2DiPTJz9wEiMN20syf+5oKfB03yYP7ioZcJwsIK8FjrtLwH1m7C7e+Tt2yYBlrOpdT+dyeIQ==",
+   "sha256": "1ee5567174227510fc775e6db8288a709dabb155df3b9f9ba36c6c5771b9c8a5",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1069,
+     "sha256": "38ff7cd93bdf484156099500e01fa2d2b463477e189dc516250af4c9652e744f"
+    }
+   ],
+   "status": "ok",
+   "packageName": "raf-schd",
+   "packageVersion": "4.0.3"
+  },
+  {
+   "name": "react",
+   "version": "19.2.8",
+   "slug": "react@19.2.8",
+   "tarball": "https://registry.npmjs.org/react/-/react-19.2.8.tgz",
+   "lockIntegrity": "sha512-PWaYA1L/q9u2u7xYQi+Y3L3Yfnie7XyLeaJICV1MGD6LprsBxcAqGjYyr0eY3p+QdsA+x/Irkt4Qif8D63+Sbw==",
+   "sha512": "PWaYA1L/q9u2u7xYQi+Y3L3Yfnie7XyLeaJICV1MGD6LprsBxcAqGjYyr0eY3p+QdsA+x/Irkt4Qif8D63+Sbw==",
+   "sha256": "94c6b9e0785854d2e5d9628cec05c33ed017b6a9002af5e8778d4134e9ada611",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1088,
+     "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    }
+   ],
+   "status": "ok",
+   "packageName": "react",
+   "packageVersion": "19.2.8"
+  },
+  {
+   "name": "react-day-picker",
+   "version": "10.0.1",
+   "slug": "react-day-picker@10.0.1",
+   "tarball": "https://registry.npmjs.org/react-day-picker/-/react-day-picker-10.0.1.tgz",
+   "lockIntegrity": "sha512-eNh6BlwcYInWaJtRv18mXQ06Ys/H6rdTZAnTaSdOYJuTpwP1JMCHNd1FDRadA+gbeinq+psdULN5Xnowy9mV8w==",
+   "sha512": "eNh6BlwcYInWaJtRv18mXQ06Ys/H6rdTZAnTaSdOYJuTpwP1JMCHNd1FDRadA+gbeinq+psdULN5Xnowy9mV8w==",
+   "sha256": "a7d5da8b4243d520e07db1d881bbfff1f7e416b52f527db2ae208343a404fd38",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1122,
+     "sha256": "22cdffdf17a2b6b4d2e1a8c93df0ad35535193b84e6d32ed4945373126f4f3e6"
+    }
+   ],
+   "status": "ok",
+   "packageName": "react-day-picker",
+   "packageVersion": "10.0.1"
+  },
+  {
+   "name": "react-dom",
+   "version": "19.2.8",
+   "slug": "react-dom@19.2.8",
+   "tarball": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.8.tgz",
+   "lockIntegrity": "sha512-rVprimfGBG3DR+Tq0IQG2DT5PxKth1WIGDmj5yPmlzr4YBe7uyE+Du4oVqTDXZSHGGGXRtTJEGSSePyQCMBglQ==",
+   "sha512": "rVprimfGBG3DR+Tq0IQG2DT5PxKth1WIGDmj5yPmlzr4YBe7uyE+Du4oVqTDXZSHGGGXRtTJEGSSePyQCMBglQ==",
+   "sha256": "1ffc99af594271b41835004a9b6789a832eacc5d153169f3bfbd1f76f9547dbb",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1088,
+     "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    }
+   ],
+   "status": "ok",
+   "packageName": "react-dom",
+   "packageVersion": "19.2.8"
+  },
+  {
+   "name": "react-is",
+   "version": "18.3.1",
+   "slug": "react-is@18.3.1",
+   "tarball": "https://registry.npmjs.org/react-is/-/react-is-18.3.1.tgz",
+   "lockIntegrity": "sha512-/LLMVyas0ljjAtoYiPqYiL8VWXzUUdThrmU5+n20DZv+a+ClRoevUzw5JxU+Ieh5/c87ytoTBV9G1FiKfNJdmg==",
+   "sha512": "/LLMVyas0ljjAtoYiPqYiL8VWXzUUdThrmU5+n20DZv+a+ClRoevUzw5JxU+Ieh5/c87ytoTBV9G1FiKfNJdmg==",
+   "sha256": "867a2bb62ef5277e6b2065cdd1332cda07cc92aa2979b22d05c86c89fb918552",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1086,
+     "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+    }
+   ],
+   "status": "ok",
+   "packageName": "react-is",
+   "packageVersion": "18.3.1"
+  },
+  {
+   "name": "react-redux",
+   "version": "9.3.0",
+   "slug": "react-redux@9.3.0",
+   "tarball": "https://registry.npmjs.org/react-redux/-/react-redux-9.3.0.tgz",
+   "lockIntegrity": "sha512-KQopgqFo/p/fgmAs5qz6p5RWaNAzq40WAu7fJIXnQpYxFPbJYtsJPWvGeF2rOBaY/kEuV77AVsX8TsQzKm+A/g==",
+   "sha512": "KQopgqFo/p/fgmAs5qz6p5RWaNAzq40WAu7fJIXnQpYxFPbJYtsJPWvGeF2rOBaY/kEuV77AVsX8TsQzKm+A/g==",
+   "sha256": "947436d0e52a8f4fa348aaf5708eafc8ae8395b986229f0fce5c91c81011c805",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE.md",
+     "bytes": 1086,
+     "sha256": "f2da73c752c6b87624755edacf927cbd915fa76555d383e74494bad4a5155ab3"
+    }
+   ],
+   "status": "ok",
+   "packageName": "react-redux",
+   "packageVersion": "9.3.0"
+  },
+  {
+   "name": "react-remove-scroll",
+   "version": "2.7.2",
+   "slug": "react-remove-scroll@2.7.2",
+   "tarball": "https://registry.npmjs.org/react-remove-scroll/-/react-remove-scroll-2.7.2.tgz",
+   "lockIntegrity": "sha512-Iqb9NjCCTt6Hf+vOdNIZGdTiH1QSqr27H/Ek9sv/a97gfueI/5h1s3yRi1nngzMUaOOToin5dI1dXKdXiF+u0Q==",
+   "sha512": "Iqb9NjCCTt6Hf+vOdNIZGdTiH1QSqr27H/Ek9sv/a97gfueI/5h1s3yRi1nngzMUaOOToin5dI1dXKdXiF+u0Q==",
+   "sha256": "b9c7cc76fbd5cfb209e03b668228d56e14a76afc922434e5964f2d2f36ccf1cc",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1071,
+     "sha256": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9"
+    }
+   ],
+   "status": "ok",
+   "packageName": "react-remove-scroll",
+   "packageVersion": "2.7.2"
+  },
+  {
+   "name": "react-remove-scroll-bar",
+   "version": "2.3.8",
+   "slug": "react-remove-scroll-bar@2.3.8",
+   "tarball": "https://registry.npmjs.org/react-remove-scroll-bar/-/react-remove-scroll-bar-2.3.8.tgz",
+   "lockIntegrity": "sha512-9r+yi9+mgU33AKcj6IbT9oRCO78WriSj6t/cF8DWBZJ9aOGPOTEDvdUDz1FwKim7QXWwmHqtdHnRJfhAxEG46Q==",
+   "sha512": "9r+yi9+mgU33AKcj6IbT9oRCO78WriSj6t/cF8DWBZJ9aOGPOTEDvdUDz1FwKim7QXWwmHqtdHnRJfhAxEG46Q==",
+   "sha256": "ccc872d7a2dc007cbf9d755f30d56b8d80eabdbe22c44c95a709129bfdc46f01",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [],
+   "status": "no-license-file",
+   "packageName": "react-remove-scroll-bar",
+   "packageVersion": "2.3.8",
+   "sourceAttempt": {
+    "repository": "https://github.com/theKashey/react-remove-scroll-bar",
+    "npmPublished": "2024-12-15T02:08:28Z",
+    "observed": "repo master latest commit 29e9fcd1eecf7d3b77a767941c4a57fe461fc1e4 (v2.3.7, 2024-12-15T01:14:33Z); tags max v2.3.7; branches checked (add-storybook 2.3.4, correct-nested-invocation 2.3.5, improve-scroll-behavior 2.3.4, master 2.3.7); no gitHead in npm package.json; task-25: 26/27 tarball files byte-identical between 2.3.7 and 2.3.8, only package.json differs (version + react-style-singleton range); repo tree at 29e9fcd has no LICENSE/COPYING/NOTICE file",
+    "evidenceStrength": "high code identity with v2.3.7 commit 29e9fcd (26/27 files identical; only package.json differs); but upstream has no license file at all",
+    "conclusion": "README 许可声明摘录保存为 reference；上游无许可全文，仍为 no-license-file，不伪造 MIT 版权行"
+   },
+   "referenceFiles": [
+    {
+     "path": "README-license-excerpt.txt",
+     "bytes": 209,
+     "sha256": "d2f3cc5b53102fe62e69308d50ef295557bab936c456c58e7e0cc8a9535711ac",
+     "kind": "license-declaration-excerpt-not-full-text",
+     "source": {
+      "url": "https://raw.githubusercontent.com/theKashey/react-remove-scroll-bar/29e9fcd1eecf7d3b77a767941c4a57fe461fc1e4/README.md",
+      "repository": "https://github.com/theKashey/react-remove-scroll-bar",
+      "commit": "29e9fcd1eecf7d3b77a767941c4a57fe461fc1e4",
+      "tag": "v2.3.7",
+      "evidenceStrength": "high for code identity: 26/27 tarball files byte-identical between 2.3.7 and 2.3.8; only package/package.json differs (version 2.3.7->2.3.8 and react-style-singleton ^2.2.1->^2.2.2); repo has no LICENSE/COPYING/NOTICE file at this commit"
+     },
+     "comparison": {
+      "sameFiles": 26,
+      "totalFiles": 27,
+      "diffFiles": [
+       "package/package.json"
+      ],
+      "tarball2.3.8Sha256": "ccc872d7a2dc007cbf9d755f30d56b8d80eabdbe22c44c95a709129bfdc46f01",
+      "tarball2.3.7Sha256": "5ee31e784254a1a0c80b2a14a569c3dc254af4c75d709a04f79ff409e856df91"
+     },
+     "note": "README only declares MIT, no copyright line and no full license text; no license file exists upstream; package remains no-license-file and is not counted in summary.ok"
+    }
+   ]
+  },
+  {
+   "name": "react-style-singleton",
+   "version": "2.2.3",
+   "slug": "react-style-singleton@2.2.3",
+   "tarball": "https://registry.npmjs.org/react-style-singleton/-/react-style-singleton-2.2.3.tgz",
+   "lockIntegrity": "sha512-b6jSvxvVnyptAiLjbkWLE/lOnR4lfTtDAl+eUC7RZy+QQWc6wRzIV2CE6xBuMmDxc2qIihtDCZD5NPOFl7fRBQ==",
+   "sha512": "b6jSvxvVnyptAiLjbkWLE/lOnR4lfTtDAl+eUC7RZy+QQWc6wRzIV2CE6xBuMmDxc2qIihtDCZD5NPOFl7fRBQ==",
+   "sha256": "8cd3380ee25e0ac80060dcee138c61433862a992fc21d665da823efbfe43ff0f",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1071,
+     "sha256": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9"
+    }
+   ],
+   "status": "ok",
+   "packageName": "react-style-singleton",
+   "packageVersion": "2.2.3"
+  },
+  {
+   "name": "recharts",
+   "version": "3.10.1",
+   "slug": "recharts@3.10.1",
+   "tarball": "https://registry.npmjs.org/recharts/-/recharts-3.10.1.tgz",
+   "lockIntegrity": "sha512-QXFrvt6IVcw7eeZCoyXTwkIJAX3Dv1nyVhMicXJ47GsGDDpcN8z6o644DibE9XjpBTThtsomLKnTV6lc+cVFUA==",
+   "sha512": "QXFrvt6IVcw7eeZCoyXTwkIJAX3Dv1nyVhMicXJ47GsGDDpcN8z6o644DibE9XjpBTThtsomLKnTV6lc+cVFUA==",
+   "sha256": "c67f9683487503743c769b188e7bc89cfbe438fb963f01c3e67df6365eb045b1",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1084,
+     "sha256": "2d3aa48a8d1d3b93093680e8e68d3a64cfb590c3ade377ffcaefc69dac7c2ce5"
+    }
+   ],
+   "status": "ok",
+   "packageName": "recharts",
+   "packageVersion": "3.10.1"
+  },
+  {
+   "name": "redux",
+   "version": "5.0.1",
+   "slug": "redux@5.0.1",
+   "tarball": "https://registry.npmjs.org/redux/-/redux-5.0.1.tgz",
+   "lockIntegrity": "sha512-M9/ELqF6fy8FwmkpnF0S3YKOqMyoWJ4+CS5Efg2ct3oY9daQvd/Pc71FpGZsVsbl3Cpb+IIcjBDUnnyBdQbq4w==",
+   "sha512": "M9/ELqF6fy8FwmkpnF0S3YKOqMyoWJ4+CS5Efg2ct3oY9daQvd/Pc71FpGZsVsbl3Cpb+IIcjBDUnnyBdQbq4w==",
+   "sha256": "adacd4f8a377e638a3feb568e45e8b8ff22c926516941db25b1acfc34d94398b",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE.md",
+     "bytes": 1086,
+     "sha256": "f2da73c752c6b87624755edacf927cbd915fa76555d383e74494bad4a5155ab3"
+    }
+   ],
+   "status": "ok",
+   "packageName": "redux",
+   "packageVersion": "5.0.1"
+  },
+  {
+   "name": "redux-thunk",
+   "version": "3.1.0",
+   "slug": "redux-thunk@3.1.0",
+   "tarball": "https://registry.npmjs.org/redux-thunk/-/redux-thunk-3.1.0.tgz",
+   "lockIntegrity": "sha512-NW2r5T6ksUKXCabzhL9z+h206HQw/NJkcLm1GPImRQ8IzfXwRGqjVhKJGauHirT0DAuyy6hjdnMZaRoAcy0Klw==",
+   "sha512": "NW2r5T6ksUKXCabzhL9z+h206HQw/NJkcLm1GPImRQ8IzfXwRGqjVhKJGauHirT0DAuyy6hjdnMZaRoAcy0Klw==",
+   "sha256": "7224bef7482f67d35985ebd0bc3cacb72d34c6489cf166498da7208cb3f935e6",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE.md",
+     "bytes": 1107,
+     "sha256": "635da794c92d278f8355428be0f9922d643f556d4f75f33fe4aca6b98d27affe"
+    }
+   ],
+   "status": "ok",
+   "packageName": "redux-thunk",
+   "packageVersion": "3.1.0"
+  },
+  {
+   "name": "reselect",
+   "version": "5.2.0",
+   "slug": "reselect@5.2.0",
+   "tarball": "https://registry.npmjs.org/reselect/-/reselect-5.2.0.tgz",
+   "lockIntegrity": "sha512-AgZ3UOZm3YndfrJ4OYjgrT7bmCm/1iqkjvEfH/oYjzh6PD2qw4QuT3jjnXIrpdt4MTpMXclMT3lXbmRY+XRakw==",
+   "sha512": "AgZ3UOZm3YndfrJ4OYjgrT7bmCm/1iqkjvEfH/oYjzh6PD2qw4QuT3jjnXIrpdt4MTpMXclMT3lXbmRY+XRakw==",
+   "sha256": "5bc689451f40937e96b1e0a807267e8836a4deb1e534a35f621f935584ad4721",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1093,
+     "sha256": "e98047a5dee068b33f82e8c4b7a63037b5108c93393198efd4097753004af5dd"
+    }
+   ],
+   "status": "ok",
+   "packageName": "reselect",
+   "packageVersion": "5.2.0"
+  },
+  {
+   "name": "reselect",
+   "version": "5.3.0",
+   "slug": "reselect@5.3.0",
+   "tarball": "https://registry.npmjs.org/reselect/-/reselect-5.3.0.tgz",
+   "lockIntegrity": "sha512-XGoLeRAVzUTcJ1qkxPQhDJyIZ5d6zzZD9nT7AEZOaaU9UbWclhycElmhO+VD5bFeLuzhPBaOV2oXC8uG35ZSpg==",
+   "sha512": "XGoLeRAVzUTcJ1qkxPQhDJyIZ5d6zzZD9nT7AEZOaaU9UbWclhycElmhO+VD5bFeLuzhPBaOV2oXC8uG35ZSpg==",
+   "sha256": "ea86f81f20f5706799f436090d4e77e8bd6c16c85917b0553d0be4f6685b30a1",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1093,
+     "sha256": "e98047a5dee068b33f82e8c4b7a63037b5108c93393198efd4097753004af5dd"
+    }
+   ],
+   "status": "ok",
+   "packageName": "reselect",
+   "packageVersion": "5.3.0"
+  },
+  {
+   "name": "scheduler",
+   "version": "0.27.0",
+   "slug": "scheduler@0.27.0",
+   "tarball": "https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz",
+   "lockIntegrity": "sha512-eNv+WrVbKu1f3vbYJT/xtiF5syA5HPIMtf9IgY/nKg0sWqzAUEvqY/xm7OcZc/qafLx/iO9FgOmeSAp4v5ti/Q==",
+   "sha512": "eNv+WrVbKu1f3vbYJT/xtiF5syA5HPIMtf9IgY/nKg0sWqzAUEvqY/xm7OcZc/qafLx/iO9FgOmeSAp4v5ti/Q==",
+   "sha256": "ab26ce35ce4032f04b78cfc5bbb4cfe13358e9fe7a5433a8aa6315c3debc5095",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1088,
+     "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    }
+   ],
+   "status": "ok",
+   "packageName": "scheduler",
+   "packageVersion": "0.27.0"
+  },
+  {
+   "name": "sonner",
+   "version": "2.0.8",
+   "slug": "sonner@2.0.8",
+   "tarball": "https://registry.npmjs.org/sonner/-/sonner-2.0.8.tgz",
+   "lockIntegrity": "sha512-UM/ByIoFra8yzV75n1o0Puu0bw5U/9UNnDacrJNspekBewIfsQ3D6ez1nvlWpt7aTsO6rujQtifBpycwIivqlg==",
+   "sha512": "UM/ByIoFra8yzV75n1o0Puu0bw5U/9UNnDacrJNspekBewIfsQ3D6ez1nvlWpt7aTsO6rujQtifBpycwIivqlg==",
+   "sha256": "2912794445b636e4b9ac2343c498b1c3e10c3a17b3d52b1dc6eb5e49b4900279",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE.md",
+     "bytes": 1070,
+     "sha256": "da9201378c36ffd81f51ad0b305f3f0981e90bc558789210ad65d1161eec3b7d"
+    }
+   ],
+   "status": "ok",
+   "packageName": "sonner",
+   "packageVersion": "2.0.8"
+  },
+  {
+   "name": "tailwind-merge",
+   "version": "3.6.0",
+   "slug": "tailwind-merge@3.6.0",
+   "tarball": "https://registry.npmjs.org/tailwind-merge/-/tailwind-merge-3.6.0.tgz",
+   "lockIntegrity": "sha512-uxL7qAVQriqRQPAyK3pj66VqskWqoZ37PW94jwOTwNfq/z9oyu1V+eqrZqtR2+fCiXdYOZe/Modt8GtvqNzu+w==",
+   "sha512": "uxL7qAVQriqRQPAyK3pj66VqskWqoZ37PW94jwOTwNfq/z9oyu1V+eqrZqtR2+fCiXdYOZe/Modt8GtvqNzu+w==",
+   "sha256": "bf8a1e631bd326ab04a10b59121ccb1b81db6d988c98f8d10ab1732f68009348",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE.md",
+     "bytes": 1070,
+     "sha256": "d4c70c7ce38cea8778f0aed3fc0bef0a9dbd27f13bd8b6773cbd6d37941971e5"
+    }
+   ],
+   "status": "ok",
+   "packageName": "tailwind-merge",
+   "packageVersion": "3.6.0"
+  },
+  {
+   "name": "tiny-invariant",
+   "version": "1.3.3",
+   "slug": "tiny-invariant@1.3.3",
+   "tarball": "https://registry.npmjs.org/tiny-invariant/-/tiny-invariant-1.3.3.tgz",
+   "lockIntegrity": "sha512-+FbBPE1o9QAYvviau/qC5SE3caw21q3xkvWKBtja5vgqOWIHHJ3ioaq1VPfn/Szqctz2bU/oYeKd9/z5BL+PVg==",
+   "sha512": "+FbBPE1o9QAYvviau/qC5SE3caw21q3xkvWKBtja5vgqOWIHHJ3ioaq1VPfn/Szqctz2bU/oYeKd9/z5BL+PVg==",
+   "sha256": "746a0b1c98dafa3f96769e200a23fd10dacece300b312d111d19bb65c85c3d48",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1073,
+     "sha256": "b1c501095de70182748cb8e8d97ac5577701a4ef3b755ba30d59fd87b24bdb0f"
+    }
+   ],
+   "status": "ok",
+   "packageName": "tiny-invariant",
+   "packageVersion": "1.3.3"
+  },
+  {
+   "name": "tslib",
+   "version": "2.8.1",
+   "slug": "tslib@2.8.1",
+   "tarball": "https://registry.npmjs.org/tslib/-/tslib-2.8.1.tgz",
+   "lockIntegrity": "sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==",
+   "sha512": "oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==",
+   "sha256": "66f635d5eeabae44807534976913a102cf615b9a045368359c9f79ae6ee2119e",
+   "integrityVerified": true,
+   "packageLicense": "0BSD",
+   "files": [
+    {
+     "path": "LICENSE.txt",
+     "bytes": 655,
+     "sha256": "210b19e543130388c68654b7497e967119ce17145f66ab7d85688fbd70f08751"
+    }
+   ],
+   "status": "ok",
+   "packageName": "tslib",
+   "packageVersion": "2.8.1"
+  },
+  {
+   "name": "use-callback-ref",
+   "version": "1.3.3",
+   "slug": "use-callback-ref@1.3.3",
+   "tarball": "https://registry.npmjs.org/use-callback-ref/-/use-callback-ref-1.3.3.tgz",
+   "lockIntegrity": "sha512-jQL3lRnocaFtu3V00JToYz/4QkNWswxijDaCVNZRiRTO3HQDLsdu1ZtmIUvV4yPp+rvWm5j0y0TG/S61cuijTg==",
+   "sha512": "jQL3lRnocaFtu3V00JToYz/4QkNWswxijDaCVNZRiRTO3HQDLsdu1ZtmIUvV4yPp+rvWm5j0y0TG/S61cuijTg==",
+   "sha256": "f1c0efff7a48011a8ad317c555fd043ef6e427c78b00ca2d438682958d880600",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1071,
+     "sha256": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9"
+    }
+   ],
+   "status": "ok",
+   "packageName": "use-callback-ref",
+   "packageVersion": "1.3.3"
+  },
+  {
+   "name": "use-intl",
+   "version": "4.14.1",
+   "slug": "use-intl@4.14.1",
+   "tarball": "https://registry.npmjs.org/use-intl/-/use-intl-4.14.1.tgz",
+   "lockIntegrity": "sha512-p6Ggq6AZJDJQpjj4WEjByfid1IEifH7OYpL283y29dzVT2M6vbMoHmYA9KQ/L1A9jHED8uzCNvWic0mJ23kU5A==",
+   "sha512": "p6Ggq6AZJDJQpjj4WEjByfid1IEifH7OYpL283y29dzVT2M6vbMoHmYA9KQ/L1A9jHED8uzCNvWic0mJ23kU5A==",
+   "sha256": "cdbd27747e9d38070f1a1f2f1cbf67bcf7cb08add53fa889f3505c97be3cb5f9",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1065,
+     "sha256": "3b438242e38b0d127759910e579d4d024fb9e5a7a3d9948ed0eac814f391543e"
+    }
+   ],
+   "status": "ok",
+   "packageName": "use-intl",
+   "packageVersion": "4.14.1"
+  },
+  {
+   "name": "use-sidecar",
+   "version": "1.1.3",
+   "slug": "use-sidecar@1.1.3",
+   "tarball": "https://registry.npmjs.org/use-sidecar/-/use-sidecar-1.1.3.tgz",
+   "lockIntegrity": "sha512-Fedw0aZvkhynoPYlA5WXrMCAMm+nSWdZt6lzJQ7Ok8S6Q+VsHmHpRWndVRJ8Be0ZbkfPc5LRYH+5XrzXcEeLRQ==",
+   "sha512": "Fedw0aZvkhynoPYlA5WXrMCAMm+nSWdZt6lzJQ7Ok8S6Q+VsHmHpRWndVRJ8Be0ZbkfPc5LRYH+5XrzXcEeLRQ==",
+   "sha256": "06e3040fe38ac958402bbda2cd640b556786048b6bd3d97900eec1d80702c0f8",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1071,
+     "sha256": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9"
+    }
+   ],
+   "status": "ok",
+   "packageName": "use-sidecar",
+   "packageVersion": "1.1.3"
+  },
+  {
+   "name": "use-sync-external-store",
+   "version": "1.6.0",
+   "slug": "use-sync-external-store@1.6.0",
+   "tarball": "https://registry.npmjs.org/use-sync-external-store/-/use-sync-external-store-1.6.0.tgz",
+   "lockIntegrity": "sha512-Pp6GSwGP/NrPIrxVFAIkOQeyw8lFenOHijQWkUTrDvrF4ALqylP2C/KCkeS9dpUM3KvYRQhna5vt7IL95+ZQ9w==",
+   "sha512": "Pp6GSwGP/NrPIrxVFAIkOQeyw8lFenOHijQWkUTrDvrF4ALqylP2C/KCkeS9dpUM3KvYRQhna5vt7IL95+ZQ9w==",
+   "sha256": "4f003b4c39114ca6a6989033ae2013a583fbd4073ee40badb7dd9cbacc1af3ae",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1088,
+     "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    }
+   ],
+   "status": "ok",
+   "packageName": "use-sync-external-store",
+   "packageVersion": "1.6.0"
+  },
+  {
+   "name": "victory-vendor",
+   "version": "37.3.6",
+   "slug": "victory-vendor@37.3.6",
+   "tarball": "https://registry.npmjs.org/victory-vendor/-/victory-vendor-37.3.6.tgz",
+   "lockIntegrity": "sha512-SbPDPdDBYp+5MJHhBCAyI7wKM3d5ivekigc2Dk2s7pgbZ9wIgIBYGVw4zGHBml/qTFbexrofXW6Gu4noGxrOwQ==",
+   "sha512": "SbPDPdDBYp+5MJHhBCAyI7wKM3d5ivekigc2Dk2s7pgbZ9wIgIBYGVw4zGHBml/qTFbexrofXW6Gu4noGxrOwQ==",
+   "sha256": "fcd31088a50fca4c489892a77c3e86e7662cc40a3249606cc3d9130950295483",
+   "integrityVerified": true,
+   "packageLicense": "MIT AND ISC",
+   "files": [
+    {
+     "path": "lib-vendor/d3-array/LICENSE",
+     "bytes": 731,
+     "sha256": "faa682e3e430941f958d26180458f5934a62f58dac4d70ccdd15608c15d0f884"
+    },
+    {
+     "path": "lib-vendor/d3-color/LICENSE",
+     "bytes": 731,
+     "sha256": "faa682e3e430941f958d26180458f5934a62f58dac4d70ccdd15608c15d0f884"
+    },
+    {
+     "path": "lib-vendor/d3-ease/LICENSE",
+     "bytes": 1504,
+     "sha256": "b989d9085148d21ff64a75e14462aefa06b2589a55553b07b1460c70081c7d08"
+    },
+    {
+     "path": "lib-vendor/d3-format/LICENSE",
+     "bytes": 731,
+     "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee"
+    },
+    {
+     "path": "lib-vendor/d3-interpolate/LICENSE",
+     "bytes": 731,
+     "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee"
+    },
+    {
+     "path": "lib-vendor/d3-path/LICENSE",
+     "bytes": 731,
+     "sha256": "0ab21426fad1e8b819ea8ab4c7faf5a24d4fca9c01572fe722490d600bba0d22"
+    },
+    {
+     "path": "lib-vendor/d3-scale/LICENSE",
+     "bytes": 731,
+     "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee"
+    },
+    {
+     "path": "lib-vendor/d3-shape/LICENSE",
+     "bytes": 731,
+     "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee"
+    },
+    {
+     "path": "lib-vendor/d3-time-format/LICENSE",
+     "bytes": 731,
+     "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee"
+    },
+    {
+     "path": "lib-vendor/d3-time/LICENSE",
+     "bytes": 731,
+     "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee"
+    },
+    {
+     "path": "lib-vendor/d3-timer/LICENSE",
+     "bytes": 731,
+     "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee"
+    },
+    {
+     "path": "lib-vendor/d3-voronoi/LICENSE",
+     "bytes": 2656,
+     "sha256": "ad6cf57648385d6c40a29f73c55e42922dd793823df5ea265ccd834873bf09b9"
+    },
+    {
+     "path": "lib-vendor/internmap/LICENSE",
+     "bytes": 726,
+     "sha256": "9ea8903938dab5f12c4572d60725069bec2d1b0dc3bcc210b09bae946a5ebb1f"
+    }
+   ],
+   "status": "ok",
+   "packageName": "victory-vendor",
+   "packageVersion": "37.3.6"
+  },
+  {
+   "name": "zustand",
+   "version": "5.0.15",
+   "slug": "zustand@5.0.15",
+   "tarball": "https://registry.npmjs.org/zustand/-/zustand-5.0.15.tgz",
+   "lockIntegrity": "sha512-MpSEjRiBkA9crSYeOUH32rJC7SVqAbm0Fqcqge/bUi2PPoLcBWKOsG+C8mevmpr8TwXHBVkChbbJiyvkE+i/3A==",
+   "sha512": "MpSEjRiBkA9crSYeOUH32rJC7SVqAbm0Fqcqge/bUi2PPoLcBWKOsG+C8mevmpr8TwXHBVkChbbJiyvkE+i/3A==",
+   "sha256": "dc60866da01a09f07555726d60d85c72d6674988a0dfa4acf0a7dc7ce9216dc3",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1070,
+     "sha256": "c1e6e266563517467b1bf874817d23e426f3149252bd7d42758cd697514b8417"
+    }
+   ],
+   "status": "ok",
+   "packageName": "zustand",
+   "packageVersion": "5.0.15"
+  }
+ ]
+}

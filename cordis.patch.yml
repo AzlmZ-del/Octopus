@@ -1,0 +1,4 @@
+- insert:
+    - id: octopus
+      name: '@local/local-octopus'
+      config: {}

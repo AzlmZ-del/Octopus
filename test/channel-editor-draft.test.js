@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+const client=readFileSync(new URL('../lib/client.js',import.meta.url),'utf8');
+const start=client.indexOf('function YGe('),end=client.indexOf('var f0,p0,XGe',start);
+const node=(type,props)=>({type,props});
+const find=(tree,predicate)=>{if(!tree||typeof tree!=='object')return null;if(predicate(tree))return tree;for(const child of [tree.props?.children].flat(Infinity)){const found=find(child,predicate);if(found)return found}return null};
+test('invalid unsaved channel draft survives editor tabs and refreshed detail props',()=>{
+ let cursor=0;const slots=[],effects=[];let requests=0;
+ const mutations=()=>({isPending:false,mutateAsync:async()=>{requests++;return{id:7}}});
+ const react={useState(initial){const i=cursor++;if(!(i in slots))slots[i]=typeof initial==='function'?initial():initial;return[slots[i],v=>slots[i]=typeof v==='function'?v(slots[i]):v]},useRef(initial){const i=cursor++;return slots[i]??={current:initial}},useEffect(fn,deps){effects.push({fn,deps})}};
+ const env={f0:react,p0:{jsx:node,jsxs:node},$g:()=>key=>key,WGe:()=>'zh_hans',w$:()=>({setIsOpen(){}}),hWe:mutations,gWe:mutations,sWe:mutations,jGe:e=>({...e,keys:e.keys.map(k=>({...k})),models:[...e.models]}),PGe:{},P1:'label',M1:'input',F1:'switch',hA:'button',Q1:'button',iy:'plus',dy:'delete',mv:'back',HGe:'keys',RGe:'models',OctopusChannelBalance:'balance',octoParamOverrideResize(){},window:{setTimeout(){throw Error('invalid drafts must not autosave')},clearTimeout(){}},document:{addEventListener(){},removeEventListener(){}}};
+ const render=runInNewContext(client.slice(start,end)+';YGe',env);
+ const channel={id:7,name:'Original',base_url:'https://fixture.invalid',keys:[{name:'key',key:'fixture'}],models:['fixture'],custom_header:[],balance_config:{divisor:1},openai_chat_completion_path:'/v1/chat/completions',openai_response_path:'/v1/responses',anthropic_message_path:'/v1/messages',openai_image_generation_path:'/v1/images/generations',openai_image_edit_path:'/v1/images/edits',param_override:'',channel_proxy:'',match_regex:''};
+ const draw=props=>{cursor=0;effects.length=0;return render(props)};
+ const props={channel,onBack(){}};let tree=draw(props);
+ const name=()=>find(tree,n=>n.type==='input'&&n.props.id==='channel-7-name');
+ name().props.onChange({target:{value:''}});tree=draw(props);
+ find(tree,n=>n.type==='button'&&n.props.children==='stepAdvanced').props.onClick();tree=draw(props);
+ find(tree,n=>n.type==='button'&&n.props.children==='stepConnection').props.onClick();
+ tree=draw({channel:{...channel,name:'Externally refreshed'},onBack:props.onBack});
+ assert.equal(name().props.value,'');
+ for(const effect of effects)effect.fn();
+ assert.equal(requests,0);
+ assert.equal(find(tree,n=>n.type==='button'&&n.props.type==='submit').props.disabled,true);
+});

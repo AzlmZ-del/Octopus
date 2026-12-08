@@ -1,0 +1,262 @@
+const React = require('react');
+const ReactDOM = require('react-dom');
+const createPortal = ReactDOM && typeof ReactDOM.createPortal === 'function'
+  ? ReactDOM.createPortal
+  : ReactDOM?.default?.createPortal;
+const h = React.createElement;
+const PANEL_ID = 'octopus';
+const NS = 'octopus';
+const PROPERTY_STYLE_ID = 'dsh-octopus-properties';
+const HOST_STYLE_ID = 'dsh-octopus-host-styles';
+const DICTS = {
+  zh: { panel: 'Octopus 网关' },
+  en: { panel: 'Octopus Gateway' },
+};
+
+const HOST_CSS = `
+[data-slot="sidebar.footer.action"]>.octo-footer-seat{flex:none;min-width:0}
+.octo-footer-entry{box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;height:42px;margin:4px 0;padding:0 9px;border:0;border-inline:var(--dsh-sidebar-paint-inset,3px) solid transparent;border-radius:var(--dsw-radius-md,12px);background:transparent;color:var(--dsw-alias-label-primary,inherit);font:inherit;font-size:14px;line-height:22px;cursor:pointer;overflow:hidden;transition:background-color 140ms ease,color 140ms ease}
+.octo-footer-entry:hover{background:var(--dsw-alias-interactive-bg-hover,rgba(38,49,72,.06))}
+.octo-footer-entry[data-active="true"]{background:var(--dsw-alias-interactive-bg-hover,rgba(38,49,72,.08));color:var(--dsw-alias-brand-primary,#4a7c59)}
+.octo-footer-entry:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4a7c59);outline-offset:-2px}
+.octo-footer-entry[data-octo-restored-focus]:focus{outline:none!important;box-shadow:none!important}
+.octo-footer-entry svg{flex:none;width:17px;height:17px}
+.octo-footer-entry span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.octo-footer-entry.rail{width:36px;height:36px;margin:6px auto;padding:0;border-inline:0;justify-content:center;border-radius:50%;gap:0}
+.octo-footer-entry.rail svg{width:18px;height:18px}
+@keyframes octo-overlay-fade{from{opacity:0}to{opacity:1}}
+@keyframes octo-window-pop{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.octo-floating-overlay:not([open]){display:none}
+.octo-floating-overlay::backdrop{background:transparent}
+.octo-floating-overlay{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;overflow:hidden;color:inherit;z-index:2147482900;-webkit-app-region:no-drag;display:flex;align-items:center;justify-content:center;padding:max(20px,var(--dsh-windows-titlebar-height,0px)) 20px 20px;box-sizing:border-box;background:var(--dsw-alias-bg-mask-1,rgba(12,18,15,.36));backdrop-filter:blur(4px);animation:octo-overlay-fade 160ms ease-out both}
+.octo-floating-window{position:relative;width:min(1180px,calc(100vw - 40px));height:min(820px,calc(100dvh - max(40px,var(--dsh-windows-titlebar-height,0px) + 24px)));min-height:420px;display:flex;flex-direction:column;border-radius:24px;border:1px solid var(--dsw-alias-border-l1,rgba(120,128,120,.26));box-shadow:0 24px 68px rgba(0,0,0,.26),0 4px 16px rgba(0,0,0,.1);overflow:hidden;isolation:isolate;animation:octo-window-pop 200ms cubic-bezier(.22,1,.36,1) both}
+@media (max-width:640px){.octo-floating-overlay{padding:max(10px,var(--dsh-windows-titlebar-height,0px)) 8px 8px}.octo-floating-window{width:calc(100vw - 16px);height:calc(100dvh - max(18px,var(--dsh-windows-titlebar-height,0px) + 10px));border-radius:18px}}
+@media (prefers-reduced-motion:reduce){.octo-floating-overlay,.octo-floating-window{animation:none!important}}
+`;
+
+function ensureHostStyles() {
+  if (typeof document === 'undefined') return;
+  let style = document.getElementById(HOST_STYLE_ID);
+  if (!style) {
+    style = document.createElement('style');
+    style.id = HOST_STYLE_ID;
+    style.textContent = HOST_CSS;
+    document.head.appendChild(style);
+  }
+}
+
+function OctopusIcon({ size = 18 }) {
+  return h('svg', {
+    width: size, height: size, viewBox: '0 0 36 36', fill: 'none', stroke: 'currentColor',
+    strokeWidth: 2.35, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true,
+  },
+  h('path', { d: 'M8.4 30Q11.6 30 11.6 27.76Q11.6 26.8 10.92 26.12C10 25.2 6.8 22 6.8 17.2C6.8 10.8 11.6 6 18 6C24.4 6 29.2 10.8 29.2 17.2C29.2 22 26 25.2 25.08 26.12Q24.4 26.8 24.4 27.76Q24.4 30 27.6 30' }),
+  h('path', { d: 'M15.76 25.84V28.4C15.76 29.28 15.04 30 14.16 30' }),
+  h('path', { d: 'M20.24 25.84V28.4C20.24 29.28 20.96 30 21.84 30' }));
+}
+
+function mapLocale(id) {
+  const value = String(id || '').toLowerCase();
+  if (value.startsWith('zh')) return /hant|tw|hk|mo/.test(value) ? 'zh_hant' : 'zh_hans';
+  return 'en';
+}
+
+function readHost(ctx) {
+  const theme = ctx.get('theme');
+  let scheme = document.body && document.body.hasAttribute('data-ds-dark-theme') ? 'dark' : 'light';
+  try {
+    const active = theme && theme.getTheme().active;
+    if (active && active.colorScheme) scheme = active.colorScheme;
+  } catch (_) { /* theme service unavailable */ }
+  const locale = ctx.get('locale');
+  let localeId = navigator.language;
+  try {
+    if (locale) localeId = locale.getLocale().active;
+  } catch (_) { /* locale service unavailable */ }
+  return { scheme, locale: mapLocale(localeId) };
+}
+
+function hasInnerOctopusOverlay(hostNode) {
+  const sr = hostNode && (hostNode.shadowRoot || hostNode.firstElementChild?.shadowRoot);
+  if (!sr) return false;
+  if (sr.querySelector('dialog[open]')) return true;
+  const portal = sr.querySelector('.octo-portal');
+  if (!portal || portal.childElementCount === 0) return false;
+  return Array.from(portal.querySelectorAll('.octo-dialog-wrap, [role="dialog"], [role="alertdialog"], [role="listbox"], [role="menu"], [data-slot="popover-content"]')).some(node => {
+    const dialog = node.querySelector('[data-octo-dialog-state]') || node;
+    return !dialog.closest('[data-octo-dialog-state="closed"], [data-state="closed"]');
+  });
+}
+
+function createFloatingModal(ctx) {
+  return function OctopusFloatingModal({ onClose, triggerRef }) {
+    const hostRef = React.useRef(null);
+    const closeRef = React.useRef(onClose);
+    const dialogRef = React.useRef(null);
+    closeRef.current = onClose;
+
+    React.useEffect(() => {
+      const node = hostRef.current;
+      if (!node) return undefined;
+      const dialog = dialogRef.current;
+      dialog.showModal();
+      const close = () => closeRef.current?.();
+      const handle = OctopusApp.mount(node, { ...readHost(ctx), onClose: close });
+      const sync = () => handle.update({ ...readHost(ctx), onClose: close });
+      const offs = [];
+      const themeService = ctx.get('theme');
+      if (themeService) offs.push(ctx.on('theme/change', sync));
+      const localeService = ctx.get('locale');
+      if (localeService && typeof localeService.subscribe === 'function') offs.push(localeService.subscribe(sync));
+      const observer = new MutationObserver(sync);
+      observer.observe(document.body, { attributes: true, attributeFilter: ['data-ds-dark-theme', 'class'] });
+      return () => {
+        observer.disconnect();
+        for (const off of offs) { try { off(); } catch (_) { /* already disposed */ } }
+        const root = node.shadowRoot || node.firstElementChild?.shadowRoot;
+        for (const inner of root?.querySelectorAll('dialog[open]') || []) inner.close();
+        if (triggerRef?.current?.isConnected) triggerRef.current.setAttribute('data-octo-restored-focus', '');
+        dialog.close();
+        handle.unmount();
+        if (triggerRef?.current?.isConnected) {
+          try { triggerRef.current.focus({ preventScroll: true }); } catch (_) {}
+        }
+      };
+    }, []);
+
+    const onKeyDown = React.useCallback((event) => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      if (hasInnerOctopusOverlay(hostRef.current)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      closeRef.current?.();
+    }, []);
+
+    React.useEffect(() => {
+      window.addEventListener('keydown', onKeyDown);
+      return () => window.removeEventListener('keydown', onKeyDown);
+    }, [onKeyDown]);
+
+    return h('dialog', {
+      ref: dialogRef,
+      onCancel: (event) => {
+        if (event.target !== event.currentTarget) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (!hasInnerOctopusOverlay(hostRef.current)) closeRef.current?.();
+      },
+      className: 'octo-floating-overlay',
+      role: 'dialog',
+      'aria-modal': 'true',
+      'aria-label': readHost(ctx).locale === 'en' ? 'Octopus Gateway' : 'Octopus 网关',
+      onPointerDownCapture: (event) => {
+        const panel = event.currentTarget.firstElementChild;
+        const inside = event.nativeEvent.composedPath().includes(panel) || panel.contains(event.target);
+        if (!inside) {
+          event.preventDefault();
+          event.stopPropagation();
+          closeRef.current?.();
+        }
+      },
+      onClick: (event) => event.stopPropagation(),
+      onKeyDown: (event) => {
+        onKeyDown(event);
+        event.stopPropagation();
+      },
+    }, h('div', {
+      className: 'octo-floating-window',
+    }, h('div', {
+      ref: hostRef,
+      'data-octopus-host': '',
+      style: { height: '100%', width: '100%', minHeight: 0, minWidth: 0, flex: '1 1 auto', overflow: 'hidden' },
+    })));
+  };
+}
+
+function createSidebarLauncher(ctx, labelThunk) {
+  const FloatingModal = createFloatingModal(ctx);
+  return function OctopusSidebarLauncher(props) {
+    const [open, setOpen] = React.useState(false);
+    const triggerRef = React.useRef(null);
+    React.useEffect(() => { ensureHostStyles(); }, []);
+    const wide = Boolean(props && props.wide);
+    const title = typeof labelThunk === 'function' ? labelThunk() : 'Octopus 网关';
+    const button = h('button', {
+      type: 'button',
+      ref: triggerRef,
+      className: wide ? 'octo-footer-entry octo-footer-seat' : 'octo-footer-entry rail octo-footer-seat',
+      'data-active': open ? 'true' : undefined,
+      title,
+      'aria-label': title,
+      'aria-haspopup': 'dialog',
+      'aria-expanded': open,
+      onBlur: (event) => event.currentTarget.removeAttribute('data-octo-restored-focus'),
+      onKeyDown: (event) => event.currentTarget.removeAttribute('data-octo-restored-focus'),
+      onPointerDown: (event) => event.currentTarget.removeAttribute('data-octo-restored-focus'),
+      onClick: (event) => {
+        event.stopPropagation();
+        ensureHostStyles();
+        setOpen((prev) => !prev);
+      },
+    }, h(OctopusIcon, { size: 18 }), wide ? h('span', null, title) : null);
+
+    const modal = open && typeof createPortal === 'function' && typeof document !== 'undefined' && document.body
+      ? createPortal(h(FloatingModal, { onClose: () => setOpen(false), triggerRef }), document.body)
+      : null;
+    return modal ? h(React.Fragment, null, button, modal) : button;
+  };
+}
+
+function createPanel(ctx) {
+  return function OctopusPanel() {
+    const ref = React.useRef(null);
+    React.useEffect(() => {
+      const node = ref.current;
+      if (!node) return undefined;
+      const handle = OctopusApp.mount(node, { ...readHost(ctx), onClose: null });
+      const sync = () => handle.update({ ...readHost(ctx), onClose: null });
+      const offs = [];
+      const themeService = ctx.get('theme');
+      if (themeService) offs.push(ctx.on('theme/change', sync));
+      const localeService = ctx.get('locale');
+      if (localeService && typeof localeService.subscribe === 'function') offs.push(localeService.subscribe(sync));
+      const observer = new MutationObserver(sync);
+      observer.observe(document.body, { attributes: true, attributeFilter: ['data-ds-dark-theme', 'class'] });
+      return () => {
+        observer.disconnect();
+        for (const off of offs) { try { off(); } catch (_) { /* already disposed */ } }
+        handle.unmount();
+      };
+    }, []);
+    return h('div', {
+      ref,
+      'data-octopus-host': '',
+      style: { height: '100%', width: '100%', minHeight: 0, minWidth: 0, flex: '1 1 auto', overflow: 'hidden' },
+    });
+  };
+}
+
+return {
+  inject: ['slots', 'locale', 'theme'],
+  apply(ctx) {
+    ensureHostStyles();
+    ctx.effect(() => OctopusApp.preload(readHost(ctx)), 'octopus: home preload');
+    ctx.effect(() => {
+      const offs = Object.keys(DICTS).map((id) => ctx.locale.register(NS, id, DICTS[id]));
+      return () => { for (const off of offs) off(); };
+    }, 'octopus: dictionaries');
+    ctx.effect(() => () => {
+      for (const id of [PROPERTY_STYLE_ID, HOST_STYLE_ID]) {
+        const style = document.getElementById(id);
+        if (style) style.remove();
+      }
+    }, 'octopus: host styles');
+    const t = ctx.locale.bind(NS);
+    ctx.slots.inject('sidebar.footer.action', () => ctx.slots.register({
+      name: 'sidebar.footer.action', id: PANEL_ID, order: 8, label: () => t('panel'), locale: NS,
+    }, createSidebarLauncher(ctx, () => t('panel'))));
+    ctx.slots.inject('main', () => ctx.slots.register({
+      name: 'main', key: PANEL_ID, locale: NS,
+    }, createPanel(ctx)));
+  },
+};

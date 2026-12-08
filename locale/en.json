@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Octopus gateway",
+    "description": "Local LLM aggregation, failover routing, channel/group management, model pricing, and live request logs integrated into DSH. Open the Octopus tab from the left sidebar to configure channels and groups, then select any group under provider octopus in chats."
+  }
+}

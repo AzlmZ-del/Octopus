@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Local data and credentials
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.pem
+*.key
+
+# Diagnostics, archives and backups
+tmp/
+coverage/
+web/dist/
+*.log
+*.jsonl
+*.tgz
+*.bak
+*.bak.*
+*.before-*
+*~
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

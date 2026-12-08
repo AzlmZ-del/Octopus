@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+const source=readFileSync(new URL('../lib/model-config-ui.js',import.meta.url),'utf8');
+const factory=runInNewContext(source+';createOctopusModelConfigUI');
+const h=(type,props,...children)=>({type,props,children});
+const React={createElement:h,Fragment:'fragment',useState:value=>[value,()=>{}]};
+const ui=factory(React,()=>{},()=>{},()=>null);
+test('shared parameter styles equal the default button stylesheet without altering button behavior',()=>{
+ const ordinary=ui.OpenButton({name:'fixture',channelId:7});
+ const shared=ui.OpenButton({name:'fixture',channelId:7,includeStyles:false});
+ assert.equal(ordinary.children[0].type,ui.Styles);
+ assert.equal(shared.children[0],null);
+ assert.equal(ui.Styles().type,'style');
+ assert.ok(ui.Styles().children[0].includes('.octo-mc-scroll'));
+ assert.equal(ordinary.children[1].type,shared.children[1].type);
+ assert.equal(ordinary.children[1].props.title,shared.children[1].props.title);
+ assert.equal(String(ordinary.children[1].props.onClick),String(shared.children[1].props.onClick));
+});
+test('shared button still awaits ensureSaved and opens or closes its parameter drawer',async()=>{
+ let cursor=0;const slots=[];let saved=0;
+ const runtime={...React,useState(initial){const i=cursor++;if(!(i in slots))slots[i]=initial;return[slots[i],v=>slots[i]=v];}};
+ const local=factory(runtime,()=>{},()=>{},()=>null);
+ const render=ensureSaved=>{cursor=0;return local.OpenButton({name:'fixture',channelId:0,includeStyles:false,ensureSaved});};
+ const before=render(async()=>{saved++;return 7;});
+ await before.children[1].props.onClick();assert.equal(saved,1);
+ const open=render();const drawer=open.children.at(-1);
+ assert.equal(drawer.type,local.Drawer);assert.equal(drawer.props.channelId,7);assert.equal(drawer.props.name,'fixture');
+ drawer.props.onClose();assert.equal(render().children.at(-1),null);
+ await render(async()=>{throw Error('save failed');}).children[1].props.onClick();
+ assert.equal(render().children.at(-1),null);assert.equal(render().children[2].children[0],'save failed');
+});
+test('channel model tab owns one stylesheet even when its filtered rows are empty',()=>{
+ const client=readFileSync(new URL('../lib/client.js',import.meta.url),'utf8');
+ const start=client.indexOf('function RGe('),end=client.indexOf('var a0,zGe,J,o0',start);
+ const body=client.slice(start,end);
+ assert.equal(body.split('(0,J.jsx)(octoModelUI().Styles,{})').length-1,1);
+ assert.equal(body.split('ensureSaved:octoEnsureSaved,includeStyles:!1').length-1,2);
+ assert.ok(body.indexOf('octoModelUI().Styles')<body.indexOf('children:ee.length===0'));
+});
