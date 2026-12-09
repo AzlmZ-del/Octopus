@@ -1,17 +1,15 @@
 # Octopus 修复与发行候选验收
 
-## 1.0.1 发布准备（2026-12-10）
+## 1.0.0 独立包发布准备（2026-12-10）
 
-用户已确认公开 GitHub 仓库，并确认拥有 npm `dsh-octopus` 发布权限。本次版本为 `1.0.1`，避免覆盖 npm 已存在的 `1.0.0`。清单已移除 `private: true`，固定向 npm 官方 registry 公开发布。npm 当前未登录，短包名仍解析到既有 `1.0.0`，在 npm 发布成功前不能将它当成本次代码。
+npm 包名已改为 `dsh-octopus-gateway`，与已存在的 `dsh-octopus` 分离；插件显示名称仍为 Octopus。起始版本按用户要求为 `1.0.0`。GitHub 仓库公开，npm 包发布后，DSH 客户端应输入 `dsh-octopus-gateway` 安装本包。
 
-GitHub 仓库已公开，`main` 和 `rebuild-octopus-client` 已推送到 `ec4a1f432d6d79d06e84ef46aef7746368a1acd9`。GitHub [v1.0.1 预发布](https://github.com/AzlmZ-del/Octopus/releases/tag/v1.0.1) 已创建，附件 `dsh-octopus-1.0.1.tgz` 含 553 个文件、10,044,337 字节，SHA-256 为 `66a32686b6d941de0d7ef888f2328e5988d0c536cc8b1a2db06a2bee6b0d4e9c`；包内全部文件与该提交逐字节相同。首次 Release 请求曾 TLS 超时，检查远端后重试成功。
+此前的 `dsh-octopus` 1.0.1 预发布属于旧包名候选，不作为本次发行入口。当前代码将运行时 bundle 与 ModuleLoader ID 统一为 `dsh-octopus-gateway`；内部 HTTP 路由 `/__dsh-octopus` 保持不变，避免改变应用 API。
 
-npm 发布预演通过，但当前机器 `npm whoami` 返回 ENEEDAUTH，尚未实际发布 `1.0.1`，registry 的 `latest` 仍为 `1.0.0`。维护者需在本机终端完成 `npm login`；不要将令牌或验证码发到聊天。登录后应发布上述已验证 tgz（不要用会遗漏必要文件的默认目录打包），再核对 registry 版本、来源与摘要。
-
-GitHub 源码与附件发布、npm 发布是独立步骤。以下为修复阶段验收，业务源码未因版本更新而改变。实际 Desktop 使用、真实上游及迁移的未验证边界继续有效。
+GitHub 源码与附件发布、npm 发布是独立步骤。实际 npm 登录、发布和 registry 核验仍待完成；不要把 GitHub Release 当成 npm 短包名发布。
 
 
-核实日期：2026-12-10（Asia/Shanghai）。比较基线：`904915d685ae9cb9926d4c3bae7bf8c39abc1edd`，分支 `rebuild-octopus-client`。本轮修改尚未提交，包含开工前已有修改及本轮修复；以 `git status --short` 为准。远程 `AzlmZ-del/Octopus` 实测为私有，未列出 Release 或标签。本轮没有提交、推送、创建标签、发布或操作日常 Desktop 插件。
+核实日期：2026-12-10（Asia/Shanghai）。比较基线：`904915d685ae9cb9926d4c3bae7bf8c39abc1edd`，分支 `rebuild-octopus-client`。本轮改名修改尚未提交，包含此前已验证修复及本次独立包名调整；以 `git status --short` 为准。远程 `AzlmZ-del/Octopus` 已公开，旧 `v1.0.1` 预发布仍保留为历史候选，不代表本次包名发行。
 
 ## 本轮结果
 
@@ -43,9 +41,9 @@ GitHub 源码与附件发布、npm 发布是独立步骤。以下为修复阶段
 | 解包验证 | 入口语法、严格材料校验、根依赖离线冻结禁脚本安装通过 |
 | 差异检查 | 保留既有 CRLF；`git -c core.whitespace=cr-at-eol diff --check` 通过 |
 
-客户端 SHA-256：`3af2382f0efcb5e71bfdbfd4b2a1bfbc31a9325caf5d76a05ba0146f3e74f8c4`。
+客户端 SHA-256：`923ef5c9bafd512295e82531f70b2e5ae596efe432148f96861ab1e10bf384ca`。
 
-候选附件位于 `tmp/release/dsh-octopus-1.0.0.tgz`，最终归档摘要及字节核验结果见同目录 `verification.json`。摘要不写入包内文档，以避免摘要自引用。npm dry-run 清单需由 `pack-release.py` 补入根 `pnpm-lock.yaml`、参考快照 `.gitignore` 与 `web/.npmrc`，不能直接用 npm pack 替代。
+本次候选附件将位于 `tmp/release/dsh-octopus-gateway-1.0.0.tgz`，最终归档摘要及字节核验结果见同目录 `verification.json`。摘要不写入包内文档，以避免摘要自引用。npm dry-run 清单需由 `pack-release.py` 补入根 `pnpm-lock.yaml`、参考快照 `.gitignore` 与 `web/.npmrc`，不能直接用 npm pack 替代。
 
 独立重建报告保存在 `tmp/octopus-release-source/clean-build-Qpb2kx/result.json`。本轮开工前修改的回退副本保存在 `tmp/repair-20261210/baseline-20261210-011141/`；临时材料供本地排错，不进入发行包。
 
@@ -57,6 +55,6 @@ GitHub 源码与附件发布、npm 发布是独立步骤。以下为修复阶段
 
 ## 历史记录边界
 
-历史 1.0.0 Release 和 `v1.0.0` 标签曾撤回，当前版本字段不代表重新发布授权。2026-12-09 的片段组装版曾有 415 项根回归及用户手动 Desktop 使用确认，随后移除临时插件并恢复旧插件；这些均不作为当前维护源码候选的运行通过证据。
+旧包名的历史 1.0.0 Release 和 `v1.0.0` 标签曾撤回；本次 `dsh-octopus-gateway@1.0.0` 是独立 npm 包的起始版本。2026-12-09 的片段组装版曾有 415 项根回归及用户手动 Desktop 使用确认，随后移除临时插件并恢复旧插件；这些均不作为当前维护源码候选的运行通过证据。
 
 历史压缩客户端原始未压缩源码与精确依赖谱系仍未证实。当前包随附自身维护源码、锁文件和构建记录，严格检查针对当前实现；不宣称找回历史原版源码。详细来源与旧归档调查见 [SOURCE-PROVENANCE.md](SOURCE-PROVENANCE.md) 和 [NOTICE.md](../NOTICE.md)。

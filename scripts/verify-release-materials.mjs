@@ -86,7 +86,7 @@ export function verifyReleaseMaterials(directory) {
     if (provenance.buildType === 'preserved-client-assembly') {
       assert.equal(provenance.entry, 'src/legacy/client-prefix.js.txt');
       const text = path => read(path).toString('utf8');
-      const expected = text('src/legacy/client-prefix.js.txt').replace("id: '@local/local-octopus'", "id: 'dsh-octopus'")
+      const expected = text('src/legacy/client-prefix.js.txt').replace("id: '@local/local-octopus'", "id: 'dsh-octopus-gateway'")
         + text('lib/model-config-ui.js').trimEnd() + '\n' + text('src/legacy/client-suffix.js.txt')
         + text('src/dsh/adapter-body.js.txt') + text('src/dsh/loader-end.js.txt');
       assert.equal(text(provenance.output), expected, 'Preserved client assembly differs');

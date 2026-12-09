@@ -1,4 +1,4 @@
-# dsh-octopus
+# Octopus
 
 Octopus 是适用于 DeepSeek Harness（DSH）的本地多渠道 LLM 网关。你可以把多个模型服务接入渠道，再通过分组在对话中选择和切换模型。
 
@@ -13,7 +13,7 @@ Octopus 是适用于 DeepSeek Harness（DSH）的本地多渠道 LLM 网关。�
 
 ## 使用
 
-npm 发布完成后，在 DSH 客户端的“插件 → 添加插件”中输入 `dsh-octopus` 即可安装最新版本；输入 `dsh-octopus@1.0.1` 可固定本次版本。仅上传 GitHub Release 不会更新 npm 短包名。当前发布状态见 [RELEASE-STATUS.md](docs/RELEASE-STATUS.md)。
+npm 发布完成后，在 DSH 客户端的“插件 → 添加插件”中输入 `dsh-octopus-gateway` 即可安装最新版本；输入 `dsh-octopus-gateway@1.0.0` 可固定本次版本。当前发布状态见 [RELEASE-STATUS.md](docs/RELEASE-STATUS.md)。
 
 也可以安装 GitHub Release 的 `.tgz` 附件。包内已包含客户端产物，无需使用者安装前端依赖或运行构建。
 
@@ -22,7 +22,7 @@ npm 发布完成后，在 DSH 客户端的“插件 → 添加插件”中输入
 ```json
 {
   "action": "install_bundle",
-  "target": "D:/Downloads/dsh-octopus-1.0.1.tgz",
+  "target": "D:/Downloads/dsh-octopus-gateway-1.0.0.tgz",
   "enabled": true
 }
 ```

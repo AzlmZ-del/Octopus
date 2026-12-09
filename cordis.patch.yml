@@ -1,6 +1,6 @@
 - insert:
-    - id: octopus
-      name: 'dsh-octopus'
+    - id: octopus-gateway
+      name: 'dsh-octopus-gateway'
       config:
         providers:
           local:

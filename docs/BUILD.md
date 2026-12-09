@@ -51,12 +51,12 @@ node scripts/check-clean-build.mjs /absolute/path/to/pnpm.mjs /absolute/path/to/
 
 ```sh
 npm pack --dry-run --ignore-scripts --json > tmp/release/pack-files.json
-python scripts/pack-release.py tmp/release/pack-files.json tmp/release/dsh-octopus-1.0.0.tgz
+python scripts/pack-release.py tmp/release/pack-files.json tmp/release/dsh-octopus-gateway-1.0.0.tgz
 ```
 
 [pack-release.py](../scripts/pack-release.py) 需要 Python >= 3.12，依据 npm 白名单补入必要来源文件，固定归档元数据并核对字节。npm 默认可能省略必要隐藏文件，直接 `npm pack` 成功不能替代实际 tgz 验收。解包后检查入口、维护源码、锁文件、补丁、许可、快照及文件字节，再执行严格材料检查；需要重建时先冻结安装依赖。仓库根测试未必在发行白名单中，完整回归应在源码工作树执行。
 
-安装包自带运行产物，使用者安装时不需要重建前端。通过 DSH 插件管理器安装的参数示例见根 [README.md](../README.md)。候选包生成、安装、运行验证与正式 Release 是不同状态；1.0.0 曾撤回，版本字段不构成重新发布授权。
+安装包自带运行产物，使用者安装时不需要重建前端。通过 DSH 插件管理器安装的参数示例见根 [README.md](../README.md)。候选包生成、安装、运行验证与正式 Release 是不同状态；本次 `dsh-octopus-gateway@1.0.0` 是独立包的起始版本。
 
 ## 运行验收边界
 

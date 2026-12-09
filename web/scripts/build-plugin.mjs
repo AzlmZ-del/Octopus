@@ -104,7 +104,7 @@ provenance.runtimeOutput = 'client.js';
 const clientCss = output.filter(item => item.type === 'asset' && item.fileName.endsWith('.css')).map(item => String(item.source)).join('\n');
 assert.ok(clientCss.length, 'Compiled plugin CSS missing');
 provenance.styles = [{ path: 'web/plugin-dist/client-styles.css', sha256: hash(clientCss), sonnerSha256: hash(sonnerStyles), embeddedInClient: true }];
-const prefix = `window.__ModuleLoader__.load({\n  id: 'dsh-octopus',\n  factory(require) {\n`;
+const prefix = `window.__ModuleLoader__.load({\n  id: 'dsh-octopus-gateway',\n  factory(require) {\n`;
 const suffix = `\n    return { inject: ['slots', 'locale', 'theme'], apply(ctx) { OctopusPlugin.apply(ctx, require('react'), ${JSON.stringify(clientCss)}); } };\n  }\n});\n`;
 const code = `${prefix}${chunks[0].code}${suffix}`;
 

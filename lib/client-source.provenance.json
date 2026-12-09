@@ -2,7 +2,7 @@
   "entry": "web/src/dsh/release-entry.ts",
   "output": "lib/client-source.js",
   "buildType": "reconstructed-typescript-bundle",
-  "sha256": "3af2382f0efcb5e71bfdbfd4b2a1bfbc31a9325caf5d76a05ba0146f3e74f8c4",
+  "sha256": "923ef5c9bafd512295e82531f70b2e5ae596efe432148f96861ab1e10bf384ca",
   "sourceMap": {
     "path": "web/plugin-dist/client.js.map",
     "sha256": "bcb4ff53c8ab03c9c0baed5295328b28446b953a700a350f0510b0bf69004c5a"
@@ -18,7 +18,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "db375d05714e3dcf4118772603c7f7a9728b9c0086165384dddb944be5f2df03"
+      "sha256": "b341f8280bdf56f2600ccc7a599571a505959fd2a71f82c4f7693cb6f7d1445c"
     },
     {
       "path": "pnpm-lock.yaml",
@@ -46,7 +46,7 @@
     },
     {
       "path": "web/plugin-dist/client.js",
-      "sha256": "3af2382f0efcb5e71bfdbfd4b2a1bfbc31a9325caf5d76a05ba0146f3e74f8c4"
+      "sha256": "923ef5c9bafd512295e82531f70b2e5ae596efe432148f96861ab1e10bf384ca"
     },
     {
       "path": "web/plugin-dist/client.js.map",
@@ -70,7 +70,7 @@
     },
     {
       "path": "web/scripts/build-plugin.mjs",
-      "sha256": "370889c095dd84016b75e297d45f87d240aba785ddd19682dc957f7b2a9fa335"
+      "sha256": "ea479e529c32c7a4eb8665832eedbbe4aefc99112039c0071c02cbee78ec8377"
     },
     {
       "path": "web/scripts/check-model-source.mjs",

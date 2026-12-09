@@ -13,7 +13,7 @@ test('standalone plugin registers through ModuleLoader with only host React and 
     console, setTimeout, clearTimeout, setInterval, clearInterval, queueMicrotask,
     URL, URLSearchParams, TextEncoder, TextDecoder, AbortController,
   });
-  assert.equal(plugin.id, 'dsh-octopus');
+  assert.equal(plugin.id, 'dsh-octopus-gateway');
   const hostModules = new Map([
     ['react', { createElement() {}, useState() {}, useRef() {}, useLayoutEffect() {} }],
     ['react-dom', { createPortal() {} }],

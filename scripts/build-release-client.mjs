@@ -12,7 +12,7 @@ const sources = [
 ];
 const prefix = read(sources[0]);
 assert.equal(prefix.split("id: '@local/local-octopus'").length, 2);
-const bundle = prefix.replace("id: '@local/local-octopus'", "id: 'dsh-octopus'")
+const bundle = prefix.replace("id: '@local/local-octopus'", "id: 'dsh-octopus-gateway'")
   + read(sources[1]).trimEnd() + '\n' + read(sources[2]) + read(sources[3]) + read(sources[4]);
 new Script(bundle, { filename: 'client-source.js' });
 const hash = data => createHash('sha256').update(data).digest('hex');
