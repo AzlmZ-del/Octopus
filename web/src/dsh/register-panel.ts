@@ -1,13 +1,7 @@
 import { createHostPanel } from './panel';
 
 type Panel = ReturnType<typeof createHostPanel>;
-interface PanelSlots {
-    inject(key: 'main', callback: () => () => void): () => void;
-    register(options: { name: 'main'; key: 'octopus' }, component: Panel): () => void;
-}
-export type RegisterPanelContext = Parameters<typeof createHostPanel>[0] & {
-    get(name: 'slots'): PanelSlots | undefined;
-};
+export type RegisterPanelContext = Parameters<typeof createHostPanel>[0];
 
 export function registerHostPanel(
     ctx: RegisterPanelContext,

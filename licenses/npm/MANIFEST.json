@@ -5,13 +5,14 @@
  "sourceReviewAt": "2026-12-08",
  "caveat": "Versions come from the upstream lockfile; they are reference material and do not prove the current Octopus/lib/client.js bundle contains these exact packages. See ../../NOTICE.md sections 4-5.",
  "summary": {
-  "total": 139,
-  "ok": 139,
+  "total": 142,
+  "ok": 142,
   "failed": 0,
   "fromTarball": 136,
   "fromSourceTag": 1,
   "fromSourceGitHead": 1,
-  "fromMaintainerSupplement": 1
+  "fromMaintainerSupplement": 1,
+  "fromLocalFrozenInstall": 3
  },
  "packages": [
   {
@@ -2502,6 +2503,33 @@
   },
   {
    "name": "react",
+   "version": "18.3.1",
+   "slug": "react@18.3.1",
+   "tarball": null,
+   "lockIntegrity": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ==",
+   "sha512": "wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ==",
+   "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1086,
+     "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+     "fromTarball": false
+    }
+   ],
+   "status": "ok-local-frozen-install",
+   "packageName": "react",
+   "packageVersion": "18.3.1",
+   "source": {
+    "type": "local-frozen-pnpm-install",
+    "lockfile": "web/pnpm-lock.yaml",
+    "note": "Installed package bytes verified against the frozen lockfile integrity; no lifecycle scripts executed."
+   }
+  },
+  {
+   "name": "react",
    "version": "19.2.8",
    "slug": "react@19.2.8",
    "tarball": "https://registry.npmjs.org/react/-/react-19.2.8.tgz",
@@ -2541,6 +2569,33 @@
    "status": "ok",
    "packageName": "react-day-picker",
    "packageVersion": "10.0.1"
+  },
+  {
+   "name": "react-dom",
+   "version": "18.3.1",
+   "slug": "react-dom@18.3.1",
+   "tarball": null,
+   "lockIntegrity": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==",
+   "sha512": "5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==",
+   "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1086,
+     "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+     "fromTarball": false
+    }
+   ],
+   "status": "ok-local-frozen-install",
+   "packageName": "react-dom",
+   "packageVersion": "18.3.1",
+   "source": {
+    "type": "local-frozen-pnpm-install",
+    "lockfile": "web/pnpm-lock.yaml",
+    "note": "Installed package bytes verified against the frozen lockfile integrity; no lifecycle scripts executed."
+   }
   },
   {
    "name": "react-dom",
@@ -2659,11 +2714,18 @@
     "mergedBy": "theKashey",
     "mergedAt": "2025-05-26T00:29:27Z",
     "comparison": {
-     "repositoryChangedFiles": ["LICENSE"],
-     "tarballVersions": ["2.3.7", "2.3.8"],
+     "repositoryChangedFiles": [
+      "LICENSE"
+     ],
+     "tarballVersions": [
+      "2.3.7",
+      "2.3.8"
+     ],
      "sameFiles": 26,
      "totalFiles": 27,
-     "diffFiles": ["package/package.json"],
+     "diffFiles": [
+      "package/package.json"
+     ],
      "packageJsonChanges": "version 2.3.7->2.3.8; react-style-singleton ^2.2.1->^2.2.2"
     },
     "evidenceStrength": "high: both npm versions declare MIT; 26/27 tarball files identical, only package metadata differs; upstream maintainer merged PR explicitly supplying the missing MIT text; only LICENSE added relative to v2.3.7 source",
@@ -2826,6 +2888,33 @@
    "status": "ok",
    "packageName": "reselect",
    "packageVersion": "5.3.0"
+  },
+  {
+   "name": "scheduler",
+   "version": "0.23.2",
+   "slug": "scheduler@0.23.2",
+   "tarball": null,
+   "lockIntegrity": "sha512-UOShsPwz7NrMUqhR6t0hWjFduvOzbtv7toDH1/hIrfRNIDBnnBWd0CwJTGvTpngVlmwGCdP9/Zl/tVrDqcuYzQ==",
+   "sha512": "UOShsPwz7NrMUqhR6t0hWjFduvOzbtv7toDH1/hIrfRNIDBnnBWd0CwJTGvTpngVlmwGCdP9/Zl/tVrDqcuYzQ==",
+   "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+   "integrityVerified": true,
+   "packageLicense": "MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "bytes": 1086,
+     "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+     "fromTarball": false
+    }
+   ],
+   "status": "ok-local-frozen-install",
+   "packageName": "scheduler",
+   "packageVersion": "0.23.2",
+   "source": {
+    "type": "local-frozen-pnpm-install",
+    "lockfile": "web/pnpm-lock.yaml",
+    "note": "Installed package bytes verified against the frozen lockfile integrity; no lifecycle scripts executed."
+   }
   },
   {
    "name": "scheduler",

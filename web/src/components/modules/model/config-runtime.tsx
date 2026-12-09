@@ -35,7 +35,7 @@ export function ModelConfigProvider({ portal, children }: { portal: HTMLElement;
     ui.configurePortal(createPortal);
     return ui as unknown as ModelRuntime;
   }, [portal, queries]);
-  return <RuntimeContext value={runtime}>{children}</RuntimeContext>;
+  return <RuntimeContext.Provider value={runtime}>{children}</RuntimeContext.Provider>;
 }
 
 function useModelRuntime() {

@@ -15,6 +15,7 @@ export function IconButton({ tip, asChild, className, ...props }: ComponentProps
     const button = (
         <Comp
             type={asChild ? undefined : 'button'}
+            aria-label={tip}
             className={cn(
                 'inline-flex items-center justify-center text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-50',
                 className,

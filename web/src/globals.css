@@ -164,7 +164,8 @@ html.dark,
     -ms-overflow-style: none;
   }
 
-  body {
+  body,
+  [data-octopus-candidate] {
     @apply bg-background text-foreground;
     isolation: isolate;
   }

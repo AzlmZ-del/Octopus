@@ -132,6 +132,14 @@ const check = (condition: unknown, message: string) => { if (!condition) throw E
     try {
       await act(async () => { for (const owner of appOwners) mount(owner, { locale: 'en' }, { page: 'app' }); });
       await waitFor(() => sources.filter(source => !source.closed).length === 2, 'Application log pages did not subscribe independently');
+      await waitFor(() => appOwners.every(owner => Boolean(owner.querySelector('input[aria-label="Search logs"]'))), 'Log toolbars did not mount');
+      const logSearch = appOwners[0].querySelector<HTMLInputElement>('input[aria-label="Search logs"]')!;
+      await act(async () => {
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(logSearch, 'first-log-only');
+        logSearch.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      check(appOwners[1].querySelector<HTMLInputElement>('input[aria-label="Search logs"]')!.value === '', 'Log filters crossed instance boundary');
+      check(sources.filter(source => !source.closed).length === 2, 'Log toolbar duplicated subscriptions');
       const firstLog = appOwners[0].querySelector('[data-octopus-page="log"]');
       const navigate = async (owner: HTMLElement, label: string) => {
         const button = owner.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`);
@@ -145,6 +153,20 @@ const check = (condition: unknown, message: string) => { if (!condition) throw E
       await navigate(appOwners[0], 'Log');
       await waitFor(() => sources.filter(source => !source.closed && source.url.endsWith('/log/overview/stream')).length === 2, 'Returning log page failed to resume');
       check(appOwners[0].querySelector('[data-octopus-page="log"]') === firstLog, 'Activity replaced retained page nodes');
+      check(appOwners[0].querySelector<HTMLInputElement>('input[aria-label="Search logs"]')?.value === 'first-log-only', 'Log filters did not survive navigation');
+      await navigate(appOwners[0], 'Setting');
+      const retentionInput = () => {
+        const label = [...appOwners[0].querySelectorAll('label')].find(node => node.textContent === 'Failure archive retention days');
+        return label ? appOwners[0].querySelector<HTMLInputElement>(`[id="${label.htmlFor}"]`) : null;
+      };
+      await waitFor(() => Boolean(retentionInput() && !retentionInput()!.disabled), 'Application settings did not load');
+      const retainedInput = retentionInput()!;
+      await enterValue(retainedInput, '0');
+      check(retainedInput.getAttribute('aria-invalid') === 'true', 'Invalid settings draft was not retained');
+      await navigate(appOwners[0], 'Group');
+      await navigate(appOwners[0], 'Setting');
+      await waitFor(() => Boolean(retentionInput() && !retentionInput()!.disabled), 'Application settings did not resume');
+      check(retentionInput() === retainedInput && retainedInput.value === '0' && retainedInput.getAttribute('aria-invalid') === 'true', 'Navigation replaced settings input or discarded invalid draft');
       for (const owner of appOwners) await navigate(owner, 'Group');
       await waitFor(() => appOwners.every(owner => Boolean(owner.querySelector('header input[type="text"]'))), 'Group toolbar search did not mount');
       const search = appOwners[0].querySelector<HTMLInputElement>('header input[type="text"]')!;

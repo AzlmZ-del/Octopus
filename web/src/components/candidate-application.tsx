@@ -5,6 +5,8 @@ import { useAppStore, type Page } from '@/stores/app';
 import { usePageActionsStore } from './common/PageActions';
 import { ModelConfigPage, ModelConfigProvider } from './modules/model/config-runtime';
 import { Toaster } from './ui/sonner';
+import { LogProvider } from './modules/log/state';
+import { LogActions } from './modules/log/Actions';
 
 const Home = lazy(() => pageImports.home().then(module => ({ default: module.Home })));
 const Channel = lazy(() => pageImports.channel().then(module => ({ default: module.Channel })));
@@ -30,11 +32,12 @@ export function CandidateApplication({ active, portal }: { active: boolean; port
     const visited = useRef(new Set<Page>());
     visited.current.add(page);
     const loading = <div role="status" className="p-4 text-sm text-muted-foreground">Loading…</div>;
-    return <AppShell embedded actions={active ? <Suspense fallback={null}>
+    return <LogProvider active={active && page === 'log'}><AppShell embedded actions={active ? <Suspense fallback={null}>
         {page === 'home' && <HomeActions />}
         {page === 'channel' && <ChannelActions />}
         {page === 'group' && <GroupActions />}
         {page === 'probe' && <ProbeActions />}
+        {page === 'log' && <LogActions />}
     </Suspense> : undefined}>
         {active && <Toaster />}
         <ModelConfigProvider portal={portal}>
@@ -56,5 +59,5 @@ export function CandidateApplication({ active, portal }: { active: boolean; port
                 </Activity>
             ))}
         </ModelConfigProvider>
-    </AppShell>;
+    </AppShell></LogProvider>;
 }

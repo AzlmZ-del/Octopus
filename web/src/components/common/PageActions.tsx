@@ -83,7 +83,7 @@ const PageActionsContext = createContext<ReturnType<typeof createPageActionsStor
 
 export function PageActionsProvider({ children }: { children: ReactNode }) {
     const [store] = useState(createPageActionsStore);
-    return createElement(PageActionsContext, { value: store }, children);
+    return createElement(PageActionsContext.Provider, { value: store }, children);
 }
 
 export function usePageActionsStore<T>(selector: (state: PageActionsState) => T): T {

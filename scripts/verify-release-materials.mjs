@@ -43,7 +43,11 @@ export function verifyReleaseMaterials(directory) {
       assert.ok(entry.source?.url && entry.source?.evidenceStrength, 'Missing reference provenance: ' + pkg.slug);
       referenceLicenseFiles++;
     }
-    assert.ok(['ok', 'ok-source-tag', 'ok-source-githead', 'ok-maintainer-supplement', 'no-license-file'].includes(pkg.status), 'Unknown status: ' + pkg.slug);
+    assert.ok(['ok', 'ok-source-tag', 'ok-source-githead', 'ok-maintainer-supplement', 'ok-local-frozen-install', 'no-license-file'].includes(pkg.status), 'Unknown status: ' + pkg.slug);
+    if (pkg.status === 'ok-local-frozen-install') {
+      assert.equal(pkg.source?.type, 'local-frozen-pnpm-install', pkg.slug);
+      assert.equal(pkg.files.every(entry => entry.fromTarball === false), true, 'Local install license must not claim tarball origin: ' + pkg.slug);
+    }
     if (pkg.status === 'ok-source-githead' || pkg.status === 'ok-maintainer-supplement') {
       assert.ok(pkg.source?.metadataUrl && pkg.source?.url && pkg.source?.evidenceStrength, 'Missing source provenance: ' + pkg.slug);
       assert.match(pkg.source.commit, /^[a-f0-9]{40}$/, pkg.slug);
@@ -68,27 +72,66 @@ export function verifyReleaseMaterials(directory) {
   for (const [field, status] of [['fromTarball', 'ok'], ['fromSourceTag', 'ok-source-tag'], ['fromSourceGitHead', 'ok-source-githead'], ['fromMaintainerSupplement', 'ok-maintainer-supplement']]) {
     assert.equal(manifest.summary[field], manifest.packages.filter(pkg => pkg.status === status).length, field);
   }
+  assert.equal(manifest.summary.fromLocalFrozenInstall, manifest.packages.filter(pkg => pkg.status === 'ok-local-frozen-install').length);
   const blockers = missing.map(name => 'Missing version-specific license: ' + name);
   let releaseClient;
   if (existsSync(resolve(root, 'lib/client-source.provenance.json'))) {
     const provenance = json('lib/client-source.provenance.json');
     const pkg = json('package.json');
-    assert.equal(pkg.exports['./client'], './lib/client-source.js', 'Release must load the source-built client');
-    assert.equal(provenance.entry, 'web/src/dsh/plugin.ts');
+    assert.equal(pkg.exports['./client'], './lib/client-source.js', 'Release must load lib/client-source.js');
     assert.equal(provenance.output, 'lib/client-source.js');
     verify(provenance.output, provenance);
-    assert.ok(provenance.sources.length > 0, 'Release source records missing');
+    assert.ok(provenance.sources.length > 0, 'Build input records missing');
     for (const entry of provenance.sources) verify(entry.path, entry);
-    const known = new Map(manifest.packages.map(pkg => [pkg.name + '@' + pkg.version, pkg]));
-    assert.ok(provenance.dependencies.length > 0, 'Release dependency records missing');
-    for (const dependency of provenance.dependencies) {
-      const record = known.get(dependency.name + '@' + dependency.version);
-      assert.ok(record && record.status !== 'no-license-file' && record.files.length, 'Missing release dependency notice: ' + dependency.name);
-    }
-    assert.deepEqual(provenance.styles.map(style => style.name), ['tailwindcss', 'tw-animate-css']);
-    for (const style of provenance.styles) verify(style.path, style);
-    assert.ok(!provenance.modules.inputs.some(path => path.includes('/legacy/')), 'Release includes legacy input');
-    releaseClient = { entry: provenance.entry, sha256: provenance.sha256, packages: provenance.dependencies.length };
+    if (provenance.buildType === 'preserved-client-assembly') {
+      assert.equal(provenance.entry, 'src/legacy/client-prefix.js.txt');
+      const text = path => read(path).toString('utf8');
+      const expected = text('src/legacy/client-prefix.js.txt').replace("id: '@local/local-octopus'", "id: 'dsh-octopus'")
+        + text('lib/model-config-ui.js').trimEnd() + '\n' + text('src/legacy/client-suffix.js.txt')
+        + text('src/dsh/adapter-body.js.txt') + text('src/dsh/loader-end.js.txt');
+      assert.equal(text(provenance.output), expected, 'Preserved client assembly differs');
+      blockers.push('Original unminified frontend sources and exact bundled dependency provenance remain unverified');
+    } else if (provenance.buildType === 'reconstructed-typescript-bundle') {
+      assert.equal(provenance.entry, 'web/src/dsh/release-entry.ts');
+      assert.equal(provenance.lockfile, 'web/pnpm-lock.yaml');
+      assert.equal(provenance.sourceMap.path, 'web/plugin-dist/client.js.map');
+      verify(provenance.sourceMap.path, provenance.sourceMap);
+      assert.equal(provenance.moduleManifest, 'web/plugin-dist/source-inputs.json');
+      verify(provenance.moduleManifest, { sha256: provenance.moduleManifestSha256 });
+      const buildManifest = json(provenance.moduleManifest);
+      assert.deepEqual(provenance.dependencies, buildManifest.packages, 'Recorded dependencies differ from output modules');
+      assert.deepEqual(provenance.styles, buildManifest.styles);
+      assert.deepEqual(provenance.artifacts, buildManifest.artifacts);
+      assert.equal(buildManifest.entry, 'src/dsh/release-entry.ts');
+      assert.deepEqual(new Set(buildManifest.external), new Set(pkg.dsh.client.external));
+      assert.deepEqual(new Set(provenance.externals), new Set(pkg.dsh.client.external));
+      const listedFiles = new Set(pkg.files);
+      for (const path of ['web/src', 'web/package.json', 'web/pnpm-lock.yaml', 'web/plugin-dist']) assert.ok(listedFiles.has(path), 'Release files omit reconstructed source: ' + path);
+      assert.equal((read(provenance.output).toString('utf8').match(/__ModuleLoader__\.load\(/g) || []).length, 1);
+      for (const artifact of provenance.artifacts) verify(artifact.path, artifact);
+      for (const style of provenance.styles) verify(style.path, style);
+      assert.deepEqual(provenance.stylesheetLicenses.map(style => style.name), ['tailwindcss', 'tw-animate-css']);
+      for (const style of provenance.stylesheetLicenses) verify(style.path, style);
+      assert.ok(buildManifest.packages.length > 0);
+      assert.deepEqual(buildManifest.missingNotices, []);
+      const licensesByPackage = new Map(manifest.packages.map(pkg => [`${pkg.name}@${pkg.version}`, pkg.status]));
+      for (const dependency of buildManifest.packages) {
+        assert.match(dependency.integrity, /^sha512-/);
+        assert.ok(dependency.modules > 0);
+        assert.equal(dependency.licenseStatus, licensesByPackage.get(`${dependency.name}@${dependency.version}`), `${dependency.name}@${dependency.version} license source`);
+      }
+      assert.ok(provenance.lockfileSha256);
+      assert.ok(provenance.styles.some(style => style.embeddedInClient && style.sonnerSha256));
+      assert.ok(provenance.dependencies.length > 0);
+      const lockfile = read(provenance.lockfile);
+      assert.equal(createHash('sha256').update(lockfile).digest('hex'), provenance.lockfileSha256);
+      for (const dependency of provenance.dependencies) {
+        assert.match(dependency.integrity, /^sha512-/);
+        assert.ok(dependency.modules > 0);
+      }
+      assert.ok(provenance.limitations.includes('Reconstructed from available repository sources and complete-client behavior; not the original historical unminified source.'));
+    } else assert.fail('Unknown client build type: ' + provenance.buildType);
+    releaseClient = { entry: provenance.entry, sha256: provenance.sha256, buildType: provenance.buildType };
   } else {
     blockers.push('Source-built release client and verified source records are missing');
   }

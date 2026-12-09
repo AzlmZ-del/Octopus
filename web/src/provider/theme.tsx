@@ -34,7 +34,7 @@ export function ThemeProvider({ children, scope, host = defaultHost }: { childre
         try { localStorage.setItem('octopus-theme', value); } catch {}
     };
 
-    return <ThemeContext value={{ theme, resolvedTheme, setTheme }}>{children}</ThemeContext>;
+    return <ThemeContext.Provider value={{ theme, resolvedTheme, setTheme }}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme() {

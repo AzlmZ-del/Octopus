@@ -27,6 +27,10 @@ web/plugin-dist/
 *.before-*
 *~
 
+# Local agent instructions
+/AGENTS.md
+/AGENTS.md.new.*
+
 # Editor and OS files
 .vscode/
 .idea/

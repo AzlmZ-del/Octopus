@@ -10,7 +10,7 @@ async function fixture(kind, upstream = false) {
   const context = createContext({});
   const values = new Map();
   const jsx = (type, props) => ({ type, props });
-  const react = { createContext: value => ({ initial: value }), useContext: ctx => values.has(ctx) ? values.get(ctx) : ctx.initial };
+  const react = { createContext: value => { const ctx = { initial: value }; ctx.Provider = ctx; return ctx; }, useContext: ctx => values.has(ctx) ? values.get(ctx) : ctx.initial };
   const primitive = Object.fromEntries(['Root', 'Provider', 'Trigger', 'Content', 'Portal', 'Arrow', 'Anchor', 'Group', 'Value', 'Icon', 'Viewport', 'Label', 'Item', 'ItemIndicator', 'ItemText', 'Separator', 'ScrollUpButton', 'ScrollDownButton'].map(name => [name, kind + ':' + name]));
   const imports = {
     react,

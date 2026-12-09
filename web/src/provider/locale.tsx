@@ -58,7 +58,7 @@ export function LocaleProvider({ children, scope, host = defaultHost }: { childr
     }, [locale, scope]);
 
     return (
-        <LocaleContext value={{ locale: selection, resolvedLocale: locale, setLocale }}>
+        <LocaleContext.Provider value={{ locale: selection, resolvedLocale: locale, setLocale }}>
         <IntlProvider
             locale={languageTags[locale]}
             messages={messages[locale]}
@@ -66,7 +66,7 @@ export function LocaleProvider({ children, scope, host = defaultHost }: { childr
         >
             {children}
         </IntlProvider>
-        </LocaleContext>
+        </LocaleContext.Provider>
     );
 }
 

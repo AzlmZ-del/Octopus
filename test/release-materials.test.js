@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { createHash } from 'node:crypto';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative, dirname } from 'node:path';
@@ -7,16 +8,21 @@ import { fileURLToPath } from 'node:url';
 import { verifyReleaseMaterials } from '../scripts/verify-release-materials.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-test('saved provenance materials validate the source-built release entry', () => {
+test('saved materials validate the reconstructed client and record its pinned build inputs', () => {
   const result = verifyReleaseMaterials(root);
-  assert.equal(result.packages, 139);
-  assert.equal(result.licenseFiles, 156);
+  const notices = JSON.parse(readFileSync(join(root, 'licenses/npm/MANIFEST.json'), 'utf8'));
+  assert.equal(result.packages, notices.packages.length);
+  assert.equal(result.licenseFiles, notices.packages.reduce((count, pkg) => count + pkg.files.length, 0));
   assert.equal(result.referenceLicenseFiles, 2, 'Historical references must not count as additional license files');
   assert.equal(result.referenceFiles, 144);
   assert.deepEqual(result.missing, []);
   assert.deepEqual(result.blockers, []);
-  assert.equal(result.releaseClient.entry, 'web/src/dsh/plugin.ts');
-  assert.ok(result.releaseClient.packages > 0);
+  assert.equal(result.releaseClient.entry, 'web/src/dsh/release-entry.ts');
+  assert.equal(result.releaseClient.buildType, 'reconstructed-typescript-bundle');
+  const provenance = JSON.parse(readFileSync(join(root, 'lib/client-source.provenance.json'), 'utf8'));
+  assert.equal(provenance.dependencies.length, 102);
+  assert.ok(provenance.dependencies.every(dependency => dependency.integrity.startsWith('sha512-') && dependency.licenseStatus));
+  assert.ok(provenance.limitations.some(text => text.includes('not the original historical unminified source')));
 });
 
 test('material verification rejects altered, missing and escaping files', t => {

@@ -27,7 +27,7 @@ function hashes(base, directory = '') {
 const outputHashes = base => ['dist', 'plugin-dist'].flatMap(folder => hashes(join(base, folder)).map(([name, hash]) => [folder + '/' + name, hash]));
 const original = outputHashes(web);
 assert.ok(original.some(([name]) => name === 'plugin-dist/client.js'), 'Build the plugin before checking relocation');
-const temporary = resolve(process.env.DSH_OCTOPUS_TMP ?? resolve(repo, '../tmp/octopus-release-source'));
+const temporary = resolve(process.env.DSH_OCTOPUS_TMP ?? resolve(repo, 'tmp/octopus-release-source'));
 mkdirSync(temporary, { recursive: true });
 const work = mkdtempSync(join(temporary, 'clean-build-'));
 const copied = [];
@@ -37,7 +37,7 @@ cpSync(web, join(work, 'web'), { recursive: true, filter: path => {
 } });
 for (const [name, hash] of hashes(join(work, 'web'))) copied.push(['web/' + name, hash]);
 for (const name of [
-    'lib/model-config-ui.js', 'lib/store.js', 'lib/model-capabilities.js', 'lib/constants.js',
+    'package.json', 'lib/index.js', 'lib/model-config-ui.js', 'lib/store.js', 'lib/model-capabilities.js', 'lib/constants.js',
     'lib/prices.js', 'lib/balance-config.js', 'lib/catalog-provenance.js', 'licenses/npm/MANIFEST.json',
     ...['tooltip', 'popover', 'select'].map(name => 'reference/upstream-v0.13.13/web/src/components/ui/' + name + '.tsx'),
 ]) {

@@ -20,9 +20,9 @@ def source_path(root, name):
     if PurePosixPath(name).is_absolute() or "/".join(parts) != name or any(p in (".", "..") for p in parts):
         raise ValueError(f"Unsafe package path: {name!r}")
     lower = [p.lower() for p in parts]
-    if any(p in {"node_modules", ".git", ".ssh", ".aws", ".azure", ".gnupg", "legacy"} for p in lower):
+    if any(p in {"node_modules", ".git", ".ssh", ".aws", ".azure", ".gnupg"} for p in lower):
         raise ValueError(f"Forbidden package path: {name}")
-    if name == "lib/client.js" or any(p == ".env" or p.startswith(".env.") or p in {"credentials", "credentials.json", "id_rsa", "id_ed25519", ".netrc", ".pypirc"} or p.endswith((".pem", ".key", ".p12", ".pfx")) for p in lower):
+    if name == "lib/client.js" or name.startswith(("src/legacy/", "src/dsh/", "tmp/")) or name == "AGENTS.md" or any(p == ".env" or p.startswith(".env.") or p in {"credentials", "credentials.json", "id_rsa", "id_ed25519", ".netrc", ".pypirc"} or p.endswith((".pem", ".key", ".p12", ".pfx")) for p in lower):
         raise ValueError(f"Sensitive or legacy package path: {name}")
     path = root
     for part in parts:
@@ -68,7 +68,9 @@ def pack(root, manifest_path, output):
     provenance = json.loads(read_source(root, provenance_path))
     names.update((snapshot_path, provenance_path, "scripts/pack-release.py"))
     required = [(snapshot_base + entry["path"], entry) for entry in snapshot["files"]]
-    required += [(entry["path"], entry) for entry in provenance["sources"] + provenance["styles"]]
+    required += [(entry["path"], entry) for entry in provenance["sources"]]
+    required += [(entry["path"], entry) for entry in provenance.get("artifacts", [])]
+    required += [(entry["path"], entry) for entry in provenance.get("styles", [])]
     required.append((provenance["output"], provenance))
     names.update(name for name, _ in required)
     contents = {name: read_source(root, name) for name in sorted(names)}

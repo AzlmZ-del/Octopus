@@ -65,6 +65,7 @@ test('mount owns one child and provider tree; repeated mount is rejected; unmoun
   const tree = f.events[0][2];
   assert.equal(tree.type, 'ThemeProvider');
   assert.equal(tree.props.scope, f.children[0]);
+  assert.equal(f.children[0].children[1].style.pointerEvents, 'none');
   assert.equal(tree.props.children.type, 'QueryClientProvider');
   assert.equal(tree.props.children.props.children.type, 'LocaleProvider');
   assert.throws(() => f.api.mount(f.container), /already mounted/);
@@ -136,7 +137,7 @@ test('default diagnostic has an instance portal but does not mount model or upst
   assert.equal(portal.props.container.parent, f.children[0]);
   assert.equal(portal.props.container.style.position, 'absolute');
   assert.equal(portal.props.container.style.inset, '0');
-  assert.equal(portal.props.container.style.pointerEvents, undefined);
+  assert.equal(portal.props.container.style.pointerEvents, 'none');
   assert.equal(f.children[0].style.position, 'relative');
   assert.ok(findType(tree, 'style').props.children.includes('[data-octopus-candidate-portal]:empty'));
   f.api.unmount(f.container);

@@ -196,12 +196,13 @@ export function ChannelStats({ channel, balance, onEdit }: {
     const handleShare = async () => {
         if (!contentRef.current) return;
 
-        const stage = document.createElement('div');
+        const content = contentRef.current;
+        const stage = content.ownerDocument.createElement('div');
         stage.className = 'rounded-3xl bg-card px-4 py-2 text-card-foreground';
         // 宽度与桌面端弹窗卡片一致, 定位到屏外避免闪动
         Object.assign(stage.style, { position: 'fixed', top: '0', left: '-10000px', width: '768px' });
-        stage.appendChild(contentRef.current.cloneNode(true));
-        document.body.appendChild(stage);
+        stage.appendChild(content.cloneNode(true));
+        (content.closest('[data-octopus-candidate]') ?? content.parentElement)!.appendChild(stage);
 
         setIsSharing(true);
         try {

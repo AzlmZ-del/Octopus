@@ -1,4 +1,4 @@
-import { Fragment, useId, useMemo } from 'react';
+import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from 'recharts';
 import { useTranslations } from 'use-intl';
 import { useStatsDaily, useStatsHourly, type StatsMetricsFormatted } from '@/api/stats';
@@ -21,8 +21,9 @@ export function StatsChart() {
     const { data: statsHourly } = useStatsHourly();
     const t = useTranslations('home.chart');
     const tMetric = useTranslations('home.metric');
-    // 订阅主题: 切换时 :root 上 --chart-* 的取值会变, 需重渲染以重新取色。
-    useTheme();
+    const { resolvedTheme } = useTheme();
+    const chartRef = useRef<HTMLDivElement>(null);
+    const [chartColor, setChartColor] = useState('');
     // 屏内图表与分享舞台副本同时存在, 渐变 id 需唯一, 避免 url(#id) 指向另一份 defs。
     const gradientId = `fillMetric-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
 
@@ -52,9 +53,12 @@ export function StatsChart() {
         .slice(firstUsage === -1 ? Math.max(source.length - 1, 0) : Math.max(firstUsage - 1, 0))
         .map((item) => ({ date: item.label, value: item.stat[metricField].raw }));
 
-    const chartColor = getComputedStyle(document.documentElement)
-        .getPropertyValue(metricType === 'cost' ? '--chart-1' : metricType === 'count' ? '--chart-2' : '--chart-3')
-        .trim();
+    useEffect(() => {
+        if (!chartRef.current) return;
+        setChartColor(getComputedStyle(chartRef.current)
+            .getPropertyValue(metricType === 'cost' ? '--chart-1' : metricType === 'count' ? '--chart-2' : '--chart-3')
+            .trim());
+    }, [metricType, resolvedTheme]);
     const periodLabel = { '1': t('period.today'), '7': t('period.last7Days'), '30': t('period.last30Days'), all: t('period.all') }[period];
     const summary = [
         { label: t('totalRequests'), metric: formatCount(source.reduce((sum, item) => sum + item.stat.request_count.raw, 0)) },
@@ -63,7 +67,7 @@ export function StatsChart() {
     ];
 
     return (
-        <div className="rounded-3xl bg-card border-border border pt-2 pb-0 text-card-foreground">
+        <div ref={chartRef} className="rounded-3xl bg-card border-border border pt-2 pb-0 text-card-foreground">
             <div className="px-4 pb-2 space-y-2">
                 <div className="flex justify-between items-center">
                     <h3 className="font-semibold text-base">{t('title')}</h3>

@@ -3,11 +3,19 @@ import { useTranslations } from 'use-intl';
 import { useLogs } from '@/api/log';
 import { VirtualizedGrid } from '@/components/common/VirtualizedGrid';
 import { LogCard } from './Item';
+import { useLogState } from './state';
+import { defaultLogFilters, logActionCopy } from './filters';
+import { useLocaleSelection } from '@/provider/locale';
 
 // Log 展示进程内日志概览，并按 RequestID 实时更新卡片。
 export function Log({ active = true }: { active?: boolean }) {
     const t = useTranslations('log');
-    const { logs, isLoading, error } = useLogs(active);
+    const shared = useLogState();
+    const standalone = useLogs(active && !shared);
+    const { logs, isLoading, error } = shared ?? standalone;
+    const visibleLogs = shared?.filtered ?? logs;
+    const { resolvedLocale } = useLocaleSelection();
+    const copy = logActionCopy[resolvedLocale];
 
     if (!active) return null;
     if (isLoading) {
@@ -34,9 +42,13 @@ export function Log({ active = true }: { active?: boolean }) {
                     <span>{t('list.disconnected')}</span>
                 </div>
             )}
+            {visibleLogs.length === 0 && <div role="status" className="flex flex-col items-center gap-3 p-6 text-sm text-muted-foreground">
+                <span>{copy.noMatches}</span>
+                <button type="button" className="text-primary" onClick={() => shared?.setFilters(defaultLogFilters)}>{copy.resetAll}</button>
+            </div>}
             <div className="min-h-0 flex-1">
                 <VirtualizedGrid
-                    items={logs}
+                    items={visibleLogs}
                     layout="list"
                     columns={{ default: 1 }}
                     estimateItemHeight={104}

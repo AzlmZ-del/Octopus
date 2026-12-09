@@ -76,7 +76,7 @@ export function mount(container: HTMLElement, host?: Partial<HostState>, options
   Object.assign(content.style, { height: '100%', minHeight: '0' });
   const portal = container.ownerDocument.createElement('div');
   portal.setAttribute('data-octopus-candidate-portal', '');
-  Object.assign(portal.style, { position: 'absolute', inset: '0', zIndex: '50' });
+  Object.assign(portal.style, { position: 'absolute', inset: '0', zIndex: '50', pointerEvents: 'none' });
   surface.appendChild(content);
   surface.appendChild(portal);
   container.appendChild(surface);
@@ -98,7 +98,7 @@ function render(instance: Instance) {
         <LocaleProvider scope={surface} host={host}>
           <PortalProvider container={portal}>
             <TooltipProvider>
-              <style>{'[data-octopus-candidate-portal]:empty{display:none}'}</style>
+              <style>{'[data-octopus-candidate-portal]:empty{display:none}[data-octopus-candidate-portal]>:not(.pointer-events-none){pointer-events:auto}'}</style>
               <AppNavigationProvider>
               <PageActionsProvider>
               {page === 'app' ? (

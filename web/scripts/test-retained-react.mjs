@@ -7,7 +7,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const temporary = resolve(process.env.DSH_OCTOPUS_TMP ?? resolve(root, '../../tmp/octopus-release-source'));
+const temporary = resolve(process.env.DSH_OCTOPUS_TMP ?? resolve(root, '../tmp/octopus-release-source'));
 mkdirSync(temporary, { recursive: true });
 const profile = mkdtempSync(resolve(temporary, 'react-browser-'));
 const independentRuntime = process.argv.includes('--independent-runtime');

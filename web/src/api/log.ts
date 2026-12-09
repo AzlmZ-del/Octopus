@@ -31,6 +31,7 @@ export interface RelayLogOverview {
     reasoning_effort: string;
     protocol: number;
     group_id: number;
+    group_name?: string;
     api_key_name: string;
     usage: RelayUsage;
     cost: number;
@@ -38,6 +39,8 @@ export interface RelayLogOverview {
     round: number;
     round_started_at: string;
     target_channel_key: string; // 本轮选中的渠道名称和 Key 名称, 以空格分隔。
+    target_channel_id?: number;
+    target_channel_name?: string;
     target_model: string;
     target_protocol: number;
     sending: boolean;
@@ -50,6 +53,8 @@ export interface RelayLogOverview {
 export interface RelayRetryError {
     round: number;
     target_channel_key: string; // 本轮实际请求的渠道名称和 Key 名称; 选路失败轮次为空串。
+    target_channel_id?: number;
+    target_channel_name?: string;
     target_model: string;
     error: string;
 }

@@ -1,4 +1,9 @@
 - insert:
     - id: octopus
-      name: '@local/local-octopus'
-      config: {}
+      name: 'dsh-octopus'
+      config:
+        providers:
+          local:
+            modelOverrides:
+              gemini-4-carbon:
+                input: [text, image]

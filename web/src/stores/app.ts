@@ -49,7 +49,7 @@ const NavigationContext = createContext<ReturnType<typeof createNavigationStore>
 
 export function AppNavigationProvider({ children }: { children: ReactNode }) {
     const [store] = useState(createNavigationStore);
-    return createElement(NavigationContext, { value: store }, children);
+    return createElement(NavigationContext.Provider, { value: store }, children);
 }
 
 export function useAppStore<T>(selector: (state: AppState) => T): T {

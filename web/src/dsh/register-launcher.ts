@@ -1,14 +1,7 @@
 import { createHostLauncher } from './launcher';
 import { mapHostLocale } from './host-state';
 
-type Launcher = ReturnType<typeof createHostLauncher>;
-interface LauncherSlots {
-    inject(key: 'sidebar.footer.action', callback: () => () => void): () => void;
-    register(options: { name: 'sidebar.footer.action'; id: 'octopus'; order: number; label: () => string }, component: Launcher): () => void;
-}
-export type RegisterLauncherContext = Parameters<typeof createHostLauncher>[0] & {
-    get(name: 'slots'): LauncherSlots | undefined;
-};
+export type RegisterLauncherContext = Parameters<typeof createHostLauncher>[0];
 
 export function registerHostLauncher(
     ctx: RegisterLauncherContext,

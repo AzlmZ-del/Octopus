@@ -1,3 +1,4 @@
+import type { ComponentType } from 'react';
 import type { HostState } from '../provider/host';
 
 interface ThemeSnapshot {
@@ -10,9 +11,14 @@ interface LocaleService {
     getSnapshot(): { active: string };
     subscribe(listener: () => void): () => void;
 }
+interface SlotsService {
+    inject(key: 'main' | 'sidebar.footer.action', callback: () => () => void): () => void;
+    register(options: { name: 'main'; key: 'octopus' } | { name: 'sidebar.footer.action'; id: 'octopus'; order: number; label: () => string }, component: ComponentType<any>): () => void;
+}
 export interface HostStateContext {
     get(name: 'theme'): ThemeService | undefined;
     get(name: 'locale'): LocaleService | undefined;
+    get(name: 'slots'): SlotsService | undefined;
     on(name: 'theme/change', listener: (snapshot: ThemeSnapshot) => void): () => void;
 }
 
