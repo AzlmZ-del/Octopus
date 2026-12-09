@@ -9,7 +9,7 @@ npm 包名已改为 `dsh-octopus-gateway`，与已存在的 `dsh-octopus` 分离
 GitHub 源码与附件发布、npm 发布是独立步骤。实际 npm 登录、发布和 registry 核验仍待完成；不要把 GitHub Release 当成 npm 短包名发布。
 
 
-核实日期：2026-12-10（Asia/Shanghai）。改名提交为 `c5bb4959122c048aa61a6a1c2305e1a8288dfbee`，分支 `rebuild-octopus-client`。远程 `AzlmZ-del/Octopus` 已公开，旧 `v1.0.1` 预发布仍保留为历史候选，不代表本次包名发行。
+核实日期：2026-12-10（Asia/Shanghai）。改名及发行状态提交为 `ff2274a2263a0df142caea7a0b86e1133e316a8f`，分支 `rebuild-octopus-client`。远程 `AzlmZ-del/Octopus` 已公开，旧 `v1.0.1` 预发布仍保留为历史候选，不代表本次包名发行。
 
 ## 本轮结果
 
