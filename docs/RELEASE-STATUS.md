@@ -4,7 +4,11 @@
 
 用户已确认公开 GitHub 仓库，并确认拥有 npm `dsh-octopus` 发布权限。本次版本为 `1.0.1`，避免覆盖 npm 已存在的 `1.0.0`。清单已移除 `private: true`，固定向 npm 官方 registry 公开发布。npm 当前未登录，短包名仍解析到既有 `1.0.0`，在 npm 发布成功前不能将它当成本次代码。
 
-GitHub 源码与附件发布、npm 发布是独立步骤；最终外部状态以 GitHub Release 和 npm registry 实测为准。以下为修复阶段验收，业务源码未因版本更新而改变。实际 Desktop 使用、真实上游及迁移的未验证边界继续有效。
+GitHub 仓库已公开，`main` 和 `rebuild-octopus-client` 已推送到 `ec4a1f432d6d79d06e84ef46aef7746368a1acd9`。GitHub [v1.0.1 预发布](https://github.com/AzlmZ-del/Octopus/releases/tag/v1.0.1) 已创建，附件 `dsh-octopus-1.0.1.tgz` 含 553 个文件、10,044,337 字节，SHA-256 为 `66a32686b6d941de0d7ef888f2328e5988d0c536cc8b1a2db06a2bee6b0d4e9c`；包内全部文件与该提交逐字节相同。首次 Release 请求曾 TLS 超时，检查远端后重试成功。
+
+npm 发布预演通过，但当前机器 `npm whoami` 返回 ENEEDAUTH，尚未实际发布 `1.0.1`，registry 的 `latest` 仍为 `1.0.0`。维护者需在本机终端完成 `npm login`；不要将令牌或验证码发到聊天。登录后应发布上述已验证 tgz（不要用会遗漏必要文件的默认目录打包），再核对 registry 版本、来源与摘要。
+
+GitHub 源码与附件发布、npm 发布是独立步骤。以下为修复阶段验收，业务源码未因版本更新而改变。实际 Desktop 使用、真实上游及迁移的未验证边界继续有效。
 
 
 核实日期：2026-12-10（Asia/Shanghai）。比较基线：`904915d685ae9cb9926d4c3bae7bf8c39abc1edd`，分支 `rebuild-octopus-client`。本轮修改尚未提交，包含开工前已有修改及本轮修复；以 `git status --short` 为准。远程 `AzlmZ-del/Octopus` 实测为私有，未列出 Release 或标签。本轮没有提交、推送、创建标签、发布或操作日常 Desktop 插件。
