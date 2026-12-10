@@ -4,6 +4,7 @@ import { flushSync } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslations } from 'use-intl';
 import Logo from '@/components/modules/logo';
+import { SourceLink } from '@/components/source-link';
 import { NAV_ITEMS, useAppStore } from '@/stores/app';
 import { preloadPage } from '@/lib/page-preload';
 import { cn } from '@/lib/utils';
@@ -13,15 +14,7 @@ import { useTheme } from '@/provider/theme';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
 
 const shellStyles = `
-.octo-theme-switch{box-sizing:border-box;position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;align-items:center;width:4.625rem;height:2.875rem;padding:4px;border-radius:1.4375rem;border:1px solid var(--sidebar-border);background:var(--sidebar);color:var(--sidebar-foreground);cursor:pointer;user-select:none}
-.octo-theme-switch:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
-.octo-theme-switch:hover{border-color:color-mix(in oklab,var(--primary) 34%,var(--sidebar-border))}
-.octo-theme-thumb{position:absolute;top:4px;left:4px;width:calc(50% - 4px);height:calc(100% - 8px);border-radius:1.125rem;background:linear-gradient(180deg,color-mix(in oklab,var(--primary) 10%,var(--card)),color-mix(in oklab,var(--primary) 18%,var(--card)));border:1px solid color-mix(in oklab,var(--primary) 26%,var(--sidebar-border));transition:transform .32s cubic-bezier(.22,1,.36,1)}
-.octo-theme-switch[data-mode=dark] .octo-theme-thumb{transform:translateX(100%);background:linear-gradient(180deg,color-mix(in oklab,var(--primary) 24%,var(--card)),color-mix(in oklab,var(--primary) 14%,var(--card)));border-color:color-mix(in oklab,var(--primary) 38%,var(--sidebar-border))}
-.octo-theme-glyph{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:color-mix(in oklab,var(--sidebar-foreground) 46%,transparent)}
 .octo-theme-glyph svg{width:1rem;height:1rem}
-.octo-theme-switch[data-mode=light] .octo-theme-glyph-sun,.octo-theme-switch[data-mode=dark] .octo-theme-glyph-moon{color:color-mix(in oklab,var(--primary) 78%,var(--foreground))}
-@media(prefers-reduced-motion:reduce){.octo-theme-thumb{transition:none}}
 `;
 
 function NavigationTooltip({ children, label }: { children: ReactNode; label: string }) {
@@ -73,9 +66,8 @@ export function AppShell({ children, actions, embedded = false, onClose, version
 
     return (
         <div className={cn('mx-auto flex max-w-6xl animate-in flex-col overflow-hidden px-3 fade-in duration-300 md:grid md:grid-cols-[auto_1fr] md:grid-rows-[auto_minmax(0,1fr)] md:gap-x-6 md:px-6', embedded ? 'relative h-full min-h-0' : 'h-dvh')}>
-            <style>{shellStyles}</style>
-            <div className="static z-50 md:relative md:row-span-2 md:grid md:grid-rows-subgrid md:min-h-0">
-                <div className="hidden h-17 items-center justify-center self-center md:flex">
+            <div className="octo-nav-column relative z-50 md:row-span-2 md:min-h-0">
+                <div className="octo-theme-dock hidden items-center justify-center self-center md:flex">
                     <Tooltip>
                         <TooltipTrigger asChild>
                             <button type="button" role="switch" aria-checked={dark} aria-label={themeLabel} data-mode={resolvedTheme} onClick={() => setTheme(dark ? 'light' : 'dark')} className="octo-theme-switch">
@@ -87,19 +79,19 @@ export function AppShell({ children, actions, embedded = false, onClose, version
                         <TooltipContent side="right" align="center" sideOffset={12}>{themeLabel}</TooltipContent>
                     </Tooltip>
                 </div>
-                <div className="contents md:sticky md:top-0 md:flex md:flex-col md:gap-3 md:self-start">
+                <div className="octo-nav-stack">
                 <nav
                     aria-label="Main Navigation"
                     className={cn(
                         embedded ? 'absolute bottom-2 left-1/2 isolate -translate-x-1/2 flex animate-in items-center gap-1 p-3 fade-in zoom-in-95 duration-300' : 'fixed bottom-6 left-1/2 isolate -translate-x-1/2 flex animate-in items-center gap-1 p-3 fade-in zoom-in-95 duration-300',
-                        'md:sticky md:top-0 md:self-start md:left-auto md:bottom-auto md:translate-x-0 md:flex-col md:gap-3',
+                        'octo-nav-rail md:sticky md:left-auto md:bottom-auto md:translate-x-0 md:flex-col md:gap-3',
                         'bg-sidebar text-sidebar-foreground border border-sidebar-border rounded-3xl',
                     )}
                     onMouseLeave={() => setIsNavHovered(false)}
                 >
                     <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute left-3 top-3 z-10 size-10 rounded-2xl bg-sidebar-primary transition-transform duration-300 ease-out [transform:translateX(var(--nav-offset-x))] md:size-12 md:[transform:translateY(var(--nav-offset-y))]"
+                        className="octo-nav-active-pill pointer-events-none absolute left-3 top-3 z-10 size-10 rounded-2xl bg-sidebar-primary transition-transform duration-300 ease-out [transform:translateX(var(--nav-offset-x))] md:size-12 md:[transform:translateY(var(--nav-offset-y))]"
                         style={{
                             '--nav-offset-x': `${activeIndex * 2.75}rem`,
                             '--nav-offset-y': `${activeIndex * 3.75}rem`,
@@ -118,7 +110,7 @@ export function AppShell({ children, actions, embedded = false, onClose, version
                         } as CSSProperties}
                     >
                         <span
-                            className="absolute inset-0 rounded-2xl bg-sidebar-accent transition-opacity duration-350 ease-linear"
+                            className="octo-nav-hover-pill absolute inset-0 rounded-2xl bg-sidebar-accent transition-opacity duration-350 ease-linear"
                             style={{ opacity: isNavHovered ? 1 : 0 }}
                         />
                     </span>
@@ -161,11 +153,12 @@ export function AppShell({ children, actions, embedded = false, onClose, version
                         );
                     })}
                 </nav>
-                <div className="hidden min-h-10 items-center justify-center rounded-2xl border border-sidebar-border bg-sidebar px-1 py-2 text-base font-bold leading-tight tabular-nums text-sidebar-foreground md:flex" title={version ? `Octopus v${version}` : 'Octopus'}>{version ? `v${version}` : '—'}</div>
+                <SourceLink />
+                <div className="octo-version-badge" title={version ? `Octopus v${version}` : 'Octopus'}>{version ? `v${version}` : '—'}</div>
                 </div>
             </div>
 
-            <header className="my-3 flex flex-none items-center gap-x-2 px-2">
+            <header className="octo-page-header my-3 flex flex-none items-center gap-x-2 px-2 md:my-6">
                 <Logo size={48} />
                 <div className="min-w-0 flex-1 overflow-hidden">
                     <AnimatePresence mode="wait" custom={direction}>
