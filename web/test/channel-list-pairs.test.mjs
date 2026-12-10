@@ -30,6 +30,7 @@ async function fixture() {
   const context = createContext({});
   const jsx = (type, props) => ({ type, props });
   const react = {
+    useEffect() {},
     useMemo: fn => fn(),
     useRef(value) { const i = cursor++; return active[i] ??= { current: value }; },
     useState(value) { const i = cursor++, owner = active; if (!(i in owner)) owner[i] = value; return [owner[i], next => { owner[i] = next; }]; },
@@ -38,17 +39,23 @@ async function fixture() {
   const helper = new SourceTextModule(compile('../src/lib/channel-stats.ts'), { context });
   await helper.link(() => { throw Error('Unexpected helper dependency'); }); await helper.evaluate();
   const ui = Object.fromEntries(['MorphingDialog', 'MorphingDialogTrigger', 'MorphingDialogContainer', 'MorphingDialogContent', 'MorphingDialogDescription'].map(name => [name, name]));
-  const icons = Object.fromEntries(['ArrowUpAZ', 'CheckCircle2', 'DollarSign', 'Layers', 'MessageSquare', 'XCircle'].map(name => [name, name]));
+  const icons = Object.fromEntries(['ArrowUpAZ', 'Check', 'CheckCircle2', 'Copy', 'DollarSign', 'Download', 'Eye', 'EyeOff', 'Layers', 'MessageSquare', 'Pencil', 'Share2', 'Trash2', 'X', 'XCircle'].map(name => [name, name]));
   const imports = {
     react,
-    'react/jsx-runtime': { jsx, jsxs: jsx },
+    'react/jsx-runtime': { jsx, jsxs: jsx, Fragment: 'Fragment' },
+    'react-dom': { createPortal: node => node },
+    '@zumer/snapdom': { snapdom: {} },
+    '@/components/common/IconButton': { IconButton: 'IconButton' },
+    '@/components/common/AnimatedNumber': { AnimatedNumber: 'AnimatedNumber' },
+    '@/provider/portal': { usePortalContainer: () => ({}) },
+    './Spend': { LocalSpend: 'LocalSpend', SingleSpend: 'SingleSpend' },
     'lucide-react': icons,
     'use-intl': { useTranslations: () => key => key },
-    '@/api/channel': { useChannelStats: () => ({ data: rows }), useChannelStatsByPeriod: days => { assert.equal(days, 1); return { data: dailyRows }; }, useChannelBalanceCache: () => { balanceCalls++; return { data: balances }; }, channelDisplayStats: helper.namespace.channelDisplayStats, useEnableChannel: () => ({ mutate() {}, isPending: false }) },
+    '@/api/channel': { useChannelStats: () => ({ data: rows }), useChannelStatsByPeriod: days => { assert.equal(days, 1); return { data: dailyRows }; }, useChannelBalanceCache: () => { balanceCalls++; return { data: balances }; }, channelDisplayStats: helper.namespace.channelDisplayStats, useDeleteChannel: () => ({ mutate() {}, isPending: false }), useEnableChannel: () => ({ mutate() {}, isPending: false }) },
     '@/components/common/PageActions': { PageActions: 'PageActions', usePageActionsStore: selector => selector(state) },
-    '@/components/ui/morphing-dialog': ui,
+    '@/components/ui/morphing-dialog': { ...ui, useMorphingDialog: () => ({ setIsOpen() {} }) },
     './Form': { ChannelForm: 'ChannelForm' },
-    './Stats': { ChannelStats: 'ChannelStats', BalanceMetrics: 'BalanceMetrics' },
+    './Stats': { ChannelStats: 'ChannelStats' },
     '@/components/common/VirtualizedGrid': { VirtualizedGrid: 'VirtualizedGrid' },
     'motion/react': { AnimatePresence: 'AnimatePresence', motion: { div: 'motion.div' } },
     '@/components/ui/tooltip': { Tooltip: 'Tooltip', TooltipTrigger: 'TooltipTrigger', TooltipContent: 'TooltipContent' },
@@ -68,7 +75,7 @@ async function fixture() {
   return { state, setRows(value) { rows = value; }, setDailyRows(value) { dailyRows = value; }, setBalances(value) { balances = value; }, get balanceCalls() { return balanceCalls; },
     page() { active = pageSlots; cursor = 0; return page.namespace.Channel(); },
     actions() { active = []; cursor = 0; return page.namespace.ChannelActions(); },
-    card(channel, fresh = false, props = {}) { active = fresh ? [] : cardSlots; cursor = 0; return card.namespace.Card({ channel, ...props }); },
+    card(channel, fresh = false, props = {}) { if (fresh) cardSlots.length = 0; active = cardSlots; cursor = 0; const wrapper = card.namespace.Card({ channel, ...props }); return wrapper.props.children.type(wrapper.props.children.props); },
   };
 }
 test('channel cards bind daily counters and local cost independently from upstream balance usage', async () => {
@@ -87,14 +94,43 @@ test('channel cards bind daily counters and local cost independently from upstre
   for (const layout of ['grid', 'list']) {
     f.state.layouts.channel = layout;
     const tree = f.card(props.channel, true, { ...props, balance: { balance: '88.125', today_usage: '9.99' } });
-    assert.deepEqual(hints(tree), [
-      ['todayRequestCount', '+12'], ['todaySuccessRequests', '+10'], ['todayFailedRequests', '+2'], ['todayLocalSpending', '-1.26'],
-    ]);
+    assert.deepEqual(hints(tree), layout === 'list' ? [
+      ['todayRequestCount', '+12'], ['todaySuccessRequests', '+10'], ['todayFailedRequests', '+2'], ['todayLocalSpending', '+1.26'],
+    ] : [['todayRequestCount', '+12'], ['todayLocalSpending', '+1.26']]);
     assert.ok(text(tree).includes('88.13'));
   }
   for (const dailyStats of [undefined, row(1, 'Alpha', 0).formatted]) {
     if (dailyStats) { dailyStats.request_success = metric(0); dailyStats.request_failed = metric(0); }
     assert.deepEqual(hints(f.card(props.channel, true, { dailyStats, balance: { today_usage: '9.99' } })), []);
+  }
+});
+
+const nodes = tree => !tree || typeof tree !== 'object' ? [] : Array.isArray(tree) ? Array.from(tree).flatMap(nodes) : [tree, ...nodes(tree.props?.children)];
+
+test('reference tiles preserve layout, colors, header spending and unscaled monetary values', async () => {
+  const f = await fixture(), channel = row(1, 'Alpha', 12345);
+  channel.formatted.total_cost = metric(1274.567);
+  const dailyStats = metrics(12); dailyStats.total_cost = metric(4.03);
+  for (const layout of ['list', 'grid']) {
+    f.state.layouts.channel = layout;
+    const tree = f.card(channel, true, { dailyStats, active: false, balance: { balance: '2895.11381014', today_usage: '3.54' } });
+    const tiles = nodes(tree).filter(node => node.props?.['data-channel-metric']);
+    assert.deepEqual(tiles.map(node => node.props['data-channel-metric']), layout === 'list' ? ['requests', 'success', 'failed', 'local', 'balance'] : ['requests', 'local', 'balance']);
+    const today = nodes(tree).filter(node => node.props?.text?.startsWith('+') && node.props?.label?.startsWith('today'));
+    assert.deepEqual(today.filter(node => !node.props.local).map(node => node.props.color), layout === 'list' ? ['#7C3AED', 'var(--color-emerald-500)', 'var(--destructive)'] : ['#7C3AED']);
+    const local = tiles.find(node => node.props['data-channel-metric'] === 'local');
+    assert.equal(nodes(local).find(node => node.type === 'LocalSpend').props.amount, 1274.567);
+    assert.equal(nodes(local).find(node => node.type === 'AnimatedNumber').props.value, '1274.57');
+    const balance = tiles.find(node => node.props['data-channel-metric'] === 'balance');
+    assert.ok(nodes(balance.props.children[0]).some(node => node.type === 'SingleSpend'));
+    assert.deepEqual(nodes(balance).filter(node => node.type === 'AnimatedNumber').map(node => node.props.value), ['-3.54', '2895.11']);
+    for (const value of nodes(tree).filter(node => node.type === 'AnimatedNumber')) {
+      assert.equal(value.props.grouping, false); assert.equal(value.props.updatesOnly, true); assert.equal(value.props.active, false);
+    }
+    const name = nodes(tree).find(node => node.type === 'IconButton' && node.props.tip === 'hideName');
+    name.props.onClick(); const updated = f.card(channel);
+    assert.ok(nodes(updated).find(node => node.type === 'h3').props.className.includes('blur-[3px]'));
+    assert.equal(nodes(updated).find(node => node.type === 'ChannelStats').props.hidden, true);
   }
 });
 
@@ -149,6 +185,7 @@ const text = tree => {
   if (tree == null || typeof tree === 'boolean') return '';
   if (typeof tree !== 'object') return String(tree);
   if (Array.isArray(tree)) return Array.from(tree, text).join(' ');
+  if (tree.type === 'AnimatedNumber') return String(tree.props.value);
   return text(tree.props?.children);
 };
 

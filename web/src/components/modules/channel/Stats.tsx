@@ -1,72 +1,8 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import {
-    Activity,
-    Check,
-    CheckCircle2,
-    Clock,
-    Copy,
-    DollarSign,
-    Download,
-    Eye,
-    EyeOff,
-    FileText,
-    MessageSquare,
-    Pencil,
-    Share2,
-    Trash2,
-    X,
-} from 'lucide-react';
-import { snapdom } from '@zumer/snapdom';
-import { toast } from 'sonner';
+import { Fragment, useMemo, useState, type ReactNode, type RefObject } from 'react';
+import { Activity, CheckCircle2, Clock, DollarSign, FileText, MessageSquare } from 'lucide-react';
 import { useTranslations } from 'use-intl';
-import { type ChannelBalanceState, type ChannelStatsFormatted, useDeleteChannel } from '@/api/channel';
-import { type StatsMetricsFormatted } from '@/api/stats';
-import { useMorphingDialog } from '@/components/ui/morphing-dialog';
-import { useLocaleSelection } from '@/provider/locale';
-import { AnimatePresence, motion } from 'motion/react';
-
-export function BalanceMetrics({ balance }: { balance?: ChannelBalanceState }) {
-    const { resolvedLocale } = useLocaleSelection();
-    const copy = resolvedLocale === 'en'
-        ? { balance: 'Account balance', today: 'Today spending', single: 'Single spending', refreshing: 'Refreshing…', failed: 'Balance query failed' }
-        : resolvedLocale === 'zh_hant'
-            ? { balance: '帳戶餘額', today: '今日消耗', single: '單次消耗', refreshing: '更新中…', failed: '餘額查詢失敗' }
-            : { balance: '账户余额', today: '今日消耗', single: '单次消耗', refreshing: '刷新中…', failed: '余额查询失败' };
-    const amount = balance?.balance == null ? NaN : Number(balance.balance);
-    const today = Number(balance?.today_usage);
-    const event = balance?.usage_event;
-    const at = balance?.usage_at;
-    const single = Number(balance?.single_usage);
-    const [shown, setShown] = useState<{ event: number; text: string } | null>(null);
-    useEffect(() => {
-        const age = Date.now() - Number(at);
-        if (!event || !Number.isFinite(single) || single <= 0 || !Number.isFinite(age) || age >= 5000) {
-            setShown(null);
-            return;
-        }
-        setShown({ event, text: `-${single.toFixed(2)}` });
-        const timer = window.setTimeout(() => setShown(null), 5000 - Math.max(0, age));
-        return () => window.clearTimeout(timer);
-    }, [event, at, single]);
-    return (
-        <div data-channel-balance className="rounded-2xl border border-border/70 bg-background/80 p-2">
-            <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <DollarSign className="size-4 shrink-0 text-primary" />
-                <span>{copy.balance}</span>
-                <span aria-label={copy.single} className="relative ml-auto text-[10px] font-bold text-destructive">
-                    <AnimatePresence>
-                        {shown && <motion.span key={shown.event} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, filter: 'blur(3px)' }} className="inline-block" transition={{ duration: 0.2 }}>{shown.text}</motion.span>}
-                    </AnimatePresence>
-                </span>
-            </dt>
-            <dd className="mt-1 text-right text-xl font-bold tabular-nums">
-                {Number.isFinite(today) && Number(today.toFixed(2)) > 0 && <span aria-label={copy.today} className="mr-2 text-[10px] text-destructive">{`-${today.toFixed(2)}`}</span>}
-                <span>{Number.isFinite(amount) ? amount.toFixed(2) : '—'}</span>
-            </dd>
-            {(balance?.refreshing || balance?.error) && <p role="status" className="mt-1 text-xs text-muted-foreground">{balance.refreshing ? copy.refreshing : copy.failed}</p>}
-        </div>
-    );
-}
+import type { ChannelStatsFormatted } from '@/api/channel';
+import type { StatsMetricsFormatted } from '@/api/stats';
 
 type FormattedMetric = StatsMetricsFormatted['request_count'];
 
@@ -89,34 +25,15 @@ function MetricValue({ metric }: { metric: FormattedMetric }) {
     );
 }
 
-// ChannelStats 展示单个渠道的汇总指标与模型排行, 布局随容器宽度自适应, 并可导出为分享图
-// 统计自带渠道名称与模型清单, 由 /channel/stats 一并给出
-// 渠道的编辑与删除入口也在此: 卡片只负责打开弹窗, 需要看清指标后才动手的操作都收在头部
-export function ChannelStats({ channel, balance, onEdit }: {
+export function ChannelStats({ channel, hidden = false, actions, contentRef }: {
     channel: ChannelStatsFormatted & { displayStats?: ChannelStatsFormatted['formatted'] };
-    balance?: ChannelBalanceState;
-    onEdit: () => void; // 切换同一弹窗到编辑表单。
+    hidden?: boolean;
+    actions?: ReactNode;
+    contentRef?: RefObject<HTMLDivElement | null>;
 }) {
     const t = useTranslations('channel.stats');
-    const tCommon = useTranslations('common');
-    const { setIsOpen } = useMorphingDialog();
-    const deleteChannel = useDeleteChannel();
     const [modelSort, setModelSort] = useState<ModelSortKey>('cost');
-    // 隐藏渠道名称, 分享图也跟随此状态
-    const [isNameHidden, setIsNameHidden] = useState(false);
-    // 删除需二次确认, 确认态下换成取消与确认两个键
-    const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
-    const [isSharing, setIsSharing] = useState(false);
-    // 分享图预览, url 用于展示, blob 用于复制和下载
-    const [preview, setPreview] = useState<{ url: string; blob: Blob } | null>(null);
-    // 分享截图的源节点
-    const contentRef = useRef<HTMLDivElement>(null);
     const metrics = channel.displayStats ?? channel.formatted;
-
-    // 预览关闭或组件卸载时释放临时对象 URL
-    useEffect(() => () => {
-        if (preview) URL.revokeObjectURL(preview.url);
-    }, [preview]);
 
     // 渠道汇总指标, 次要行承载成功率与输入/输出明细
     const summary: { icon: React.ReactNode; label: string; value: React.ReactNode; sub?: React.ReactNode }[] = [
@@ -192,127 +109,22 @@ export function ChannelStats({ channel, balance, onEdit }: {
         { key: 'tokens', label: t('sortByTokens') },
     ];
 
-    // 把统计区克隆进屏外的固定宽度卡片再截图, 容器查询使分享图不受当前屏幕宽度影响
-    const handleShare = async () => {
-        if (!contentRef.current) return;
-
-        const content = contentRef.current;
-        const stage = content.ownerDocument.createElement('div');
-        stage.className = 'rounded-3xl bg-card px-4 py-2 text-card-foreground';
-        // 宽度与桌面端弹窗卡片一致, 定位到屏外避免闪动
-        Object.assign(stage.style, { position: 'fixed', top: '0', left: '-10000px', width: '768px' });
-        stage.appendChild(content.cloneNode(true));
-        (content.closest('[data-octopus-candidate]') ?? content.parentElement)!.appendChild(stage);
-
-        setIsSharing(true);
-        try {
-            const blob = await snapdom.toBlob(stage, {
-                type: 'png',
-                scale: 2,
-                embedFonts: true,
-                exclude: ['[data-share-exclude]'],
-                excludeMode: 'remove',
-            });
-            setPreview({ url: URL.createObjectURL(blob), blob });
-        } catch (error) {
-            toast.error(error instanceof Error ? error.message : String(error));
-        } finally {
-            stage.remove();
-            setIsSharing(false);
-        }
-    };
-
-    const handleCopyImage = async () => {
-        if (!preview) return;
-        try {
-            await navigator.clipboard.write([new ClipboardItem({ 'image/png': preview.blob })]);
-            toast.success(tCommon('copy.success'));
-        } catch {
-            toast.error(tCommon('copy.failed'));
-        }
-    };
-
-    const handleDownloadImage = () => {
-        if (!preview) return;
-        const link = document.createElement('a');
-        link.href = preview.url;
-        link.download = `channel-${channel.channel_id}.png`;
-        link.click();
-    };
-
     return (
         // 撑满弹窗给定的高度, 两列各自拉伸填满; 内容更高时(窄屏堆成一列)继续增长, 由外层滚动。
         // 高度不能写成 @2xl/stats:h-full: 容器查询只能由祖先容器回答, 这里自己声明了 @container/stats, 查不到自己。
         // min-h-full 在分享用的屏外容器里取不到确定高度, 退化为 0, 不影响分享图。
-        <div ref={contentRef} className="@container/stats cursor-default flex min-h-full flex-col">
+        <div ref={contentRef} className="@container/stats cursor-default flex min-h-full w-full flex-col">
             <div className="grid flex-1 gap-4 @2xl/stats:grid-cols-[minmax(0,260px)_minmax(0,1fr)]">
                 {/* 左列: 渠道汇总 */}
                 <section className="flex min-h-0 flex-col gap-2">
-                    {/* min-h-6 由最高的子元素(size-6 图标按钮)决定, 不锁死上限;
-                        与右列表头取同一下限, 两列的卡片顶边才对齐。 */}
-                    <div className="flex min-h-6 items-center gap-1">
-                        <h3 className={`truncate text-xs font-semibold tracking-wider text-muted-foreground ${isNameHidden ? 'select-none blur-[3px]' : ''}`}>
+                    <div className="flex min-h-7 items-center gap-2">
+                        <h3 className={`min-w-0 truncate text-xs font-semibold tracking-wider text-muted-foreground ${hidden ? 'select-none blur-[3px]' : ''}`}>
                             {channel.channel_name}
                         </h3>
-                        <div data-share-exclude className="flex shrink-0 items-center">
-                            <button
-                                type="button"
-                                onClick={() => setIsNameHidden(!isNameHidden)}
-                                aria-pressed={isNameHidden}
-                                className="flex size-6 items-center justify-center rounded-md text-muted-foreground/60 transition-colors hover:text-foreground disabled:opacity-50"
-                            >
-                                {isNameHidden ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
-                            </button>
-                            <button type="button" onClick={handleShare} disabled={isSharing} className="flex size-6 items-center justify-center rounded-md text-muted-foreground/60 transition-colors hover:text-foreground disabled:opacity-50">
-                                <Share2 className="size-3.5" />
-                            </button>
-                            {isConfirmingDelete ? (
-                                <>
-                                    <button
-                                        type="button"
-                                        onClick={() => setIsConfirmingDelete(false)}
-                                        aria-label={t('cancel')}
-                                        className="flex size-6 items-center justify-center rounded-md text-muted-foreground/60 transition-colors hover:text-foreground"
-                                    >
-                                        <X className="size-3.5" />
-                                    </button>
-                                    {/* 删除成功后该渠道已不存在, 连带关掉弹窗 */}
-                                    <button
-                                        type="button"
-                                        onClick={() => deleteChannel.mutate(channel.channel_id, {
-                                            onSuccess: () => setIsOpen(false),
-                                        })}
-                                        disabled={deleteChannel.isPending}
-                                        aria-label={t('confirmDelete')}
-                                        className="flex size-6 items-center justify-center rounded-md text-destructive transition-colors hover:text-destructive/70 disabled:opacity-50"
-                                    >
-                                        <Check className="size-3.5" />
-                                    </button>
-                                </>
-                            ) : (
-                                <>
-                                    <button
-                                        type="button"
-                                        onClick={onEdit}
-                                        aria-label={t('edit')}
-                                        className="flex size-6 items-center justify-center rounded-md text-muted-foreground/60 transition-colors hover:text-foreground"
-                                    >
-                                        <Pencil className="size-3.5" />
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => setIsConfirmingDelete(true)}
-                                        aria-label={t('delete')}
-                                        className="flex size-6 items-center justify-center rounded-md text-muted-foreground/60 transition-colors hover:text-destructive"
-                                    >
-                                        <Trash2 className="size-3.5" />
-                                    </button>
-                                </>
-                            )}
-                        </div>
+                        {actions}
                     </div>
                     {/* 宽屏下四项各占四分之一列高: 行数与 summary 的项数一致, 等分由 grid-rows-4 表达。 */}
-                    <dl className="grid grid-cols-2 gap-2 @md/stats:grid-cols-4 @2xl/stats:flex-1 @2xl/stats:grid-cols-1 @2xl/stats:grid-rows-5">
+                    <dl className="grid grid-cols-2 gap-2 @md/stats:grid-cols-4 @2xl/stats:flex-1 @2xl/stats:grid-cols-1 @2xl/stats:grid-rows-4">
                         {summary.map(({ icon, label, value, sub }) => (
                             <div key={label} className="flex flex-col rounded-2xl border bg-card p-3">
                                 <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -329,13 +141,11 @@ export function ChannelStats({ channel, balance, onEdit }: {
                                 </dd>
                             </div>
                         ))}
-                        <BalanceMetrics balance={balance} />
                     </dl>
                 </section>
 
                 {/* 右列: 模型统计, 仅列出当前维度下的前五名 */}
                 <section className="flex min-h-0 flex-col gap-2">
-                    {/* 与左列表头取同一下限, 两列的卡片顶边才对齐。 */}
                     <div className="flex min-h-6 items-center justify-between gap-2">
                         <h4 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                             {t('models')}
@@ -410,28 +220,6 @@ export function ChannelStats({ channel, balance, onEdit }: {
                     )}
                 </section>
             </div>
-
-            {/* 分享图预览: 覆盖整张弹窗卡片 */}
-            {preview && (
-                <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-3 rounded-3xl bg-card/95 p-4 backdrop-blur-sm">
-                    <img
-                        src={preview.url}
-                        alt=""
-                        className="max-h-[70vh] min-h-0 w-auto max-w-full rounded-2xl border border-border object-contain"
-                    />
-                    <div className="flex shrink-0 items-center gap-2">
-                        <button type="button" onClick={handleCopyImage} className="flex size-10 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground transition-colors hover:text-foreground active:scale-95">
-                            <Copy className="size-4" />
-                        </button>
-                        <button type="button" onClick={handleDownloadImage} className="flex size-10 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground transition-colors hover:text-foreground active:scale-95">
-                            <Download className="size-4" />
-                        </button>
-                        <button type="button" onClick={() => setPreview(null)} className="flex size-10 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground transition-colors hover:text-foreground active:scale-95">
-                            <X className="size-4" />
-                        </button>
-                    </div>
-                </div>
-            )}
         </div>
     );
 }

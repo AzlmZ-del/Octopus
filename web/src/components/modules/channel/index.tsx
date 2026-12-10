@@ -71,7 +71,7 @@ export function ChannelActions() {
 }
 
 // Channel 渲染渠道列表正文。
-export function Channel() {
+export function Channel({ active = true }: { active?: boolean } = {}) {
     const { data: statsData } = useChannelStats();
     const { data: dailyStats } = useChannelStatsByPeriod(1);
     const dailyById = new Map(dailyStats?.map(channel => [channel.channel_id, channel.formatted]));
@@ -112,7 +112,7 @@ export function Channel() {
             estimateItemHeight={232}
             getItemKey={(channel) => `channel-${channel.channel_id}`}
             renderItem={(channel) => (
-                <Card channel={channel} dailyStats={dailyById.get(channel.channel_id)} balance={balances?.[channel.channel_id]} />
+                <Card channel={channel} active={active} dailyStats={dailyById.get(channel.channel_id)} balance={balances?.[channel.channel_id]} />
             )}
         />
     );

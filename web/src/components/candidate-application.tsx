@@ -52,7 +52,7 @@ export function CandidateApplication({ active, portal }: { active: boolean; port
                 <Activity key={name} mode={active && page === name ? 'visible' : 'hidden'}>
                     <div data-octopus-page={name} className="h-full min-h-0">
                         {name === 'home' && <Home />}
-                        {name === 'channel' && <Channel />}
+                        {name === 'channel' && <Channel active={active && page === 'channel'} />}
                         {name === 'group' && <Group />}
                         {name === 'probe' && <Probe />}
                         {name === 'log' && <Log />}

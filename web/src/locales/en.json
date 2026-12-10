@@ -524,6 +524,7 @@
             "todaySuccessRequests": "Successful requests today",
             "todayFailedRequests": "Failed requests today",
             "todayLocalSpending": "Local spending today",
+            "todayBalanceSpending": "Balance spending today",
             "singleSpending": "Single spending"
         },
         "stats": {

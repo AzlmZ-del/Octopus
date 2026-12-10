@@ -3081,6 +3081,7 @@
     "src/components/modules/channel/FormGrants.tsx",
     "src/components/modules/channel/FormKeys.tsx",
     "src/components/modules/channel/FormXingchiLogin.tsx",
+    "src/components/modules/channel/Spend.tsx",
     "src/components/modules/channel/Stats.tsx",
     "src/components/modules/channel/index.tsx",
     "src/components/modules/channel/probe.ts",
@@ -4187,6 +4188,7 @@
         "src/components/modules/channel/FormGrants.tsx",
         "src/components/modules/channel/FormKeys.tsx",
         "src/components/modules/channel/FormXingchiLogin.tsx",
+        "src/components/modules/channel/Spend.tsx",
         "src/components/modules/channel/Stats.tsx",
         "src/components/modules/channel/index.tsx",
         "src/components/modules/channel/probe.ts",
@@ -5290,6 +5292,7 @@
     "src/components/modules/channel/FormGrants.tsx",
     "src/components/modules/channel/FormKeys.tsx",
     "src/components/modules/channel/FormXingchiLogin.tsx",
+    "src/components/modules/channel/Spend.tsx",
     "src/components/modules/channel/Stats.tsx",
     "src/components/modules/channel/index.tsx",
     "src/components/modules/channel/probe.ts",
@@ -6122,19 +6125,19 @@
   "styles": [
     {
       "path": "web/plugin-dist/client-styles.css",
-      "sha256": "a09bd6c6644c8243f8c5d0ac456c6b2e0c16d88b05b69129af2366f49b7c625a",
+      "sha256": "014fa9e1d7080da88b258a64badfecb44936c4a1301e461ab9a23b9ea1711ae6",
       "sonnerSha256": "8de8bfdfd239eacd5fbdbac152096735dc8e9dac32da5fcf7ddae6dd08e54a80",
       "embeddedInClient": true
     }
   ],
   "sourceMap": {
     "path": "client.js.map",
-    "sha256": "f11505867f7c0dd96b27543e376f528c11299203728161f2054673dc67564d3d"
+    "sha256": "649cf01a66dd76ad6b6edd6d576f14a7ec10a44e3765bc20164c429fce515314"
   },
   "artifacts": [
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "f11505867f7c0dd96b27543e376f528c11299203728161f2054673dc67564d3d"
+      "sha256": "649cf01a66dd76ad6b6edd6d576f14a7ec10a44e3765bc20164c429fce515314"
     }
   ],
   "wrapper": "ModuleLoader registration is authored in web/scripts/build-plugin.mjs"

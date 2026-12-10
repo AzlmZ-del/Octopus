@@ -524,6 +524,7 @@
             "todaySuccessRequests": "今日成功请求",
             "todayFailedRequests": "今日失败请求",
             "todayLocalSpending": "今日本地开销",
+            "todayBalanceSpending": "今日余额消耗",
             "singleSpending": "单次消耗"
         },
         "stats": {
