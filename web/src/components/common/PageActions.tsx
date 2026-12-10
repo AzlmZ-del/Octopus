@@ -217,8 +217,9 @@ export function PageActions({
             {/* 搜索按钮/展开框 */}
             <div className="relative h-9 w-9">
                 <div
+                    data-expanded={searchExpanded}
                     className={cn(
-                        'absolute right-0 top-0 flex h-9 items-center gap-2 overflow-hidden rounded-xl border transition-[width,padding,border-color] duration-200 ease-linear',
+                        'octo-toolbar-search absolute right-0 top-0 flex h-9 items-center gap-2 overflow-hidden rounded-xl border transition-[width,padding,border-color] duration-200 ease-linear',
                         searchExpanded ? 'w-72 border-border px-3' : 'w-9 border-transparent px-0',
                     )}
                 >
@@ -234,7 +235,7 @@ export function PageActions({
                                 }}
                                 className={cn(
                                     'flex h-full shrink-0 items-center justify-center text-muted-foreground transition-[width,color] duration-200 ease-linear hover:text-foreground',
-                                    searchExpanded ? 'w-4 cursor-default' : 'w-9',
+                                    searchExpanded ? 'w-4 cursor-default' : 'octo-toolbar-action w-9',
                                 )}
                             >
                                 <Search className="size-4" />
@@ -275,7 +276,7 @@ export function PageActions({
                                 className={buttonVariants({
                                     variant: 'ghost',
                                     size: 'icon',
-                                    className: 'rounded-xl transition-none hover:bg-transparent text-muted-foreground hover:text-foreground',
+                                    className: 'octo-toolbar-action rounded-xl',
                                 })}
                             >
                                 <SlidersHorizontal className="size-4 transition-colors duration-300" />
@@ -380,7 +381,7 @@ export function PageActions({
                 <Tooltip>
                     <TooltipTrigger asChild>
                         <span className="inline-flex">
-                            <MorphingDialogTrigger className={buttonVariants({ variant: 'ghost', size: 'icon', className: 'rounded-xl transition-none hover:bg-transparent text-muted-foreground hover:text-foreground' })}>
+                            <MorphingDialogTrigger className={buttonVariants({ variant: 'ghost', size: 'icon', className: 'octo-toolbar-action rounded-xl' })}>
                                 <Plus className="size-4 transition-colors duration-300" />
                             </MorphingDialogTrigger>
                         </span>

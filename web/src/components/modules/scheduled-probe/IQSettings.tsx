@@ -122,7 +122,7 @@ export function IQSettingsButton() {
                 <TooltipTrigger asChild>
                     <span className="inline-flex">
                         <MorphingDialogTrigger
-                            className={buttonVariants({ variant: 'ghost', size: 'icon', className: 'rounded-xl transition-none text-muted-foreground hover:bg-transparent hover:text-foreground' })}
+                            className={buttonVariants({ variant: 'ghost', size: 'icon', className: 'octo-toolbar-action rounded-xl' })}
                             aria-label={t('iqSettings.open')}
                         >
                             <Settings className="size-4 transition-colors duration-300" />

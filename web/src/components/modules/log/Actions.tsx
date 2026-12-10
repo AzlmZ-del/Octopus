@@ -18,7 +18,7 @@ export function LogActions() {
     const [searchOpen, setSearchOpen] = useState(Boolean(filters.query));
     const id = useId();
     const view = useToolbarPopover();
-    const ghost = buttonVariants({ variant: 'ghost', size: 'icon', className: 'rounded-xl transition-none hover:bg-transparent text-muted-foreground hover:text-foreground disabled:opacity-50' });
+    const ghost = buttonVariants({ variant: 'ghost', size: 'icon', className: 'octo-toolbar-action rounded-xl disabled:opacity-50' });
     const channelOptions = logOptions(rows.flatMap(row => row.routes), filters.channels, filters.labels.channel);
     const groupOptions = logOptions(rows.map(row => row.group), filters.groups, filters.labels.group);
     const filterCount = filters.channels.length + filters.groups.length + filters.statuses.length + Number(filters.order !== 'newest');
@@ -82,11 +82,11 @@ export function LogActions() {
     const statuses: LogStatusFilter[] = ['inProgress', 'failed', 'notFailed', 'success', 'canceled'];
     return <div className="flex items-center gap-2">
         <div className="relative h-9 w-9">
-            <div className={`absolute right-0 top-0 flex h-9 items-center gap-2 overflow-hidden rounded-xl border transition-[width,padding,border-color] duration-200 ease-linear ${searchOpen ? 'w-72 border-border px-3' : 'w-9 border-transparent px-0'}`}>
+            <div data-expanded={searchOpen} className={`octo-toolbar-search absolute right-0 top-0 flex h-9 items-center gap-2 overflow-hidden rounded-xl border transition-[width,padding,border-color] duration-200 ease-linear ${searchOpen ? 'w-72 border-border px-3' : 'w-9 border-transparent px-0'}`}>
                 <Tooltip>
                     <TooltipTrigger asChild>
                         <button type="button" aria-label={copy.search} onClick={openSearch}
-                            className={`flex h-full shrink-0 items-center justify-center text-muted-foreground transition-[width,color] duration-200 ease-linear hover:text-foreground ${searchOpen ? 'w-4 cursor-default' : 'w-9'}`}>
+                            className={`flex h-full shrink-0 items-center justify-center text-muted-foreground transition-[width,color] duration-200 ease-linear hover:text-foreground ${searchOpen ? 'w-4 cursor-default' : 'octo-toolbar-action w-9'}`}>
                             <Search className="size-4" />
                         </button>
                     </TooltipTrigger>
@@ -104,7 +104,7 @@ export function LogActions() {
             <Tooltip>
                 <PopoverTrigger asChild>
                     <TooltipTrigger asChild>
-                        <button type="button" aria-label={copy.filter} {...view.trigger} className={`${ghost} ${filterCount ? 'bg-muted text-foreground' : ''}`}>
+                        <button type="button" aria-label={copy.filter} {...view.trigger} data-active={filterCount > 0} className={ghost}>
                             <SlidersHorizontal className="size-4 transition-colors duration-300" />
                         </button>
                     </TooltipTrigger>

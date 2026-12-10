@@ -80,7 +80,7 @@ function ClearStatsAction() {
                     aria-label={text.label}
                     disabled={pending}
                     onClick={() => dialog.current?.showModal()}
-                    className={buttonVariants({ variant: 'ghost', size: 'icon', className: 'rounded-xl transition-none hover:bg-transparent text-muted-foreground hover:text-foreground disabled:opacity-50' })}
+                    className={buttonVariants({ variant: 'ghost', size: 'icon', className: 'octo-toolbar-action rounded-xl disabled:opacity-50' })}
                 >
                     <Trash2 className="size-4 transition-colors duration-300" />
                 </button>
@@ -198,7 +198,7 @@ export function HomeActions() {
                         className={buttonVariants({
                             variant: 'ghost',
                             size: 'icon',
-                            className: 'rounded-xl transition-none hover:bg-transparent text-muted-foreground hover:text-foreground',
+                            className: 'octo-toolbar-action rounded-xl',
                         })}
                     >
                         {isChannelNameHidden
@@ -219,7 +219,7 @@ export function HomeActions() {
                         className={buttonVariants({
                             variant: 'ghost',
                             size: 'icon',
-                            className: 'rounded-xl transition-none hover:bg-transparent text-muted-foreground hover:text-foreground disabled:opacity-50',
+                            className: 'octo-toolbar-action rounded-xl disabled:opacity-50',
                         })}
                     >
                         {isStaged

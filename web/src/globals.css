@@ -233,6 +233,36 @@ html.dark,
   }
 }
 
+.octo-root:not(.dark) {
+  --octo-toolbar-fill: linear-gradient(180deg, color-mix(in oklab, var(--sidebar-primary) 92%, var(--card)) 0%, color-mix(in oklab, var(--sidebar-primary) 68%, var(--card)) 100%);
+  --octo-toolbar-edge: color-mix(in oklab, var(--sidebar-primary) 80%, var(--sidebar-border));
+  --octo-toolbar-shadow: 0 2px 6px -1px oklch(35% .025 84 / .12), inset 0 1px 0 color-mix(in oklab, var(--sidebar-primary) 60%, transparent);
+}
+.octo-root.dark {
+  --octo-toolbar-fill: linear-gradient(180deg, color-mix(in oklab, var(--primary) 24%, var(--card)) 0%, color-mix(in oklab, var(--primary) 14%, var(--card)) 100%);
+  --octo-toolbar-edge: color-mix(in oklab, var(--primary) 36%, var(--sidebar-border));
+  --octo-toolbar-shadow: 0 2px 6px -1px oklch(0% 0 0 / .34), inset 0 1px 0 color-mix(in oklab, var(--primary) 20%, transparent);
+}
+.octo-toolbar-action {
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--muted-foreground);
+  transition: color 140ms ease, box-shadow 140ms ease;
+}
+.octo-toolbar-action:not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible, [data-state="open"], [aria-expanded="true"], [aria-pressed="true"], [data-active="true"]) {
+  background: var(--octo-toolbar-fill);
+  color: var(--sidebar-primary-foreground);
+  box-shadow: inset 0 0 0 1px var(--octo-toolbar-edge), var(--octo-toolbar-shadow);
+}
+.octo-toolbar-action:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.octo-toolbar-search[data-expanded="true"]:focus-within {
+  border-color: var(--octo-toolbar-edge);
+  background: var(--octo-toolbar-fill);
+}
+
 .octo-total-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 .octo-total-card { min-width: 0; display: flex; flex-direction: column; padding: 1rem 1.125rem; gap: .75rem; }
 .octo-total-heading { display: flex; align-items: center; gap: .5rem; padding-bottom: .625rem; border-bottom: 1px solid color-mix(in oklab, var(--border) 60%, transparent); min-width: 0; }
