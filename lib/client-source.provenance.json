@@ -2,15 +2,15 @@
   "entry": "web/src/dsh/release-entry.ts",
   "output": "lib/client-source.js",
   "buildType": "reconstructed-typescript-bundle",
-  "sha256": "ffe396abb9b9d87d0123a7b102b776d3acb27ab7971bee1f31c947a29137354e",
+  "sha256": "9edf1e23a0b90287503b78e75cd9d49691cca12a47f4e258de8201a950c5e88e",
   "sourceMap": {
     "path": "web/plugin-dist/client.js.map",
-    "sha256": "234c2a18d5d45e33ce67b393d52c256535d4a3b03d3854b794827a5ecf54a8fe"
+    "sha256": "4416ccde73847c7a8daabb871f9e8c934318002486bf7689e9a48b961540b41f"
   },
   "lockfile": "web/pnpm-lock.yaml",
   "lockfileSha256": "d7bee1ff4ff9b24c121d056ce25260cbe43d31d168d8ebf22b09ab5f66728a93",
   "moduleManifest": "web/plugin-dist/source-inputs.json",
-  "moduleManifestSha256": "210a383a6cdbbdd42eaa123e4dc1e04695d535c149f8c29bb6a439d4e9cb0599",
+  "moduleManifestSha256": "cd942d043591e8850b9990d46ef598b05b78b695b3db2e21f4b6cd0b8fcf180b",
   "sources": [
     {
       "path": "lib/model-config-ui.js",
@@ -42,19 +42,19 @@
     },
     {
       "path": "web/plugin-dist/client-styles.css",
-      "sha256": "eabd609350864b9be25c470cb3997e1bdcf18474446d1b957f3d6c4c8d2697c5"
+      "sha256": "10226992f81863d5bd817c38ad75fc08cb6cd791437c602b63799034d59ed6c1"
     },
     {
       "path": "web/plugin-dist/client.js",
-      "sha256": "ffe396abb9b9d87d0123a7b102b776d3acb27ab7971bee1f31c947a29137354e"
+      "sha256": "9edf1e23a0b90287503b78e75cd9d49691cca12a47f4e258de8201a950c5e88e"
     },
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "234c2a18d5d45e33ce67b393d52c256535d4a3b03d3854b794827a5ecf54a8fe"
+      "sha256": "4416ccde73847c7a8daabb871f9e8c934318002486bf7689e9a48b961540b41f"
     },
     {
       "path": "web/plugin-dist/source-inputs.json",
-      "sha256": "210a383a6cdbbdd42eaa123e4dc1e04695d535c149f8c29bb6a439d4e9cb0599"
+      "sha256": "cd942d043591e8850b9990d46ef598b05b78b695b3db2e21f4b6cd0b8fcf180b"
     },
     {
       "path": "web/pnpm-lock.yaml",
@@ -86,7 +86,7 @@
     },
     {
       "path": "web/src/api/channel.ts",
-      "sha256": "5a14186a005df896c393af5c6db43ad76e027d8c7f71235291957d5d3d05f6f8"
+      "sha256": "853b0d916288fb6ff9f5f813f2386d50bdb5d2c1411d677ca2413f16d59e893d"
     },
     {
       "path": "web/src/api/client.ts",
@@ -602,7 +602,7 @@
     },
     {
       "path": "web/src/styles/octopus-theme.css",
-      "sha256": "e4d9b13285097eed99f24c35d6b252c646838a579ec46d7f58432bbb5f3a78fc"
+      "sha256": "eca76289e41aa5160cd512bc11c5c6280597fc0c34ed0b807bd6cb8346b8ec03"
     },
     {
       "path": "web/tsconfig.json",
@@ -1349,13 +1349,13 @@
   "artifacts": [
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "234c2a18d5d45e33ce67b393d52c256535d4a3b03d3854b794827a5ecf54a8fe"
+      "sha256": "4416ccde73847c7a8daabb871f9e8c934318002486bf7689e9a48b961540b41f"
     }
   ],
   "styles": [
     {
       "path": "web/plugin-dist/client-styles.css",
-      "sha256": "eabd609350864b9be25c470cb3997e1bdcf18474446d1b957f3d6c4c8d2697c5",
+      "sha256": "10226992f81863d5bd817c38ad75fc08cb6cd791437c602b63799034d59ed6c1",
       "sonnerSha256": "8de8bfdfd239eacd5fbdbac152096735dc8e9dac32da5fcf7ddae6dd08e54a80",
       "embeddedInClient": true
     }
