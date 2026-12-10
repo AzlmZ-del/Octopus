@@ -13,21 +13,25 @@ Octopus 是适用于 DeepSeek Harness（DSH）的本地多渠道 LLM 网关。�
 
 ## 使用
 
-npm 发布完成后，在 DSH 客户端的“插件 → 添加插件”中输入 `dsh-octopus-gateway` 即可安装最新版本；输入 `dsh-octopus-gateway@1.0.0` 可固定本次版本。当前发布状态见 [RELEASE-STATUS.md](docs/RELEASE-STATUS.md)。
+在 DSH 客户端打开“插件 → 添加插件”，输入以下包名即可安装：
 
-也可以安装 GitHub Release 的 `.tgz` 附件。包内已包含客户端产物，无需使用者安装前端依赖或运行构建。
+```text
+dsh-octopus-gateway
+```
 
-在 DSH 的“插件”页面添加安装包的绝对路径，或让 DSH Agent 调用 `plugin_manager`。先用 `{"action":"list_bundles"}` 核对当前 profile，确认目标和版本，再将以下示例的路径换为真实附件路径：
+也可以让 DSH Agent 使用插件管理器安装。先调用 `{"action":"list_bundles"}` 检查是否已经安装，再使用以下工具参数：
 
 ```json
 {
   "action": "install_bundle",
-  "target": "D:/Downloads/dsh-octopus-gateway-1.0.0.tgz",
+  "target": "dsh-octopus-gateway",
   "enabled": true
 }
 ```
 
-这是工具参数，不是终端命令。DSH 插件管理器也支持本地目录目标：开发者按 [BUILD.md](docs/BUILD.md) 冻结安装依赖并构建后，可将 `target` 改为仓库绝对路径。目录安装保留对本地源码的依赖，运行入口变化后需重新构建，并按工具返回的 `application` / `nextStep` 核对启用或重启结果。不要把安装命令成功视为界面已加载，也不要同时启用使用同一路由的旧版 Octopus。
+以上 JSON 是工具参数，不是终端命令。安装包已包含客户端产物，无需使用者安装前端依赖或运行构建。安装后按插件管理器的提示完成启用或重启。
+
+如需从文件安装，可下载 GitHub Release 的 `.tgz` 附件，在“添加插件”中输入安装包的绝对路径。开发者也可按 `package.json` 的 scripts 构建后，通过仓库绝对路径安装；本地目录安装依赖该目录，源码变化后需重新构建。请勿同时启用使用同一路由的多个 Octopus 插件。
 
 代理支持 `http://`、`https://`、`socks5://` 和 `socks5h://`，渠道代理优先于全局代理。两种 SOCKS 地址都由代理解析目标域名；undici 将 SOCKS5 支持标记为实验性。配置代理后，依赖缺失、配置无效或代理请求失败会明确报错，不会回退直连。
 
