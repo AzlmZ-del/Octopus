@@ -6,10 +6,10 @@ npm 包名已改为 `dsh-octopus-gateway`，与已存在的 `dsh-octopus` 分离
 
 此前的 `dsh-octopus` 1.0.1 预发布属于旧包名候选，不作为本次发行入口。当前代码将运行时 bundle 与 ModuleLoader ID 统一为 `dsh-octopus-gateway`；内部 HTTP 路由 `/__dsh-octopus` 保持不变，避免改变应用 API。
 
-GitHub 源码与附件发布、npm 发布是独立步骤。实际 npm 登录、发布和 registry 核验仍待完成；不要把 GitHub Release 当成 npm 短包名发布。
+GitHub 正式 [v1.0.0 Release](https://github.com/AzlmZ-del/Octopus/releases/tag/v1.0.0) 已创建，目标提交为 `7d18328fa481999010d9c746860aac2102f83a66`。附件 `dsh-octopus-gateway-1.0.0.tgz` 含 553 个文件、10,044,275 字节，SHA-256 为 `1517723f65bec0f8b692129557db7625bb5d209e73b05ebd091ba619c0cd3575`；`SHA256SUMS.txt` 已一并上传。npm 包发布仍是独立步骤；在 npm 发布前，客户端输入包名不会安装本次版本。
 
 
-核实日期：2026-12-10（Asia/Shanghai）。改名及发行状态提交为 `ff2274a2263a0df142caea7a0b86e1133e316a8f`，分支 `rebuild-octopus-client`。远程 `AzlmZ-del/Octopus` 已公开，旧 `v1.0.1` 预发布仍保留为历史候选，不代表本次包名发行。
+核实日期：2026-12-10（Asia/Shanghai）。改名及发行状态提交为 `7d18328fa481999010d9c746860aac2102f83a66`，分支 `rebuild-octopus-client`。远程 `AzlmZ-del/Octopus` 已公开，旧 `v1.0.1` 预发布仍保留为历史候选，不代表本次包名发行。
 
 ## 本轮结果
 
