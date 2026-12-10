@@ -2,15 +2,15 @@
   "entry": "web/src/dsh/release-entry.ts",
   "output": "lib/client-source.js",
   "buildType": "reconstructed-typescript-bundle",
-  "sha256": "875a742c70d4292aacfc3d836215b1f893a22965b5dc31e76c1b23319209a6db",
+  "sha256": "7d16a96ee5055a09c7a9e7f7de7d9145f8039a78aa38edd28b838581b2a45dde",
   "sourceMap": {
     "path": "web/plugin-dist/client.js.map",
-    "sha256": "4982221696ae8e69c974b54901cb5025b9b69bb00c1e3528f2ed6e5e941a59fe"
+    "sha256": "8fb7904085b37571af1a57d68f8faed3288e3aa43899ff13dea2fa39912980d8"
   },
   "lockfile": "web/pnpm-lock.yaml",
   "lockfileSha256": "d7bee1ff4ff9b24c121d056ce25260cbe43d31d168d8ebf22b09ab5f66728a93",
   "moduleManifest": "web/plugin-dist/source-inputs.json",
-  "moduleManifestSha256": "93f66ae14cde10b672b9e4889223294006e826afe377642a97e9a5e0308fdd34",
+  "moduleManifestSha256": "acf7f90359ca22b96a3b70f3e501ac4f77cc2a67f9aaa5b386788d783760fd2c",
   "sources": [
     {
       "path": "lib/model-config-ui.js",
@@ -46,15 +46,15 @@
     },
     {
       "path": "web/plugin-dist/client.js",
-      "sha256": "875a742c70d4292aacfc3d836215b1f893a22965b5dc31e76c1b23319209a6db"
+      "sha256": "7d16a96ee5055a09c7a9e7f7de7d9145f8039a78aa38edd28b838581b2a45dde"
     },
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "4982221696ae8e69c974b54901cb5025b9b69bb00c1e3528f2ed6e5e941a59fe"
+      "sha256": "8fb7904085b37571af1a57d68f8faed3288e3aa43899ff13dea2fa39912980d8"
     },
     {
       "path": "web/plugin-dist/source-inputs.json",
-      "sha256": "93f66ae14cde10b672b9e4889223294006e826afe377642a97e9a5e0308fdd34"
+      "sha256": "acf7f90359ca22b96a3b70f3e501ac4f77cc2a67f9aaa5b386788d783760fd2c"
     },
     {
       "path": "web/pnpm-lock.yaml",
@@ -166,7 +166,7 @@
     },
     {
       "path": "web/src/components/floating-modal.tsx",
-      "sha256": "666940c3bb7bf8f783c011fa7381433e8c9ea5b88c6eb108c547e3062fa71eb7"
+      "sha256": "188dcdeba907d17f3de6681bb28149e02f76b9db3589fb67711f794e81857855"
     },
     {
       "path": "web/src/components/modules/apikey-dashboard/index.tsx",
@@ -1349,7 +1349,7 @@
   "artifacts": [
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "4982221696ae8e69c974b54901cb5025b9b69bb00c1e3528f2ed6e5e941a59fe"
+      "sha256": "8fb7904085b37571af1a57d68f8faed3288e3aa43899ff13dea2fa39912980d8"
     }
   ],
   "styles": [
