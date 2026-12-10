@@ -466,6 +466,20 @@ export function useEnableChannel() {
     return useMutation({
         mutationFn: (data: { id: number; enabled: boolean }) =>
             apiRequest<null>('/api/v1/channel/enable', { method: 'POST', body: data }),
+        // 开关要等重取回来才变会明显滞后, 先就地写入缓存让点击立刻有反馈。
+        onMutate: async (data) => {
+            await queryClient.cancelQueries({ queryKey: channelStatsQueryOptions.queryKey });
+            const previous = queryClient.getQueryData(channelStatsQueryOptions.queryKey);
+            queryClient.setQueryData<ChannelStats[] | undefined>(channelStatsQueryOptions.queryKey, (rows) =>
+                rows?.map((row) => (row.channel_id === data.id ? { ...row, enabled: data.enabled } : row)),
+            );
+            return { previous };
+        },
+        onError: (_error, _data, context) => {
+            if (context?.previous !== undefined) {
+                queryClient.setQueryData(channelStatsQueryOptions.queryKey, context.previous);
+            }
+        },
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['channels'] });
             // 渠道启停会改变其授权在分组内的可用性，成员列表要跟着刷新。
