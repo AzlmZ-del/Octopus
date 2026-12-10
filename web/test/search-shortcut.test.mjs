@@ -5,10 +5,10 @@ import { SourceTextModule, SyntheticModule, createContext } from 'node:vm';
 import ts from 'typescript';
 
 // Ctrl+F must read the page from the navigation store the mounted app subscribes
-// to. AppNavigationProvider creates a fresh store per mount, so reading the module
-// default store left currentPage pinned at 'home' and the shortcut never fired on
-// channel/group.
-async function fixture(initialPage) {
+// to, and must not treat the plugin's own role="dialog" shell as an open editor.
+// AppNavigationProvider creates a fresh store per mount, so reading the module
+// default store left currentPage pinned at 'home' and the shortcut never fired.
+async function fixture(initialPage, { openEditor = false, outerShell = true } = {}) {
   let page = initialPage;
   const listeners = [];
   const focused = [];
@@ -17,9 +17,17 @@ async function fixture(initialPage) {
     removeEventListener: () => {},
     querySelectorAll: () => [],
   };
+  // The mounted plugin lives inside a <dialog role="dialog"> shell; a nested open
+  // dialog means an editor is up and the shortcut must stand down.
+  const shell = {
+    hidden: false, inert: false,
+    querySelectorAll: () => openEditor ? [{ closest: () => null }] : [],
+    closest: () => null,
+  };
   const field = {
     isConnected: true, ownerDocument: doc,
     getRootNode: () => doc,
+    closest: selector => (outerShell && selector === '[data-octopus-candidate]' ? shell : null),
     focus: () => focused.push('focus'),
     select: () => focused.push('select'),
   };
@@ -90,12 +98,13 @@ async function fixture(initialPage) {
     children: null,
   });
   return {
-    field, focused, tree,
+    field, focused, tree, shell,
     setPage: value => { page = value; },
     press(overrides = {}) {
       const event = {
         defaultPrevented: false, isComposing: false, ctrlKey: true, altKey: false, metaKey: false, shiftKey: false,
         key: 'f', preventDefault() { this.defaultPrevented = true; }, stopPropagation() {},
+        composedPath: () => overrides.outside ? [] : [field, shell],
         ...overrides,
       };
       for (const fn of listeners) fn(event);
@@ -109,7 +118,23 @@ test('Ctrl+F expands the search field on channel and group pages', async () => {
     const f = await fixture(page);
     const event = f.press();
     assert.equal(event.defaultPrevented, true, `${page}: Ctrl+F must be handled`);
+    assert.deepEqual(f.focused, ['focus', 'select'], `${page}: field must be focused and selected`);
   }
+});
+
+test('the plugin dialog shell is not mistaken for an open editor', async () => {
+  // Regression: the whole plugin renders inside <dialog role="dialog">, so treating
+  // any dialog as an editor blocked Ctrl+F on every page except the log page.
+  const f = await fixture('channel');
+  assert.equal(f.press().defaultPrevented, true, 'outer shell must not block the shortcut');
+
+  const editing = await fixture('channel', { openEditor: true });
+  assert.equal(editing.press().defaultPrevented, false, 'a nested open dialog must block the shortcut');
+});
+
+test('Ctrl+F only reacts to keys inside the plugin surface', async () => {
+  const f = await fixture('channel');
+  assert.equal(f.press({ outside: true }).defaultPrevented, false, 'keys typed elsewhere must pass through');
 });
 
 test('Ctrl+F is ignored on pages without a search box and while composing', async () => {

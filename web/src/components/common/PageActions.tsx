@@ -121,9 +121,13 @@ function useSearchShortcut(input: React.RefObject<HTMLInputElement | null>, setE
             if (!SEARCH_PAGES.includes(readCurrentPage())) return;
             const field = input.current;
             if (!field?.isConnected) return;
-            const root = field.getRootNode() as Document | ShadowRoot;
-            const editing = Array.from(root.querySelectorAll('dialog[open], [role="dialog"], [role="alertdialog"], [role="listbox"]')).some(node =>
-                !node.matches('[data-slot="popover-content"]') && !node.closest('[data-state="closed"], [data-octo-dialog-state="closed"]'));
+            // 插件整体挂在一个 role="dialog" 的浮窗里, 所以不能把任何 dialog 都当成
+            // 编辑弹层: 只跳过真正打开的内层弹层, 并要求按键发生在当前界面内。
+            const surface = field.closest<HTMLElement>('[data-octopus-candidate]');
+            if (!surface || surface.hidden || surface.inert) return;
+            if (!event.composedPath().includes(surface)) return;
+            const editing = Array.from(surface.querySelectorAll('dialog[open], [role="dialog"]:not([data-state="closed"]):not([data-slot="popover-content"]), [role="alertdialog"], [role="listbox"]'))
+                .some(node => !node.closest('[data-octo-dialog-state="closed"], [data-state="closed"]'));
             if (editing) return;
             event.preventDefault();
             event.stopPropagation();
