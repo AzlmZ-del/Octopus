@@ -8,7 +8,7 @@ import { SourceLink } from '@/components/source-link';
 import { NAV_ITEMS, useAppStore } from '@/stores/app';
 import { preloadPage } from '@/lib/page-preload';
 import { cn } from '@/lib/utils';
-import { Moon, Sun, X } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
 import { useLocale } from 'use-intl';
 import { useTheme } from '@/provider/theme';
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
@@ -47,7 +47,7 @@ function NavigationTooltip({ children, label }: { children: ReactNode; label: st
 }
 
 // AppShell 作为普通用户界面的稳定布局层，统一渲染导航、顶栏和页面内容。
-export function AppShell({ children, actions, embedded = false, onClose, version }: { children: ReactNode; actions?: ReactNode; embedded?: boolean; onClose?: () => void; version?: string }) {
+export function AppShell({ children, actions, embedded = false, version }: { children: ReactNode; actions?: ReactNode; embedded?: boolean; version?: string }) {
     const currentPage = useAppStore((state) => state.currentPage);
     const direction = useAppStore((state) => state.direction);
     const setCurrentPage = useAppStore((state) => state.setCurrentPage);
@@ -56,7 +56,6 @@ export function AppShell({ children, actions, embedded = false, onClose, version
     const { resolvedTheme, setTheme } = useTheme();
     const dark = resolvedTheme === 'dark';
     const themeLabel = locale === 'en' ? (dark ? 'Switch to light theme' : 'Switch to dark theme') : (dark ? '切换浅色主题' : '切换深色主题');
-    const closeLabel = locale === 'en' ? 'Close Octopus' : '关闭 Octopus 网关';
     // 价格页没有自己的导航按钮(主导航固定六个), 它从设置进入, 高亮就归到设置项。
     // 不这样归一, findIndex 会返回 -1, 指示块会被推到导航栏外。
     const activeIndex = NAV_ITEMS.findIndex((route) => route.id === (currentPage === 'model' ? 'setting' : currentPage)); // activeIndex 表示选中项在 Dock 中的位置。
@@ -182,9 +181,8 @@ export function AppShell({ children, actions, embedded = false, onClose, version
                         </motion.div>
                     </AnimatePresence>
                 </div>
-                {(actions || onClose) && <div className="ml-auto flex items-center gap-2">
+                {actions && <div className="ml-auto flex items-center gap-2">
                     {actions}
-                    {onClose && <button type="button" onClick={onClose} title={`${closeLabel} (Esc)`} aria-label={closeLabel} className="octo-modal-close flex size-9 shrink-0 items-center justify-center rounded-xl border border-border/70 bg-card/80 text-muted-foreground transition-colors hover:border-border hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"><X className="size-4" /></button>}
                 </div>}
             </header>
 

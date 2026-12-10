@@ -27,7 +27,7 @@ function ModelPage({ active }: { active: boolean }) {
     return <ModelConfigPage search={search} layout={layout} sort={sort} filter={filter} active={active} />;
 }
 
-export function CandidateApplication({ active, portal, onClose }: { active: boolean; portal: HTMLElement; onClose?: () => void }) {
+export function CandidateApplication({ active, portal }: { active: boolean; portal: HTMLElement }) {
     const page = useAppStore(state => state.currentPage);
     const version = useQuery({
         queryKey: ['plugin-version'],
@@ -36,7 +36,7 @@ export function CandidateApplication({ active, portal, onClose }: { active: bool
     });
     const visited = useRef(new Set<Page>());
     visited.current.add(page);
-    return <LogProvider active={active && page === 'log'}><AppShell embedded onClose={onClose} version={version.data?.version} actions={active ? <>
+    return <LogProvider active={active && page === 'log'}><AppShell embedded version={version.data?.version} actions={active ? <>
         {page === 'home' && <HomeActions />}
         {page === 'channel' && <ChannelActions />}
         {page === 'group' && <GroupActions />}

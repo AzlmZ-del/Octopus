@@ -105,7 +105,7 @@ function render(instance: Instance) {
               <AppNavigationProvider>
               <PageActionsProvider>
               {page === 'app' ? (
-                <CandidateApplication active={visible && pause === null} portal={portal} onClose={instance.onClose} />
+                <CandidateApplication active={visible && pause === null} portal={portal} />
               ) : page === 'model' ? (
                 <ModelConfigProvider portal={portal}>
                   <ModelConfigPage active={visible && pause === null} />
