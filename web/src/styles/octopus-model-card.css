@@ -1,0 +1,311 @@
+/* Ported verbatim from the reference build (src/legacy client bundle).
+   Keep byte-level parity with the reference rules; edit markup instead of rewriting these. */
+
+
+    .octo-mc-scroll { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+    .octo-mc-scroll:not(.octo-mc-table-shell) { will-change: transform; }
+    .octo-mc-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .octo-mc-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    .octo-mc-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 32px; padding: 5px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card); color: var(--card-foreground);
+      font-size: 12.5px; font-weight: 500; line-height: 1.2; white-space: nowrap;
+      cursor: pointer; user-select: none;
+      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 120ms ease-out;
+    }
+    .octo-mc-btn:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--muted) 72%, var(--card));
+      border-color: color-mix(in oklab, var(--foreground) 22%, var(--border));
+    }
+    .octo-mc-btn:active:not(:disabled) { transform: scale(0.98); }
+    .octo-mc-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    .octo-mc-btn:disabled { opacity: 0.46; cursor: default; }
+    .octo-mc-btn-primary {
+      background: var(--primary); color: var(--primary-foreground);
+      border-color: color-mix(in oklab, var(--primary) 82%, #000 18%);
+    }
+    .octo-mc-btn-primary:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--primary) 90%, var(--foreground) 10%);
+      border-color: var(--primary);
+    }
+    .octo-mc-btn-danger {
+      color: var(--destructive);
+      background: color-mix(in oklab, var(--destructive) 8%, var(--card));
+      border-color: color-mix(in oklab, var(--destructive) 26%, var(--border));
+    }
+    .octo-mc-btn-danger:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--destructive) 15%, var(--card));
+      border-color: color-mix(in oklab, var(--destructive) 42%, var(--border));
+    }
+    .octo-mc-btn-sm { min-height: 28px; padding: 3px 9px; border-radius: 8px; font-size: 12px; }
+    .octo-mc-btn-xs { min-height: 24px; padding: 2px 8px; border-radius: 7px; font-size: 11px; }
+    .octo-mc-input {
+      width: 100%; min-width: 0; min-height: 34px; padding: 6px 10px;
+      border: 1px solid var(--border); border-radius: 10px;
+      background: color-mix(in oklab, var(--background) 42%, var(--card));
+      color: var(--card-foreground); font-size: 12.5px; line-height: 1.35;
+      transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+    }
+    .octo-mc-input:hover:not(:disabled) { border-color: color-mix(in oklab, var(--foreground) 24%, var(--border)); }
+    .octo-mc-input:focus-visible {
+      outline: none; border-color: var(--ring); background: var(--card);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 20%, transparent);
+    }
+    .octo-mc-input:disabled { opacity: 0.5; cursor: default; }
+    .octo-mc-select {
+      appearance: none; -webkit-appearance: none; padding-right: 28px; cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16' fill='none' stroke='%2378746a' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 9px center;
+    }
+    .octo-mc-check {
+      width: 15px; height: 15px; accent-color: var(--primary); cursor: pointer; border-radius: 4px;
+    }
+    .octo-mc-check:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    .octo-mc-row { transition: background-color 140ms ease; }
+    .octo-mc-row:hover { background: color-mix(in oklab, var(--muted) 42%, transparent); }
+    .octo-mc-row[data-selected="true"] { background: color-mix(in oklab, var(--primary) 7%, var(--card)); }
+    .octo-mc-name-btn {
+      border: 0; padding: 0; background: none; color: var(--card-foreground);
+      font-size: 13.5px; font-weight: 600; line-height: 1.3; text-align: left;
+      cursor: pointer; overflow-wrap: anywhere;
+      transition: color 140ms ease;
+    }
+    .octo-mc-name-btn-truncate {
+      display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; overflow-wrap: normal;
+    }
+    .octo-mc-table-shell {
+      container: octo-mc-list / inline-size;
+      flex: 1; min-height: 0; overflow: auto;
+      border: 1px solid var(--border); border-radius: 20px; background: var(--card);
+    }
+    .octo-mc-table {
+      width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 600px;
+    }
+    .octo-mc-col-check { width: 38px; }
+    .octo-mc-col-model { width: 29%; }
+    .octo-mc-col-specs { width: 15%; }
+    .octo-mc-col-efforts { width: 21%; }
+    .octo-mc-col-price { width: 19%; }
+    .octo-mc-col-actions { width: 186px; }
+    .octo-mc-model-cell {
+      display: flex; align-items: center; gap: 10px; min-width: 0;
+    }
+    .octo-mc-model-line {
+      display: flex; align-items: center; gap: 6px; min-width: 0;
+    }
+    .octo-mc-model-sub {
+      display: flex; align-items: center; gap: 5px; min-width: 0; margin-top: 3px;
+      font-size: 11.5px; line-height: 1.3; color: var(--muted-foreground); white-space: nowrap;
+    }
+    .octo-mc-model-official {
+      min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .octo-mc-channel-pill {
+      display: inline-flex; align-items: center; flex-shrink: 0;
+      padding: 1px 6px; border-radius: 999px; font-size: 10.5px; font-weight: 500; line-height: 1.35;
+      background: color-mix(in oklab, var(--muted) 72%, transparent);
+      color: var(--muted-foreground);
+      font-variant-numeric: tabular-nums;
+    }
+    .octo-mc-spec-inline {
+      display: inline-flex; flex-direction: column; align-items: flex-start;
+      border: 1px solid transparent; border-radius: 10px; padding: 5px 8px; margin: -5px -8px;
+      background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .octo-mc-spec-inline:hover {
+      background: color-mix(in oklab, var(--primary) 8%, var(--card));
+      border-color: color-mix(in oklab, var(--primary) 30%, var(--border));
+    }
+    .octo-mc-spec-inline:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    .octo-mc-actions-bar {
+      display: flex; align-items: center; justify-content: flex-end; gap: 5px; flex-wrap: nowrap; width: 100%;
+    }
+    .octo-mc-icon-btn {
+      width: 28px; min-width: 28px; height: 28px; min-height: 28px; padding: 0; border-radius: 8px;
+    }
+    .octo-mc-ch-select {
+      width: 84px; min-width: 0; min-height: 28px; padding: 3px 20px 3px 8px; font-size: 11.5px; border-radius: 8px;
+    }
+    .octo-mc-ch-wrap {
+      position: relative; display: inline-flex; width: 84px; flex-shrink: 0;
+    }
+    .octo-mc-ch-wrap .octo-mc-ch-select { width: 100%; }
+    .octo-mc-ch-icon-badge { display: none; }
+    @container octo-mc-list (width < 880px) {
+      .octo-mc-col-model { width: 34%; }
+      .octo-mc-col-specs { width: 15%; }
+      .octo-mc-col-efforts { width: 21%; }
+      .octo-mc-col-price { width: 19%; }
+      .octo-mc-col-actions { width: 112px; }
+      .octo-mc-act-text { display: none; }
+      .octo-mc-act-compact { width: 28px; min-width: 28px; padding-inline: 0; }
+      .octo-mc-ch-wrap { width: 28px; height: 28px; }
+      .octo-mc-ch-wrap .octo-mc-ch-select {
+        position: absolute; inset: 0; width: 28px; height: 28px; min-height: 28px;
+        opacity: 0; padding: 0; cursor: pointer; z-index: 1;
+      }
+      .octo-mc-ch-icon-badge {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 28px; height: 28px; border-radius: 8px;
+        border: 1px solid var(--border); background: var(--card); color: var(--card-foreground);
+        pointer-events: none; transition: background-color 140ms ease, border-color 140ms ease;
+      }
+      .octo-mc-ch-wrap:hover .octo-mc-ch-icon-badge {
+        background: color-mix(in oklab, var(--muted) 72%, var(--card));
+        border-color: color-mix(in oklab, var(--foreground) 22%, var(--border));
+      }
+      .octo-mc-ch-wrap:focus-within .octo-mc-ch-icon-badge {
+        outline: 2px solid var(--ring); outline-offset: 2px;
+      }
+    }
+    @container octo-mc-list (width < 740px) {
+      .octo-mc-table { min-width: 530px; }
+      .octo-mc-table th, .octo-mc-table td { padding-inline: 8px !important; }
+      .octo-mc-col-check { width: 32px; }
+      .octo-mc-col-model { width: auto; }
+      .octo-mc-col-specs { width: 92px; }
+      .octo-mc-col-efforts { width: 146px; }
+      .octo-mc-col-price { width: 116px; }
+      .octo-mc-col-actions { width: 104px; }
+      .octo-mc-model-cell { gap: 8px; }
+      .octo-mc-model-avatar { width: 26px !important; height: 26px !important; border-radius: 8px !important; }
+      .octo-mc-model-avatar svg { width: 16px !important; height: 16px !important; }
+      .octo-mc-status-badge { padding: 3px !important; gap: 0 !important; border-color: transparent !important; background: transparent !important; }
+      .octo-mc-status-text { display: none; }
+      .octo-mc-status-dot { width: 7px !important; height: 7px !important; }
+      .octo-mc-sub-word { display: none; }
+    }
+    .octo-mc-name-btn:hover { color: var(--primary); }
+    .octo-mc-name-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+    .octo-mc-card {
+      contain: paint;
+      display: flex; flex-direction: column; gap: 10px; padding: 14px 16px;
+      border-radius: 20px; border: 1px solid var(--border); background: var(--card); color: var(--card-foreground);
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .octo-mc-card-footer {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; gap: 6px;
+    }
+    .octo-mc-card-footer > div { display: contents !important; }
+    .octo-mc-card-footer > div > *, .octo-mc-card-footer > span {
+      box-sizing: border-box; width: 100% !important; min-width: 0; justify-content: center;
+      padding-inline: 4px !important;
+    }
+    .octo-mc-card-footer > span { grid-column: 4; }
+    .octo-mc-card:hover {
+      border-color: color-mix(in oklab, var(--foreground) 18%, var(--border));
+      box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.08);
+    }
+    .octo-mc-card[data-selected="true"] {
+      border-color: color-mix(in oklab, var(--primary) 48%, var(--border));
+      background: color-mix(in oklab, var(--primary) 5%, var(--card));
+    }
+    .octo-mc-pill-tab {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid transparent;
+      background: transparent; color: var(--muted-foreground); font-size: 12px; font-weight: 500;
+      cursor: pointer; white-space: nowrap; transition: all 140ms ease;
+    }
+    .octo-mc-pill-tab:hover { color: var(--card-foreground); background: color-mix(in oklab, var(--muted) 65%, transparent); }
+    .octo-mc-pill-tab[aria-pressed="true"] {
+      color: var(--card-foreground); background: var(--card); border-color: var(--border);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+    .octo-mc-pill-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    .octo-mc-metrics {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    }
+    .octo-mc-metric-tile {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 5px;
+      min-width: 0; padding: 9px 11px; border-radius: 13px;
+      border: 1px solid color-mix(in oklab, var(--border) 72%, transparent);
+      background: color-mix(in oklab, var(--muted) 42%, var(--card));
+      font-variant-numeric: tabular-nums;
+      transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .octo-mc-metric-btn {
+      width: 100%; font: inherit; color: inherit; text-align: left; cursor: pointer;
+    }
+    .octo-mc-metric-btn:hover {
+      background: color-mix(in oklab, var(--primary) 7%, var(--card));
+      border-color: color-mix(in oklab, var(--primary) 34%, var(--border));
+    }
+    .octo-mc-metric-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    .octo-mc-metric-btn[data-empty="true"] {
+      border-style: dashed;
+      background: color-mix(in oklab, var(--muted) 26%, transparent);
+    }
+    .octo-mc-metric-btn[data-empty="true"]:hover {
+      border-style: solid;
+      background: color-mix(in oklab, var(--primary) 6%, var(--card));
+    }
+    .octo-mc-metric-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0;
+    }
+    .octo-mc-metric-title {
+      display: inline-flex; align-items: center; gap: 4.5px;
+      font-size: 11px; font-weight: 500; line-height: 1.2; color: var(--muted-foreground); white-space: nowrap;
+    }
+    .octo-mc-metric-unit {
+      font-size: 10.5px; font-weight: 500; line-height: 1.1;
+      color: color-mix(in oklab, var(--muted-foreground) 80%, transparent); white-space: nowrap;
+    }
+    .octo-mc-metric-edit-hint {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 10.5px; font-weight: 500; line-height: 1.1; color: var(--muted-foreground);
+      opacity: 0.78; transition: color 140ms ease, opacity 140ms ease;
+    }
+    .octo-mc-metric-btn:hover .octo-mc-metric-edit-hint { color: var(--primary); opacity: 1; }
+    .octo-mc-metric-main {
+      display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 5px;
+      font-size: 13.5px; font-weight: 650; line-height: 1.25; color: var(--card-foreground);
+    }
+    .octo-mc-metric-tag {
+      font-size: 11px; font-weight: 500; color: var(--muted-foreground);
+    }
+    .octo-mc-metric-sep {
+      font-size: 11.5px; font-weight: 400; color: color-mix(in oklab, var(--muted-foreground) 55%, transparent);
+    }
+    .octo-mc-metric-sub {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px;
+      font-size: 11px; line-height: 1.3; color: var(--muted-foreground);
+    }
+    .octo-mc-cell-nowrap .octo-mc-metric-sub {
+      flex-wrap: nowrap; white-space: nowrap;
+    }
+    .octo-mc-metric-sub strong {
+      font-weight: 600; color: color-mix(in oklab, var(--card-foreground) 84%, var(--muted-foreground));
+    }
+    .octo-mc-price-inline {
+      border: 1px solid transparent; border-radius: 10px; padding: 5px 8px; margin: -5px -8px;
+      background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .octo-mc-price-inline:hover {
+      background: color-mix(in oklab, var(--primary) 8%, var(--card));
+      border-color: color-mix(in oklab, var(--primary) 30%, var(--border));
+    }
+    .octo-mc-price-inline:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    @media (max-width: 420px) {
+      .octo-mc-metrics { grid-template-columns: 1fr; }
+    }
+    @keyframes octo-mc-drawer-in {
+      from { opacity: 0; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes octo-mc-dialog-in {
+      from { opacity: 0; transform: translateY(6px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .octo-mc-drawer { animation: octo-mc-drawer-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .octo-mc-dialog { animation: octo-mc-dialog-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .octo-mc-drawer, .octo-mc-dialog, .octo-mc-btn, .octo-mc-row, .octo-mc-card { animation: none !important; transition: none !important; }
+    }
+    @media (max-width: 620px) {
+      .octo-mc-field-grid { grid-template-columns: 1fr !important; gap: 8px !important; }
+    }

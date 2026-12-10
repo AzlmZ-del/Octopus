@@ -270,6 +270,25 @@ html.dark,
 .octo-trend-period-label { font-size: .6875rem; line-height: 1.1; color: var(--muted-foreground); }
 .octo-trend-period-value { font-size: .875rem; font-weight: 600; line-height: 1.25; color: var(--card-foreground); }
 
+/* 导航列底部来源入口, 与参考版一致: 桌面端方形图标, 窄屏隐藏。 */
+.octo-source-link { display: none; }
+@media (min-width: 48rem) {
+    .octo-source-link {
+        display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box;
+        width: 100%; min-width: 0; aspect-ratio: 1; padding: .375rem;
+        border: 1px solid var(--sidebar-border); border-radius: 1rem;
+        background: var(--sidebar); color: var(--sidebar-foreground);
+        font-size: .75rem; font-weight: 500; line-height: 1.25; text-align: center; text-decoration: none;
+    }
+    .octo-source-icon { display: block; flex-shrink: 0; width: 100%; height: 100%; object-fit: contain; }
+    .dark .octo-source-icon { filter: invert(1); }
+    .octo-source-link:hover { background: color-mix(in oklab, var(--sidebar) 88%, var(--sidebar-foreground)); }
+    .octo-source-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+
+.octo-version-badge { display: none; }
+@media (min-width: 48rem) { .octo-version-badge { display: flex; } }
+
 @container home (width < 34rem) {
   .octo-trend-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; width: 100%; }
   .octo-trend-kpi + .octo-trend-kpi { padding-left: .5rem; }

@@ -69,14 +69,16 @@ export function mount(container: HTMLElement, host?: Partial<HostState>, options
   const page = readPage(options);
   const surface = container.ownerDocument.createElement('div');
   surface.setAttribute('data-octopus-candidate', '');
+  surface.className = 'octo-root';
   surface.hidden = false;
   surface.inert = false;
   surface.setAttribute('aria-hidden', 'false');
-  Object.assign(surface.style, { position: 'relative', isolation: 'isolate', height: '100%', minHeight: '0' });
   const content = container.ownerDocument.createElement('div');
-  Object.assign(content.style, { height: '100%', minHeight: '0' });
+  content.className = 'h-full';
+  Object.assign(content.style, { minHeight: '0' });
   const portal = container.ownerDocument.createElement('div');
   portal.setAttribute('data-octopus-candidate-portal', '');
+  portal.className = 'octo-portal';
   Object.assign(portal.style, { position: 'absolute', inset: '0', zIndex: '50', pointerEvents: 'none' });
   surface.appendChild(content);
   surface.appendChild(portal);
