@@ -80,8 +80,8 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible,[tabindex]:focu
 /* Navigation column, theme dock and log card rules from the reference build. */
 
 .octo-theme-dock{display:none}
-.octo-root.dark .octo-nav-active-pill{background:linear-gradient(180deg,color-mix(in oklab,var(--primary) 24%,var(--card)) 0%,color-mix(in oklab,var(--primary) 14%,var(--card)) 100%);border:1px solid color-mix(in oklab,var(--primary) 36%,var(--sidebar-border));box-shadow:0 2px 6px -1px oklch(0% 0 0 / .34),inset 0 1px 0 color-mix(in oklab,var(--primary) 20%,transparent)}
-.octo-root.dark .octo-nav-hover-pill{background:color-mix(in oklab,var(--primary) 10%,var(--sidebar));border:1px solid color-mix(in oklab,var(--primary) 18%,transparent)}
+.octo-root .octo-nav-active-pill{background:linear-gradient(180deg,color-mix(in oklab,var(--primary) 24%,var(--card)) 0%,color-mix(in oklab,var(--primary) 14%,var(--card)) 100%);border:1px solid color-mix(in oklab,var(--primary) 36%,var(--sidebar-border));box-shadow:0 2px 6px -1px oklch(0% 0 0 / .34),inset 0 1px 0 color-mix(in oklab,var(--primary) 20%,transparent)}
+.octo-root .octo-nav-hover-pill{background:color-mix(in oklab,var(--primary) 10%,var(--sidebar));border:1px solid color-mix(in oklab,var(--primary) 18%,transparent)}
 .octo-log-card{contain:layout style paint;transition:border-color .18s ease,background-color .18s ease}
 .octo-log-card:hover{border-color:color-mix(in oklab,var(--primary) 28%,var(--border))}
 
