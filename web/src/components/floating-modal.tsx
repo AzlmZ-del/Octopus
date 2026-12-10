@@ -12,8 +12,8 @@ export interface CandidateFloatingModalProps {
 const styles = `
 .candidate-floating-overlay:not([open]){display:none}
 .candidate-floating-overlay::backdrop{background:transparent}
-.candidate-floating-overlay{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;overflow:hidden;color:inherit;z-index:2147482900;-webkit-app-region:no-drag;display:flex;align-items:center;justify-content:center;padding:max(20px,var(--dsh-windows-titlebar-height,0px)) 20px 20px;box-sizing:border-box;background:var(--dsw-alias-bg-mask-1,rgba(12,18,15,.36));backdrop-filter:blur(4px);animation:candidate-overlay-fade 160ms ease-out both}
-.candidate-floating-window{position:relative;width:min(1180px,calc(100vw - 40px));height:min(820px,calc(100dvh - max(40px,var(--dsh-windows-titlebar-height,0px) + 24px)));min-height:420px;display:flex;flex-direction:column;border-radius:24px;border:1px solid var(--dsw-alias-border-l1,rgba(120,128,120,.26));box-shadow:0 24px 68px rgba(0,0,0,.26),0 4px 16px rgba(0,0,0,.1);overflow:hidden;isolation:isolate;animation:candidate-window-pop 200ms cubic-bezier(.22,1,.36,1) both}
+.candidate-floating-overlay{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;overflow:hidden;overscroll-behavior:contain;color:inherit;z-index:2147482900;-webkit-app-region:no-drag;display:flex;align-items:center;justify-content:center;padding:max(20px,var(--dsh-windows-titlebar-height,0px)) 20px 20px;box-sizing:border-box;background:var(--dsw-alias-bg-mask-1,rgba(12,18,15,.36));backdrop-filter:blur(4px);animation:candidate-overlay-fade 160ms ease-out both}
+.candidate-floating-window{position:relative;width:min(1180px,calc(100vw - 40px));height:min(820px,calc(100dvh - max(40px,var(--dsh-windows-titlebar-height,0px) + 24px)));min-height:420px;display:flex;flex-direction:column;border-radius:24px;border:1px solid var(--dsw-alias-border-l1,rgba(120,128,120,.26));box-shadow:0 24px 68px rgba(0,0,0,.26),0 4px 16px rgba(0,0,0,.1);overflow:hidden;overscroll-behavior:contain;isolation:isolate;animation:candidate-window-pop 200ms cubic-bezier(.22,1,.36,1) both}
 @keyframes candidate-overlay-fade{from{opacity:0}to{opacity:1}}
 @keyframes candidate-window-pop{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:640px){.candidate-floating-overlay{padding:max(10px,var(--dsh-windows-titlebar-height,0px)) 8px 8px}.candidate-floating-window{width:calc(100vw - 16px);height:calc(100dvh - max(18px,var(--dsh-windows-titlebar-height,0px) + 10px));border-radius:18px}}
@@ -22,6 +22,23 @@ const styles = `
 
 function innerRoot(host: HTMLElement) {
   return host.shadowRoot ?? host.firstElementChild?.shadowRoot ?? host;
+}
+
+// 浮窗盖在宿主页面上: 滚到内容边界时滚轮/触摸仍会链式传给宿主, 把宿主界面滚歪。
+// 只要事件发生在浮窗内且当前滚动容器无法再滚, 就阻止默认行为。
+export function isAtScrollBoundary(target: EventTarget | null, deltaY: number): boolean {
+    let node = target instanceof Element ? target : null;
+    while (node) {
+        const style = node.ownerDocument.defaultView?.getComputedStyle(node);
+        const scrollable = node.scrollHeight > node.clientHeight
+            && style?.overflowY !== 'visible' && style?.overflowY !== 'hidden';
+        if (scrollable) {
+            if (deltaY < 0) return node.scrollTop <= 0;
+            if (deltaY > 0) return Math.ceil(node.scrollTop + node.clientHeight) >= node.scrollHeight;
+        }
+        node = node.parentElement;
+    }
+    return true;
 }
 
 function hasInnerOverlay(host: HTMLElement | null): boolean {
@@ -168,6 +185,16 @@ export function CandidateFloatingModal({ host, options, open = true, onClose, tr
         if (!inside) { event.preventDefault(); event.stopPropagation(); latest.current.onClose(); }
       }}
       onClick={event => event.stopPropagation()}
+      onWheel={event => {
+        // 滚到边界后不再把滚动交给宿主页面。
+        if (isAtScrollBoundary(event.target, event.deltaY) && event.cancelable) event.preventDefault();
+      }}
+      onTouchMove={event => {
+        const touch = event.touches[0], previous = event.changedTouches[0];
+        if (!touch || !previous) return;
+        const deltaY = previous.clientY - touch.clientY;
+        if (isAtScrollBoundary(event.target, deltaY) && event.cancelable) event.preventDefault();
+      }}
       onKeyDown={event => { onKeyDown(event); event.stopPropagation(); }}>
       <div className="candidate-floating-window">
         <style>{styles}</style>
