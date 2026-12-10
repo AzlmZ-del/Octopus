@@ -2,7 +2,7 @@
   "entry": "web/src/dsh/release-entry.ts",
   "output": "lib/client-source.js",
   "buildType": "reconstructed-typescript-bundle",
-  "sha256": "0bc5124c6739f828667ee200e4cd4d4451e3045f6c7ae40346d699f146181133",
+  "sha256": "03e1f9dc15c9656a97c1bfb47ebfd79173e9d6e5665a15e5b9bd2fe5b69a17fb",
   "sourceMap": {
     "path": "web/plugin-dist/client.js.map",
     "sha256": "8fb7904085b37571af1a57d68f8faed3288e3aa43899ff13dea2fa39912980d8"
@@ -10,7 +10,7 @@
   "lockfile": "web/pnpm-lock.yaml",
   "lockfileSha256": "d7bee1ff4ff9b24c121d056ce25260cbe43d31d168d8ebf22b09ab5f66728a93",
   "moduleManifest": "web/plugin-dist/source-inputs.json",
-  "moduleManifestSha256": "ea2ef93be44c33f55c516874046b2245e5e0378e1cd970a587622752d7b1dba4",
+  "moduleManifestSha256": "dca905f44eb9e7bdf25301bc6ae617c52f2bb32a4f067d884b8c2d18b69a4b4c",
   "sources": [
     {
       "path": "lib/model-config-ui.js",
@@ -42,11 +42,11 @@
     },
     {
       "path": "web/plugin-dist/client-styles.css",
-      "sha256": "44f922da572550f65a487272e00908d07066e5c299fbc51b52929115ee9e8506"
+      "sha256": "df4b65ef3ea7c23d6136cc80ff9cfb66f4ebb68e113284dbdab04aebcad507e2"
     },
     {
       "path": "web/plugin-dist/client.js",
-      "sha256": "0bc5124c6739f828667ee200e4cd4d4451e3045f6c7ae40346d699f146181133"
+      "sha256": "03e1f9dc15c9656a97c1bfb47ebfd79173e9d6e5665a15e5b9bd2fe5b69a17fb"
     },
     {
       "path": "web/plugin-dist/client.js.map",
@@ -54,7 +54,7 @@
     },
     {
       "path": "web/plugin-dist/source-inputs.json",
-      "sha256": "ea2ef93be44c33f55c516874046b2245e5e0378e1cd970a587622752d7b1dba4"
+      "sha256": "dca905f44eb9e7bdf25301bc6ae617c52f2bb32a4f067d884b8c2d18b69a4b4c"
     },
     {
       "path": "web/pnpm-lock.yaml",
@@ -598,7 +598,7 @@
     },
     {
       "path": "web/src/styles/octopus-reference.css",
-      "sha256": "d7a0dce9ac8377ffe8a7ea5f04c67a6ea2dd8d4290392145472d00f85889d4fa"
+      "sha256": "2aabeafce9937ee6955ce488bdc1f7e3b9afc639ea09422cc2bd1695b2b70b4a"
     },
     {
       "path": "web/src/styles/octopus-theme.css",
@@ -1355,7 +1355,7 @@
   "styles": [
     {
       "path": "web/plugin-dist/client-styles.css",
-      "sha256": "44f922da572550f65a487272e00908d07066e5c299fbc51b52929115ee9e8506",
+      "sha256": "df4b65ef3ea7c23d6136cc80ff9cfb66f4ebb68e113284dbdab04aebcad507e2",
       "sonnerSha256": "8de8bfdfd239eacd5fbdbac152096735dc8e9dac32da5fcf7ddae6dd08e54a80",
       "embeddedInClient": true
     }

@@ -6122,7 +6122,7 @@
   "styles": [
     {
       "path": "web/plugin-dist/client-styles.css",
-      "sha256": "44f922da572550f65a487272e00908d07066e5c299fbc51b52929115ee9e8506",
+      "sha256": "df4b65ef3ea7c23d6136cc80ff9cfb66f4ebb68e113284dbdab04aebcad507e2",
       "sonnerSha256": "8de8bfdfd239eacd5fbdbac152096735dc8e9dac32da5fcf7ddae6dd08e54a80",
       "embeddedInClient": true
     }
