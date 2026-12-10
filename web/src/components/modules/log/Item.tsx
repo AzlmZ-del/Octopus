@@ -13,6 +13,8 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
+import { formatOctopusError } from './format-error';
+import { useLocaleSelection } from '@/provider/locale';
 import { MemberStatus } from '@/components/modules/group/MemberStatus';
 import { RetryHistory, RetryHistoryPending } from '@/components/modules/log/RetryHistory';
 import {
@@ -106,6 +108,38 @@ function LogMetrics({ log, now, brandColor, variant }: { log: RelayLogOverview; 
             <span>{metric.value}</span>
         </div>
     ));
+}
+
+// ErrorDetails 按参考版结构展示失败原因: 标题、说明与可折叠原始报错。
+function ErrorDetails({ raw, fallbackText }: { raw: string; fallbackText: string }) {
+    const { resolvedLocale } = useLocaleSelection();
+    const formatted = useMemo(() => formatOctopusError(raw, resolvedLocale), [raw, resolvedLocale]);
+    const rawLabel = resolvedLocale === 'zh_hant' ? '檢視原始報錯' : '查看原始报错';
+
+    if (!formatted.title) {
+        return (
+            <pre className="p-4 text-xs text-muted-foreground whitespace-pre-wrap wrap-break-word leading-relaxed">
+                {fallbackText}
+            </pre>
+        );
+    }
+
+    return (
+        <div className="p-4 space-y-3">
+            <div className="octo-err-box">
+                <div className="octo-err-title">{formatted.title}</div>
+                {formatted.detail && formatted.detail !== formatted.title && (
+                    <div className="octo-err-sub">{formatted.detail}</div>
+                )}
+            </div>
+            {formatted.raw && formatted.raw !== formatted.title && (
+                <details className="octo-err-raw-details">
+                    <summary className="octo-err-raw-summary">{rawLabel}</summary>
+                    <pre className="octo-err-raw-pre">{formatted.raw}</pre>
+                </details>
+            )}
+        </div>
+    );
 }
 
 // JsonContent 渲染请求或响应正文, 能解析为 JSON 时使用折叠视图, 否则按纯文本展示。
@@ -389,7 +423,7 @@ function LogDetail({ log, now }: { log: RelayLogOverview; now: number }) {
                                     {t('responseStreaming')}
                                 </div>
                             ) : requestFailed ? (
-                                <JsonContent content={errorText} fallbackText={t('noResponseContent')} />
+                                <ErrorDetails raw={errorText} fallbackText={t('noResponseContent')} />
                             ) : responseBody.isLoading ? (
                                 <div className="flex h-full items-center justify-center">
                                     <Loader2 className="size-5 animate-spin text-muted-foreground" />
@@ -450,7 +484,7 @@ function LogCardBody({ log }: { log: RelayLogOverview }) {
     return (
         <>
             <MorphingDialogTrigger
-                className="rounded-3xl border border-border bg-card w-full text-left"
+                className="octo-log-card rounded-3xl border border-border bg-card w-full text-left cursor-pointer outline-none"
             >
                 <div className="p-4 grid grid-cols-[auto_1fr] gap-4 items-start">
                     <Icon aria-hidden="true" className={cn('hidden md:block', iconClassName)} width={40} height={40} />
