@@ -52,8 +52,8 @@ function RetentionField({ rows, settingKey, fallback, maximum, title, descriptio
     };
     return <div className="space-y-2">
         <div className="flex items-center justify-between gap-4">
-            <label htmlFor={id} className="text-sm font-medium">{title}</label>
-            <Input id={id} type="number" min={1} max={maximum} step={1} className="w-36 rounded-xl"
+            <label htmlFor={id} className="min-w-0 text-sm font-medium">{title}</label>
+            <Input id={id} type="number" min={1} max={maximum} step={1} className="w-48 min-w-0 shrink rounded-xl"
                 value={value} placeholder={`${words[2]} ${fallback}, ${words[3]} ${maximum}`}
                 disabled={!active || !rows || mutation.isPending} aria-invalid={Boolean(error)}
                 aria-describedby={error ? `${id}-error` : description ? `${id}-description` : undefined}
@@ -83,7 +83,6 @@ export function SettingLog({ active = true }: { active?: boolean }) {
     return <div className="space-y-5 rounded-3xl border border-border bg-card p-6">
         <h2 className="flex items-center gap-2 text-lg font-bold text-card-foreground"><ScrollText className="size-5" />{t('log.title')}</h2>
         <RetentionField rows={settings} settingKey={SettingKey.LogRetentionLimit} fallback={100} maximum={10000} title={words[0]} words={words} active={active} />
-        <RetentionField rows={settings} settingKey={SettingKey.FailureArchiveRetentionDays} fallback={7} maximum={365} title={words[1]} description={words[7]} words={words} active={active} />
         <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3"><Trash2 className="size-5 text-muted-foreground" /><span className="text-sm font-medium">{t('log.clear.label')}</span></div>
             <Button variant="destructive" size="sm" onClick={handleClearLogs} disabled={!active || clearLogs.isPending} className="rounded-xl">
@@ -91,5 +90,18 @@ export function SettingLog({ active = true }: { active?: boolean }) {
             </Button>
         </div>
         <span role="status" className="text-sm text-muted-foreground">{clearStatus}</span>
+    </div>;
+}
+
+// 失败归档保留天数按参考版独立成卡, 与日志设置并列。
+export function SettingFailureArchive({ active = true }: { active?: boolean }) {
+    const t = useTranslations('setting');
+    const { data: settings } = useSettingList(active);
+    const { resolvedLocale } = useLocaleSelection();
+    const words = copy[resolvedLocale];
+    return <div className="space-y-5 rounded-3xl border border-border bg-card p-6">
+        <h2 className="flex items-center gap-2 text-lg font-bold text-card-foreground"><ScrollText className="size-5" />{t('log.failureArchive.title')}</h2>
+        <p className="text-sm text-muted-foreground">{t('log.failureArchive.description')}</p>
+        <RetentionField rows={settings} settingKey={SettingKey.FailureArchiveRetentionDays} fallback={7} maximum={365} title={words[1]} words={words} active={active} />
     </div>;
 }
