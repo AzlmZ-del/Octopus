@@ -23,6 +23,6 @@ npm run build
 pnpm --dir web test
 ```
 
-根构建不自动安装依赖。代理支持 `http:`、`https:`、`socks5:` 和 `socks5h:`；SOCKS5 支持为实验性，代理失败不会回退直连。模型配置工厂维护于 [model-config-ui.js](../lib/model-config-ui.js)，前端镜像一致性由构建检查。完整构建、独立重建、打包与验收步骤见 [BUILD.md](../docs/BUILD.md)，安装入口见根 [README.md](../README.md)。
+根构建不自动安装依赖。代理支持 `http:`、`https:`、`socks5:` 和 `socks5h:`；SOCKS5 支持为实验性，代理失败不会回退直连。模型配置工厂维护于 [model-config-ui.js](../lib/model-config-ui.js)，前端镜像一致性由构建检查。构建、独立重建、打包与验收命令见根 `package.json` 的 scripts，安装入口见根 [README.md](../README.md)。
 
-历史压缩客户端的原始源码谱系仍未证实，当前源码是维护中的重建实现；不能以本次构建替代历史原版等价性或真实 DSH 验收。当前结果见 [RELEASE-STATUS.md](../docs/RELEASE-STATUS.md)。
+历史压缩客户端的原始源码谱系仍未证实，当前源码是维护中的重建实现；不能以本次构建替代历史原版等价性或真实 DSH 验收。

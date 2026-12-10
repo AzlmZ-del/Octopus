@@ -1,7 +1,7 @@
 import { queryOptions, useQuery } from '@tanstack/react-query';
 import { apiRequest } from './client';
 import { statsDailyQueryOptions, statsHourlyQueryOptions, statsTotalQueryOptions } from './queries';
-import { formatCount, formatMoney, formatPercent, formatTime } from '@/lib/utils';
+import { formatCount, formatInteger, formatMoney, formatPercent, formatTime } from '@/lib/utils';
 
 /**
  * 统计数据
@@ -50,9 +50,9 @@ export function formatStatsMetrics(metrics: StatsMetrics): StatsMetricsFormatted
         output_cost: formatMoney(metrics.output_cost),
         total_cost: formatMoney(metrics.input_cost + metrics.output_cost),
         wait_time: formatTime(metrics.wait_time),
-        request_success: formatCount(metrics.request_success),
-        request_failed: formatCount(metrics.request_failed),
-        request_count: formatCount(metrics.request_success + metrics.request_failed),
+        request_success: formatInteger(metrics.request_success),
+        request_failed: formatInteger(metrics.request_failed),
+        request_count: formatInteger(metrics.request_success + metrics.request_failed),
         cache_rate: formatPercent(cacheRate(metrics.input_token, metrics.cached_token)),
     };
 }

@@ -11,6 +11,7 @@ async function fixture(saved) {
   let selected = null, slot;
   const imports = {
     react: { createContext: () => ({}), createElement: (type, props, children) => ({ type, props: { ...props, children } }), useContext: () => selected,
+      useCallback: fn => fn,
       useState: init => [slot ??= init(), () => {}] },
     zustand: { createStore, useStore: (store, selector) => selector(store.getState()) },
     'zustand/middleware': { persist: (initializer, options) => persist(initializer, { ...options, storage: createJSONStorage(() => ({ getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key) })) }) },

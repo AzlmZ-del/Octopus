@@ -80,7 +80,9 @@
                     "free": "未配置价格"
                 }
             }
-        }
+        },
+        "search": "搜索",
+        "create": "新建"
     },
     "common": {
         "copy": {
@@ -160,7 +162,8 @@
         },
         "statsSaveInterval": {
             "label": "统计保存周期（分钟）",
-            "placeholder": "请输入周期（分钟）"
+            "placeholder": "默认10，支持1-1440",
+            "invalid": "请输入 1–1440 之间的整数"
         },
         "corsAllowOrigins": {
             "label": "CORS 跨域白名单",
@@ -304,6 +307,20 @@
         },
         "log": {
             "title": "日志设置",
+            "retention": {
+                "label": "保留日志条数",
+                "hint": "默认100，最大10000",
+                "invalid": "请输入 1–10000 之间的整数",
+                "saveFailed": "保存失败，请重试"
+            },
+            "failureArchive": {
+                "title": "失败归档",
+                "label": "失败归档保留天数",
+                "hint": "默认7，范围1–365",
+                "invalid": "请输入 1–365 之间的整数",
+                "saveFailed": "保存失败，请重试",
+                "description": "仅保存最终失败；按 UTC 日期保留，当天计入保留天数，过期自动删除。缩短保留天数并保存后会立即删除过期文件，无法恢复；清空历史日志不影响失败归档。"
+            },
             "clear": {
                 "label": "清空历史日志",
                 "button": "清空",
@@ -311,7 +328,8 @@
             },
             "clearSuccess": "日志已清空",
             "clearFailed": "清空失败"
-        }
+        },
+        "sourceCode": "代码来源"
     },
     "group": {
         "toast": {
@@ -498,7 +516,15 @@
             "toast": {
                 "enabled": "渠道已启用",
                 "disabled": "渠道已禁用"
-            }
+            },
+            "modelsCount": "（{count}个模型）",
+            "localSpending": "本地开销",
+            "accountBalance": "账户余额",
+            "todayRequestCount": "今日请求次数",
+            "todaySuccessRequests": "今日成功请求",
+            "todayFailedRequests": "今日失败请求",
+            "todayLocalSpending": "今日本地开销",
+            "singleSpending": "单次消耗"
         },
         "stats": {
             "totalRequests": "总请求",

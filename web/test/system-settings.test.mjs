@@ -14,9 +14,11 @@ async function fixture() {
       useEffect(fn, deps) { const index = cursor++; if (!slots[index] || deps.some((value, i) => slots[index][i] !== value)) { slots[index] = deps; effects.push(fn); } } },
     'react/jsx-runtime': { jsx, jsxs: jsx },
     'use-intl': { useTranslations: () => key => key },
-    'lucide-react': { Monitor: 'icon' },
+    'lucide-react': { Monitor: 'icon', Globe: 'globe', Clock: 'clock', Funnel: 'funnel', CircleQuestionMark: 'help' },
     '@/components/ui/input': { Input: 'input' },
-    '@/api/setting': { SettingKey: { ProxyURL: 'proxy_url', ModelFilter: 'model_filter' }, useSettingList: () => ({ data: rows }),
+    '@/components/ui/tooltip': { Tooltip: 'tooltip', TooltipContent: 'tooltip-content', TooltipTrigger: 'tooltip-trigger' },
+    'sonner': { toast: { success() {} } },
+    '@/api/setting': { SettingKey: { ProxyURL: 'proxy_url', StatsSaveInterval: 'stats_save_interval', ModelFilter: 'model_filter' }, useSettingList: () => ({ data: rows }),
       useSetSetting: () => ({ isPending: false, mutate(value, cb) { submissions.push(value); callbacks.push(cb); } }) },
   };
   const code = ts.transpileModule(readFileSync(new URL('../src/components/modules/setting/System.tsx', import.meta.url), 'utf8'), {
@@ -32,9 +34,9 @@ async function fixture() {
 }
 function nodes(tree) { return !tree || typeof tree !== 'object' ? [] : [tree, ...[tree.props?.children].flat(Infinity).flatMap(nodes)]; }
 
-test('system settings only expose implemented fields and preserve newer drafts across save completion', async () => {
+test('system settings expose proxy, stats interval and model filter in reference order', async () => {
   const f = await fixture();
-  assert.deepEqual(f.fields().map(field => field.props.settingKey), ['proxy_url', 'model_filter']);
+  assert.deepEqual(f.fields().map(field => field.props.settingKey), ['proxy_url', 'stats_save_interval', 'model_filter']);
   f.render();
   assert.equal(f.input().props.value, 'http://proxy.invalid');
   f.input().props.onChange({ target: { value: 'first' } });

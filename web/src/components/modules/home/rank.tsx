@@ -3,6 +3,7 @@ import { useTranslations } from 'use-intl';
 import { useChannelStatsByPeriod } from '@/api/channel';
 import { PERIOD_DAYS, useHomeViewStore, type MetricKey, type RankSort } from './store';
 import { cacheRate, useGroupStatsByPeriod, type StatsMetricsFormatted } from '@/api/stats';
+import './rank.css';
 
 // 榜单只展示这几项, 渠道可直接复用 api/channel 已算好的 formatted。
 // 输入与命中词元只取其 raw: 缓存率要按累计 Tokens 重算, 直接平均各条目的百分比会算错。
@@ -48,99 +49,115 @@ function RankCard({
         return sort.desc ? diff : -diff;
     });
 
-    // 点同一列翻转方向, 点别的列换成那一列并回到由大到小。
+    const total = ranked.reduce((sum, item) => sum + Math.max(0, item.formatted[sortField].raw), 0);
     const toggleSort = (key: MetricKey) => {
         onSortChange(sort.key === key ? { key, desc: !sort.desc } : { key, desc: true });
     };
-
-    // 三列指标与表头共用同一套栅格, 数据行的列才能与标签对齐。
-    const grid = 'grid grid-cols-[auto_minmax(0,1fr)_auto_auto_auto] items-center gap-3';
+    const sortButtons = RANK_COLUMNS.map((key) => {
+        const active = sort.key === key;
+        return (
+            <button
+                key={key}
+                type="button"
+                data-active={active || undefined}
+                aria-pressed={active}
+                onClick={() => toggleSort(key)}
+                className={`octo-rank-sort tabular-nums transition-colors ${active ? 'is-active' : ''}`}
+            >
+                {tMetric(key)}
+                <span className="octo-rank-sort-icon" aria-hidden>
+                    {active ? (sort.desc ? <ArrowDown className="size-3" /> : <ArrowUp className="size-3" />) : null}
+                </span>
+            </button>
+        );
+    });
 
     return (
-        <div className="rounded-3xl bg-card text-card-foreground border-border border pt-2 px-4">
-            <h3 className="font-semibold text-base">{title}</h3>
-            {hint ? <p className="text-xs text-muted-foreground mt-1">{hint}</p> : null}
-
+        <div className="octo-rank-card rounded-3xl bg-card text-card-foreground border-border border">
+            <div className="octo-rank-topbar">
+                <div className="octo-rank-title-wrap">
+                    <div className="octo-rank-title-line">
+                        <h3 className="font-semibold text-base">{title}</h3>
+                        {ranked.length > 0 && <span className="octo-rank-total-count tabular-nums">{ranked.length}</span>}
+                    </div>
+                    {hint ? <p className="text-xs text-muted-foreground mt-0.5">{hint}</p> : null}
+                </div>
+                {ranked.length > 0 && <div className="octo-rank-compact-sorts">{sortButtons}</div>}
+            </div>
             {ranked.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-8 text-muted-foreground">
                     <TrendingUp className="w-12 h-12 mb-3 opacity-30" />
                     <p className="text-sm">{t('noData')}</p>
                 </div>
             ) : (
-                <>
-                    <div className={`${grid} pt-2 pb-1 text-sm text-muted-foreground`}>
+                <div className="octo-rank-table">
+                    <div className="octo-rank-row octo-rank-header">
                         <div />
                         <div />
-                        {RANK_COLUMNS.map((key) => (
-                            <button
-                                key={key}
-                                type="button"
-                                onClick={() => toggleSort(key)}
-                                className={`flex items-center justify-end gap-0.5 tabular-nums transition-colors hover:text-foreground ${sort.key === key ? 'font-medium text-foreground' : ''}`}
-                            >
-                                {tMetric(key)}
-                                {sort.key === key && (sort.desc ? <ArrowDown className="size-3" /> : <ArrowUp className="size-3" />)}
-                            </button>
-                        ))}
+                        {sortButtons}
                     </div>
-                    <div className="space-y-3 max-h-[300px] overflow-y-auto">
+                    <div className="octo-rank-body">
                         {ranked.map((item, index) => {
-                            // 模型榜把同一模型的多个渠道合并成一条, 分母与分子都要用合并后的累计词元, 不能平均各渠道的百分比。
                             const hitRate = cacheRate(item.formatted.input_token.raw, item.formatted.cached_token.raw);
+                            const count = item.formatted.request_count.raw;
+                            const successRate = count > 0 ? item.formatted.request_success.raw / count * 100 : 0;
+                            const share = total > 0 ? Math.min(100, Math.max(0, item.formatted[sortField].raw / total * 100)) : 0;
+                            const hasErrors = item.formatted.request_failed.raw > 0;
 
                             return (
-                                <div key={item.id} className={`${grid} py-3`}>
-                                    <div className="flex items-center justify-center font-bold text-lg">{index + 1}</div>
-
-                                    <div className="min-w-0">
-                                        <p className={`font-medium text-sm truncate ${hideChannelName && item.blurName ? 'select-none blur-[3px]' : ''}`}>
-                                            {item.name}
-                                        </p>
-                                        {/* 缓存率与排序维度无关, 始终展示; 失败数已在次数列并排展示, 不再重复给成功率。 */}
-                                        <div className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground mt-1">
-                                            <span>
-                                                {t('cacheRate')}: <span className="tabular-nums">{hitRate.toFixed(1)}%</span>
+                                <div key={item.id} className="octo-rank-row" data-rank={index < 3 ? index + 1 : undefined}>
+                                    <div className="octo-rank-badge tabular-nums">{index + 1}</div>
+                                    <div className="octo-rank-entity min-w-0">
+                                        <div className="octo-rank-name-row">
+                                            <p
+                                                className={`octo-rank-name font-semibold text-sm truncate ${hideChannelName && item.blurName ? 'select-none blur-[3px]' : ''}`}
+                                                title={hideChannelName && item.blurName ? undefined : item.name}
+                                            >
+                                                {item.name}
+                                            </p>
+                                            <span className="octo-rank-share tabular-nums">{share.toFixed(share >= 10 || share === 0 ? 0 : 1)}%</span>
+                                        </div>
+                                        <div className="octo-rank-bar" aria-hidden>
+                                            <div className="octo-rank-bar-fill" style={{ width: `${share}%` }} />
+                                        </div>
+                                        <div className="octo-rank-meta">
+                                            <span className="octo-rank-chip">{t('cacheRate')} <strong className="tabular-nums">{hitRate.toFixed(1)}%</strong></span>
+                                            {count > 0 && <span className="octo-rank-chip">{t('successRate')} <strong className="tabular-nums">{successRate.toFixed(1)}%</strong></span>}
+                                        </div>
+                                    </div>
+                                    <div className="octo-rank-cell octo-rank-cell-count" data-active={sort.key === 'count' || undefined}>
+                                        <span className="octo-rank-cell-label">{tMetric('count')}</span>
+                                        <div className="octo-rank-count-main tabular-nums">
+                                            <span className="octo-rank-num">
+                                                {item.formatted.request_count.formatted.value}
+                                                {item.formatted.request_count.formatted.unit && <span className="octo-rank-unit">{item.formatted.request_count.formatted.unit}</span>}
+                                            </span>
+                                            <span className="octo-rank-count-sub">
+                                                <span className="octo-rank-ok">{item.formatted.request_success.formatted.value}{item.formatted.request_success.formatted.unit}</span>
+                                                <span className="octo-rank-sep">/</span>
+                                                <span className={hasErrors ? 'octo-rank-err' : 'octo-rank-zero'}>{item.formatted.request_failed.formatted.value}{item.formatted.request_failed.formatted.unit}</span>
                                             </span>
                                         </div>
                                     </div>
-
-                                    {/* 次数列: 成功/失败并排, 字号与词元, 金额两列一致, 三列视觉重量才对等。 */}
-                                    <div className="flex items-center justify-end gap-1 text-base font-semibold tabular-nums">
-                                        <span className="text-accent">
-                                            {item.formatted.request_success.formatted.value}
-                                            <span className="text-xs text-muted-foreground">
-                                                {item.formatted.request_success.formatted.unit}
-                                            </span>
-                                        </span>
-                                        <span className="text-muted-foreground/40 font-light">/</span>
-                                        <span className="text-destructive">
-                                            {item.formatted.request_failed.formatted.value}
-                                            <span className="text-xs text-muted-foreground">
-                                                {item.formatted.request_failed.formatted.unit}
-                                            </span>
-                                        </span>
+                                    <div className="octo-rank-cell" data-active={sort.key === 'tokens' || undefined}>
+                                        <span className="octo-rank-cell-label">{tMetric('tokens')}</span>
+                                        <div className="octo-rank-metric tabular-nums">
+                                            <span className="octo-rank-num">{item.formatted.total_token.formatted.value}</span>
+                                            {item.formatted.total_token.formatted.unit && <span className="octo-rank-unit">{item.formatted.total_token.formatted.unit}</span>}
+                                        </div>
                                     </div>
-
-                                    {/* 词元列。 */}
-                                    <div className="text-right font-semibold text-base tabular-nums">
-                                        {item.formatted.total_token.formatted.value}
-                                        <span className="text-xs text-muted-foreground">
-                                            {item.formatted.total_token.formatted.unit}
-                                        </span>
-                                    </div>
-
-                                    {/* 金额列, 排在最后: 次数 / 词元是请求侧的主指标, 金额只在需要对比成本时看。 */}
-                                    <div className="text-right font-semibold text-base tabular-nums">
-                                        {item.formatted.total_cost.formatted.value}
-                                        <span className="text-xs text-muted-foreground">
-                                            {item.formatted.total_cost.formatted.unit}
-                                        </span>
+                                    <div className="octo-rank-cell" data-active={sort.key === 'cost' || undefined}>
+                                        <span className="octo-rank-cell-label">{tMetric('cost')}</span>
+                                        <div className="octo-rank-metric tabular-nums">
+                                            <span className="octo-rank-num">{item.formatted.total_cost.formatted.value}</span>
+                                            {item.formatted.total_cost.formatted.unit && <span className="octo-rank-unit">{item.formatted.total_cost.formatted.unit}</span>}
+                                        </div>
                                     </div>
                                 </div>
                             );
                         })}
                     </div>
-                </>
+                </div>
             )}
         </div>
     );

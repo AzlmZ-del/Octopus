@@ -27,8 +27,10 @@ async function fixture() {
   await module.link(name => { const values = imports[name]; assert.ok(values, name); return new SyntheticModule(Object.keys(values), function () { for (const [key, value] of Object.entries(values)) this.setExport(key, value); }, { context }); });
   await module.evaluate();
   const field = (which, active = true) => {
-    renderingPage = true; const page = module.namespace.SettingLog({ active }); renderingPage = false;
-    const item = all(page, node => typeof node.type === 'function' && node.type.name === 'RetentionField')[which];
+    renderingPage = true;
+    const page = which === 0 ? module.namespace.SettingLog({ active }) : module.namespace.SettingFailureArchive({ active });
+    renderingPage = false;
+    const item = all(page, node => typeof node.type === 'function' && node.type.name === 'RetentionField')[0];
     cursor = 0; pending = []; const tree = item.type(item.props); pending.splice(0).forEach(fn => fn()); return tree;
   };
   return { field, saved, input(which = 0, active = true) { return all(field(which, active), node => node.type === 'input')[0]; },

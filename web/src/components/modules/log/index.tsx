@@ -46,7 +46,7 @@ export function Log({ active = true }: { active?: boolean }) {
                 <span>{copy.noMatches}</span>
                 <button type="button" className="text-primary" onClick={() => shared?.setFilters(defaultLogFilters)}>{copy.resetAll}</button>
             </div>}
-            <div className="min-h-0 flex-1">
+            <div className="octo-log-list min-h-0 flex-1">
                 <VirtualizedGrid
                     items={visibleLogs}
                     layout="list"

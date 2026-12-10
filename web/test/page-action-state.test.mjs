@@ -10,7 +10,7 @@ async function fixture() {
     const storage = new Map();
     let selected = null, slot;
     const imports = {
-        react: { createContext: () => ({}), createElement: (type, props, children) => ({ type, props: { ...props, children } }), useContext: () => selected, useRef: value => ({ current: value }), useState: init => [slot ??= init(), () => {}] },
+        react: { createContext: () => ({}), createElement: (type, props, children) => ({ type, props: { ...props, children } }), useContext: () => selected, useRef: value => ({ current: value }), useState: init => [slot ??= init(), () => {}], useEffect() {}, useId: () => 'id' },
         zustand: { createStore, useStore: (store, selector) => selector(store.getState()) },
         'zustand/middleware': { persist: (init, options) => persist(init, { ...options, storage: createJSONStorage(() => ({ getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) })) }) },
         'react/jsx-runtime': { jsx() {}, jsxs() {} },
@@ -18,6 +18,8 @@ async function fixture() {
         'use-intl': { useTranslations() {} },
         '@/components/ui/morphing-dialog': Object.fromEntries(['MorphingDialog', 'MorphingDialogContainer', 'MorphingDialogContent', 'MorphingDialogTrigger'].map(name => [name, name])),
         '@/components/ui/popover': { Popover: 'Popover', PopoverContent: 'PopoverContent', PopoverTrigger: 'PopoverTrigger' },
+        '@/components/ui/tooltip': Object.fromEntries(['Tooltip', 'TooltipContent', 'TooltipTrigger'].map(name => [name, name])),
+        '@/stores/app': { useAppStore: () => 'channel', useCurrentPageRef: () => () => 'channel' },
         '@/components/ui/button': { buttonVariants() {} }, '@/lib/utils': { cn() {} },
     };
     const code = ts.transpileModule(readFileSync(new URL('../src/components/common/PageActions.tsx', import.meta.url), 'utf8'), { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;

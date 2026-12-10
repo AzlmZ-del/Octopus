@@ -1,4 +1,4 @@
-import { createContext, createElement, useContext, useRef, useState, type ReactNode } from 'react';
+import { createContext, createElement, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { createStore, useStore } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { LucideIcon } from 'lucide-react';
@@ -11,7 +11,9 @@ import {
     MorphingDialogTrigger,
 } from '@/components/ui/morphing-dialog';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { buttonVariants } from '@/components/ui/button';
+import { useCurrentPageRef } from '@/stores/app';
 import { cn } from '@/lib/utils';
 
 interface PageActionOption {
@@ -101,7 +103,93 @@ interface PageActionsProps {
     filterOptions: PageActionOption[]; // 当前页面支持的筛选选项。
     filterValue: string; // 当前页面选中的筛选标识。
     onFilterChange: (value: string) => void; // 更新当前页面的筛选条件。
+    dialogClassName?: string; // 创建弹层的宽度覆盖, 默认与参考版一致。
     children: ReactNode; // 当前页面提供的创建表单内容。
+}
+
+// 支持 Ctrl+F 展开搜索的页面, 与参考版一致。
+const SEARCH_PAGES = ['channel', 'group', 'log'];
+
+// useSearchShortcut 在列表页按 Ctrl+F 展开搜索框并聚焦, 编辑弹层打开时不拦截。
+function useSearchShortcut(input: React.RefObject<HTMLInputElement | null>, setExpanded: (value: boolean) => void) {
+    const readCurrentPage = useCurrentPageRef();
+    useEffect(() => {
+        const doc = input.current?.ownerDocument ?? document;
+        let frame = 0;
+        const search = (event: KeyboardEvent) => {
+            if (event.defaultPrevented || event.isComposing || !event.ctrlKey || event.altKey || event.metaKey || event.shiftKey || event.key.toLowerCase() !== 'f') return;
+            if (!SEARCH_PAGES.includes(readCurrentPage())) return;
+            const field = input.current;
+            if (!field?.isConnected) return;
+            // 参考版只看插件是否可见, 不看按键来自哪个节点: 点击空白处后焦点会落到
+            // body, 若要求事件在插件内部就会漏掉这次快捷键。
+            const surface = field.closest<HTMLElement>('[data-octopus-candidate]');
+            if (!surface || surface.hidden || surface.inert) return;
+            // 插件整体挂在一个 role="dialog" 的浮窗里, 不能把任何 dialog 都当成编辑弹层,
+            // 只跳过真正打开的内层弹层。
+            const editing = Array.from(surface.querySelectorAll('dialog[open], [role="dialog"]:not([data-state="closed"]):not([data-slot="popover-content"]), [role="alertdialog"], [role="listbox"]'))
+                .some(node => !node.closest('[data-octo-dialog-state="closed"], [data-state="closed"]'));
+            if (editing) return;
+            event.preventDefault();
+            event.stopPropagation();
+            setExpanded(true);
+            window.cancelAnimationFrame(frame);
+            frame = window.requestAnimationFrame(() => {
+                frame = 0;
+                if (input.current !== field || !field.isConnected) return;
+                field.focus({ preventScroll: true });
+                field.select();
+            });
+        };
+        doc.addEventListener('keydown', search, true);
+        return () => { doc.removeEventListener('keydown', search, true); window.cancelAnimationFrame(frame); };
+    }, [input, setExpanded, readCurrentPage]);
+}
+
+// useToolbarPopover 让弹层在鼠标点外部时关闭, 键盘操作时把焦点还给触发按钮。
+function useToolbarPopover() {
+    const [open, setOpen] = useState(false);
+    const trigger = useRef<HTMLButtonElement | null>(null);
+    const content = useRef<HTMLDivElement | null>(null);
+    const keyboard = useRef(false);
+    const inside = (event: Event) => {
+        const path = (event as Event & { composedPath?: () => EventTarget[] }).composedPath?.() ?? [];
+        return [trigger.current, content.current].some(node => node && (path.includes(node) || node.contains(event.target as Node)));
+    };
+    useEffect(() => {
+        if (!open) return;
+        const doc = trigger.current?.ownerDocument ?? document;
+        const pointer = (event: Event) => { keyboard.current = false; if (!inside(event)) setOpen(false); };
+        const focus = (event: Event) => { if (!inside(event)) { keyboard.current = false; setOpen(false); } };
+        const key = (event: KeyboardEvent) => { if (!event.altKey && !event.ctrlKey && !event.metaKey) keyboard.current = true; };
+        doc.addEventListener('pointerdown', pointer, true);
+        doc.addEventListener('focusin', focus, true);
+        doc.addEventListener('keydown', key, true);
+        return () => {
+            doc.removeEventListener('pointerdown', pointer, true);
+            doc.removeEventListener('focusin', focus, true);
+            doc.removeEventListener('keydown', key, true);
+        };
+    }, [open]);
+    return {
+        root: { open, onOpenChange: setOpen },
+        trigger: {
+            ref: trigger,
+            onPointerDown: () => { keyboard.current = false; },
+            onKeyDown: (event: React.KeyboardEvent) => { if (!event.altKey && !event.ctrlKey && !event.metaKey) keyboard.current = true; },
+            onFocus: (event: React.FocusEvent) => { if (!keyboard.current) event.preventDefault(); },
+        },
+        content: {
+            ref: content,
+            onInteractOutside: (event: Event & { detail?: { originalEvent?: Event } }) => {
+                if (event.detail?.originalEvent && inside(event.detail.originalEvent)) event.preventDefault();
+            },
+            onCloseAutoFocus: (event: Event) => {
+                event.preventDefault();
+                if (keyboard.current) trigger.current?.focus({ preventScroll: true });
+            },
+        },
+    };
 }
 
 // PageActions 渲染不感知具体页面的搜索、视图选项和创建入口。
@@ -116,11 +204,14 @@ export function PageActions({
     filterOptions,
     filterValue,
     onFilterChange,
+    dialogClassName = 'w-full md:max-w-3xl',
     children,
 }: PageActionsProps) {
     const t = useTranslations('toolbar');
     const [searchExpanded, setSearchExpanded] = useState(false);
     const searchInputRef = useRef<HTMLInputElement>(null);
+    const view = useToolbarPopover();
+    useSearchShortcut(searchInputRef, setSearchExpanded);
 
     return (
         <div className="flex items-center gap-2">
@@ -129,30 +220,36 @@ export function PageActions({
                 <div
                     className={cn(
                         'absolute right-0 top-0 flex h-9 items-center gap-2 overflow-hidden rounded-xl border transition-[width,padding,border-color] duration-200 ease-linear',
-                        searchExpanded ? 'w-39 border-border px-3' : 'w-9 border-transparent px-0',
+                        searchExpanded ? 'w-72 border-border px-3' : 'w-9 border-transparent px-0',
                     )}
                 >
-                    <button
-                        type="button"
-                        onClick={() => {
-                            if (searchExpanded) return;
-                            setSearchExpanded(true);
-                            window.requestAnimationFrame(() => searchInputRef.current?.focus());
-                        }}
-                        className={cn(
-                            'flex h-full shrink-0 items-center justify-center text-muted-foreground transition-[width,color] duration-200 ease-linear hover:text-foreground',
-                            searchExpanded ? 'w-4 cursor-default' : 'w-9',
-                        )}
-                    >
-                        <Search className="size-4" />
-                    </button>
+                    <Tooltip>
+                        <TooltipTrigger asChild>
+                            <button
+                                type="button"
+                                aria-label={t('search')}
+                                onClick={() => {
+                                    if (searchExpanded) return;
+                                    setSearchExpanded(true);
+                                    window.requestAnimationFrame(() => searchInputRef.current?.focus());
+                                }}
+                                className={cn(
+                                    'flex h-full shrink-0 items-center justify-center text-muted-foreground transition-[width,color] duration-200 ease-linear hover:text-foreground',
+                                    searchExpanded ? 'w-4 cursor-default' : 'w-9',
+                                )}
+                            >
+                                <Search className="size-4" />
+                            </button>
+                        </TooltipTrigger>
+                        <TooltipContent side="bottom" align="end" sideOffset={8}>{t('search')}</TooltipContent>
+                    </Tooltip>
                     <input
                         ref={searchInputRef}
                         type="text"
                         value={searchTerm}
                         onChange={(event) => onSearchTermChange(event.target.value)}
                         tabIndex={searchExpanded ? 0 : -1}
-                        className="w-20 shrink-0 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+                        className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
                     />
                     <button
                         type="button"
@@ -168,21 +265,28 @@ export function PageActions({
                 </div>
             </div>
 
-            <Popover>
-                <PopoverTrigger asChild>
-                    <button
-                        type="button"
-                        aria-label={t('popover.ariaLabel')}
-                        className={buttonVariants({
-                            variant: 'ghost',
-                            size: 'icon',
-                            className: 'rounded-xl transition-none hover:bg-transparent text-muted-foreground hover:text-foreground',
-                        })}
-                    >
-                        <SlidersHorizontal className="size-4 transition-colors duration-300" />
-                    </button>
-                </PopoverTrigger>
+            <Popover {...view.root}>
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <PopoverTrigger asChild>
+                            <button
+                                type="button"
+                                aria-label={t('popover.ariaLabel')}
+                                {...view.trigger}
+                                className={buttonVariants({
+                                    variant: 'ghost',
+                                    size: 'icon',
+                                    className: 'rounded-xl transition-none hover:bg-transparent text-muted-foreground hover:text-foreground',
+                                })}
+                            >
+                                <SlidersHorizontal className="size-4 transition-colors duration-300" />
+                            </button>
+                        </PopoverTrigger>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" align="end" sideOffset={8}>{t('popover.ariaLabel')}</TooltipContent>
+                </Tooltip>
                 <PopoverContent
+                    {...view.content}
                     align="center"
                     side="bottom"
                     sideOffset={8}
@@ -274,13 +378,20 @@ export function PageActions({
 
             {/* 创建按钮 */}
             <MorphingDialog>
-                <MorphingDialogTrigger className={buttonVariants({ variant: 'ghost', size: 'icon', className: 'rounded-xl transition-none hover:bg-transparent text-muted-foreground hover:text-foreground' })}>
-                    <Plus className="size-4 transition-colors duration-300" />
-                </MorphingDialogTrigger>
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <span className="inline-flex">
+                            <MorphingDialogTrigger className={buttonVariants({ variant: 'ghost', size: 'icon', className: 'rounded-xl transition-none hover:bg-transparent text-muted-foreground hover:text-foreground' })}>
+                                <Plus className="size-4 transition-colors duration-300" />
+                            </MorphingDialogTrigger>
+                        </span>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" align="end" sideOffset={8}>{t('create')}</TooltipContent>
+                </Tooltip>
                 <MorphingDialogContainer>
                     <MorphingDialogContent
                         dismissOnClickOutside={false}
-                        className="flex max-h-[calc(100vh-2rem)] w-fit max-w-full flex-col overflow-hidden rounded-3xl bg-card px-6 py-4 text-card-foreground"
+                        className={cn('flex max-h-[calc(100vh-2rem)] flex-col overflow-hidden rounded-3xl bg-card px-6 py-4 text-card-foreground', dialogClassName)}
                     >
                         {children}
                     </MorphingDialogContent>

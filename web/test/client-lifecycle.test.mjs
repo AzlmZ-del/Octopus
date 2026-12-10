@@ -138,7 +138,7 @@ test('default diagnostic has an instance portal but does not mount model or upst
   assert.equal(portal.props.container.style.position, 'absolute');
   assert.equal(portal.props.container.style.inset, '0');
   assert.equal(portal.props.container.style.pointerEvents, 'none');
-  assert.equal(f.children[0].style.position, 'relative');
+  assert.equal(f.children[0].className, 'octo-root');
   assert.ok(findType(tree, 'style').props.children.includes('[data-octopus-candidate-portal]:empty'));
   f.api.unmount(f.container);
 });
@@ -179,6 +179,26 @@ test('invalid mount options are rejected before DOM allocation or query construc
   assert.equal(f.events.length, 0);
   f.api.mount(f.container, undefined, {});
   assert.equal(findType(f.events[0][2], 'ModelConfigPage'), null);
+  f.api.unmount(f.container);
+});
+
+test('app close callback stays instance-owned across visibility and host updates', async () => {
+  const f = await fixture();
+  let closed = 0;
+  const onClose = () => closed++;
+  for (const invalid of [null, true, {}, 'close']) assert.throws(() => f.api.mount(f.container, undefined, { page: 'app' }, invalid), /callback/);
+  assert.equal(f.allocatedNodes.length, 0);
+  f.api.mount(f.container, undefined, { page: 'app' }, onClose);
+  const app = () => findType(f.events.filter(event => event[0] === 'render').at(-1)[2], 'CandidateApplication');
+  assert.equal(app().props.onClose, onClose);
+  f.api.setVisible(f.container, false);
+  f.api.updateHost(f.container, { locale: 'en' });
+  assert.equal(app().props.onClose, onClose);
+  assert.equal(app().props.active, false);
+  f.commit();
+  f.api.setVisible(f.container, true);
+  app().props.onClose();
+  assert.equal(closed, 1);
   f.api.unmount(f.container);
 });
 

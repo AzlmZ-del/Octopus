@@ -6,16 +6,27 @@ import {
     MorphingDialogDescription,
 } from '@/components/ui/morphing-dialog';
 import { AnimatePresence, motion } from 'motion/react';
-import { CheckCircle2, DollarSign, Layers, MessageSquare, XCircle } from 'lucide-react';
+import { CheckCircle2, DollarSign, MessageSquare, XCircle } from 'lucide-react';
 import { type ChannelBalanceState, type ChannelStatsFormatted, useEnableChannel } from '@/api/channel';
 import { usePageActionsStore } from '@/components/common/PageActions';
-import { BalanceMetrics, ChannelStats } from './Stats';
+import { ChannelStats } from './Stats';
 import { ChannelForm } from './Form';
 import { useTranslations } from 'use-intl';
-import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
 import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner';
 import { useState } from 'react';
+
+// 金额展示: 参考版对本地开销与账户余额都保留两位小数。
+const amountText = (value: unknown) => {
+    const amount = value == null ? NaN : Number(value);
+    return Number.isFinite(amount) ? amount.toFixed(2) : '—';
+};
+
+// 今日增量与单次消耗都用同一个小号红字提示, 与参考版一致。
+function SpendHint({ text, label }: { text: string; label: string }) {
+    if (!text) return null;
+    return <span aria-label={label} className="mr-2 text-[10px] font-bold tabular-nums text-destructive">{text}</span>;
+}
 
 // Card 展示单个渠道的概览; 名称, 启停与统计都在同一条统计查询里, 整份配置只在点开编辑时另取。
 export function Card({ channel, balance }: { channel: ChannelStatsFormatted & { displayStats?: ChannelStatsFormatted['formatted'] }; balance?: ChannelBalanceState }) {
@@ -26,19 +37,23 @@ export function Card({ channel, balance }: { channel: ChannelStatsFormatted & { 
     // 弹窗默认展示统计, 编辑入口在统计视图的头部; 关闭后下次打开仍回到统计, 故点卡片时复位。
     const [openInEditing, setOpenInEditing] = useState(false);
     const metrics = channel.displayStats ?? channel.formatted;
-    // 列表布局的统计项, 缺少 unit 时只显示数值
-    const listMetrics: { icon: React.ReactNode; label: string; value: string | number; unit?: string }[] = [
-        { icon: <MessageSquare className="size-4 shrink-0 text-primary" />, label: t('requestCount'), value: metrics.request_count.formatted.value, unit: metrics.request_count.formatted.unit },
-        { icon: <Layers className="size-4 shrink-0 text-primary" />, label: t('model'), value: channel.models.length },
-        { icon: <CheckCircle2 className="size-4 shrink-0 text-emerald-500" />, label: t('successRequests'), value: metrics.request_success.formatted.value },
-        { icon: <XCircle className="size-4 shrink-0 text-destructive" />, label: t('failedRequests'), value: metrics.request_failed.formatted.value },
-        { icon: <DollarSign className="size-4 shrink-0 text-primary" />, label: t('totalCost'), value: metrics.total_cost.formatted.value, unit: metrics.total_cost.formatted.unit },
-    ];
 
-    // 网格布局的统计项
-    const gridMetrics = [
-        { icon: <MessageSquare className="size-4 shrink-0 text-primary" />, label: t('requestCount'), metric: metrics.request_count },
-        { icon: <DollarSign className="size-4 shrink-0 text-primary" />, label: t('totalCost'), metric: metrics.total_cost },
+    // 今日消耗: 余额侧给出的当日用量, 只在大于 0 时显示。
+    const todayUsage = Number(balance?.today_usage);
+    const todaySpend = Number.isFinite(todayUsage) && Number(todayUsage.toFixed(2)) > 0 ? `-${todayUsage.toFixed(2)}` : '';
+    // 单次消耗: 余额侧在最近一次消费后 5 秒内提供。
+    const singleUsage = Number(balance?.single_usage);
+    const singleSpend = Number.isFinite(singleUsage) && singleUsage > 0 && Date.now() - Number(balance?.usage_at) < 5000
+        ? `-${singleUsage.toFixed(2)}`
+        : '';
+
+    // 磁贴顺序与参考版一致: 请求次数, 成功, 失败, 本地开销, 账户余额。
+    const tiles: { icon: React.ReactNode; label: string; value: string; unit?: string; hint?: string; hintLabel?: string }[] = [
+        { icon: <MessageSquare className="size-4 shrink-0 text-primary" />, label: t('requestCount'), value: metrics.request_count.formatted.value, unit: metrics.request_count.formatted.unit, hint: todaySpend, hintLabel: t('todayRequestCount') },
+        { icon: <CheckCircle2 className="size-4 shrink-0 text-emerald-500" />, label: t('successRequests'), value: metrics.request_success.formatted.value, hint: todaySpend, hintLabel: t('todaySuccessRequests') },
+        { icon: <XCircle className="size-4 shrink-0 text-destructive" />, label: t('failedRequests'), value: metrics.request_failed.formatted.value, hint: todaySpend, hintLabel: t('todayFailedRequests') },
+        { icon: <DollarSign className="size-4 shrink-0 text-primary" />, label: t('localSpending'), value: amountText(metrics.total_cost.raw), hint: todaySpend, hintLabel: t('todayLocalSpending') },
+        { icon: <DollarSign className="size-4 shrink-0 text-primary" />, label: t('accountBalance'), value: amountText(balance?.balance), hint: singleSpend, hintLabel: t('singleSpending') },
     ];
 
     const handleEnableChange = (checked: boolean) => {
@@ -62,16 +77,12 @@ export function Card({ channel, balance }: { channel: ChannelStatsFormatted & { 
                     onClickCapture={() => setOpenInEditing(false)}
                     className="flex flex-col gap-4 rounded-3xl border border-border bg-card text-card-foreground p-4"
                 >
-                    <header className="flex items-center justify-between gap-2">
-                        <Tooltip>
-                            <TooltipTrigger asChild>
-                                <h3 className="text-lg font-bold truncate min-w-0">{channel.channel_name}</h3>
-                            </TooltipTrigger>
-                            <TooltipContent key={channel.channel_name} side="top" sideOffset={10} align="center">
-                                {channel.channel_name}
-                            </TooltipContent>
-                        </Tooltip>
-                        <div className="flex shrink-0 items-center gap-1">
+                    <header className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="flex min-w-0 items-baseline gap-2" style={{ flex: '1 1 6rem' }}>
+                            <span className="truncate text-lg font-bold">{channel.channel_name}</span>
+                            <span className="shrink-0 text-sm font-normal text-muted-foreground">{t('modelsCount', { count: channel.models.length })}</span>
+                        </h3>
+                        <div className="ml-auto flex shrink-0 items-center gap-2">
                             <Switch
                                 checked={channel.enabled}
                                 onCheckedChange={handleEnableChange}
@@ -81,39 +92,24 @@ export function Card({ channel, balance }: { channel: ChannelStatsFormatted & { 
                         </div>
                     </header>
 
-                    {layout === 'list' ? (
-                        <dl className="grid grid-cols-2 gap-2 lg:grid-cols-5">
-                            {listMetrics.map(({ icon, label, value, unit }) => (
-                                <div key={label} className="rounded-2xl border border-border/70 bg-background/80 p-2">
-                                    <dt className="mb-1 flex items-center gap-1.5 text-xs text-muted-foreground">
-                                        {icon}
-                                        <span className="truncate">{label}</span>
-                                    </dt>
-                                    <dd className="text-right text-xl font-bold">
-                                        {value}
-                                        {unit && <span className="ml-1 text-xs font-normal text-muted-foreground">{unit}</span>}
-                                    </dd>
-                                </div>
-                            ))}
-                        </dl>
-                    ) : (
-                        <dl className="grid grid-cols-1 gap-3">
-                            {gridMetrics.map(({ icon, label, metric }) => (
-                                <div key={label} className="rounded-2xl border border-border/70 bg-background/80 p-2">
-                                    <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                                        {icon}
-                                        <span className="truncate">{label}</span>
-                                    </dt>
-                                    <dd className="mt-1 text-right text-xl font-bold">
-                                        {metric.formatted.value}
-                                        <span className="ml-1 text-xs font-normal text-muted-foreground">{metric.formatted.unit}</span>
-                                    </dd>
-                                </div>
-                            ))}
-                        </dl>
-                    )}
-
-                    <dl><BalanceMetrics balance={balance} /></dl>
+                    <dl
+                        className={layout === 'list' ? 'grid gap-2' : 'grid grid-cols-1 gap-3'}
+                        style={layout === 'list' ? { gridTemplateColumns: 'repeat(5, minmax(0, 1fr))' } : undefined}
+                    >
+                        {tiles.map(({ icon, label, value, unit, hint, hintLabel }) => (
+                            <div key={label} className="rounded-2xl border border-border/70 bg-background/80 p-2">
+                                <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                                    {icon}
+                                    <span className="truncate">{label}</span>
+                                </dt>
+                                <dd className={layout === 'list' ? 'text-right text-xl font-bold' : 'mt-1 text-right text-xl font-bold'}>
+                                    {hint && hintLabel && <SpendHint text={hint} label={hintLabel} />}
+                                    {value}
+                                    {unit && <span className="ml-1 text-xs font-normal text-muted-foreground">{unit}</span>}
+                                </dd>
+                            </div>
+                        ))}
+                    </dl>
                 </article>
             </MorphingDialogTrigger>
 

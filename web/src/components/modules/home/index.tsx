@@ -1,16 +1,110 @@
-import { useEffect, useRef, useState } from 'react';
-import { Copy, Download, Eye, EyeOff, Loader2, Share2, X } from 'lucide-react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { Copy, Download, Eye, EyeOff, Loader2, Share2, Trash2, X } from 'lucide-react';
 import { snapdom } from '@zumer/snapdom';
 import { toast } from 'sonner';
 import { useTranslations } from 'use-intl';
+import { useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { buttonVariants } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { apiRequest } from '@/api/client';
 import Logo from '@/components/modules/logo';
 import { Activity } from './activity';
 import { Total } from './total';
 import { StatsChart } from './chart';
 import { Rank } from './rank';
 import { useHomeViewStore } from './store';
+import { useLocaleSelection } from '@/provider/locale';
+
+// 清空统计的确认文案, 与参考版一致。
+const clearStatsCopy = {
+    zh_hans: {
+        label: '清空统计记录',
+        title: '清空全部统计记录？',
+        description: '将重置所有时间范围的请求次数、词元和费用统计，包括渠道、密钥、模型及分组统计。渠道、密钥和分组配置保留，历史请求日志不受影响。此操作无法撤销。',
+        cancel: '取消', confirm: '确认清空', pending: '清空中…',
+        success: '统计记录已清空', failed: '清空失败，请重试',
+    },
+    zh_hant: {
+        label: '清空統計記錄',
+        title: '清空全部統計記錄？',
+        description: '將重設所有時間範圍的請求次數、詞元和費用統計，包括渠道、金鑰、模型及分組統計。渠道、金鑰和分組設定保留，歷史請求日誌不受影響。此操作無法復原。',
+        cancel: '取消', confirm: '確認清空', pending: '清空中…',
+        success: '統計記錄已清空', failed: '清空失敗，請重試',
+    },
+    en: {
+        label: 'Clear usage statistics',
+        title: 'Clear all usage statistics?',
+        description: 'Reset request counts, tokens and costs for every time range, including channel, key, model and group statistics. Channel, key and group settings and request logs are kept. This cannot be undone.',
+        cancel: 'Cancel', confirm: 'Clear statistics', pending: 'Clearing…',
+        success: 'Usage statistics cleared', failed: 'Unable to clear statistics. Please try again.',
+    },
+} as const;
+
+// ClearStatsAction 清空全部统计记录, 保留渠道/密钥/分组配置与历史日志。
+function ClearStatsAction() {
+    const { resolvedLocale } = useLocaleSelection();
+    const text = clearStatsCopy[resolvedLocale];
+    const queries = useQueryClient();
+    const [pending, setPending] = useState(false);
+    const busy = useRef(false);
+    const dialog = useRef<HTMLDialogElement>(null);
+    const id = useId();
+
+    const clear = async () => {
+        if (busy.current) return;
+        busy.current = true;
+        setPending(true);
+        const filters = { predicate: (query: { queryKey: readonly unknown[] }) => ['stats', 'channels', 'groups'].includes(String(query.queryKey[0])) };
+        try {
+            await queries.cancelQueries(filters);
+            await apiRequest('/api/v1/stats/clear', { method: 'DELETE' });
+            await queries.invalidateQueries(filters);
+            await queries.invalidateQueries({ queryKey: ['channels', 'balance-cache'], exact: true });
+            dialog.current?.close();
+            toast.success(text.success);
+        } catch (error) {
+            toast.error(error instanceof Error ? error.message : text.failed);
+        } finally {
+            busy.current = false;
+            setPending(false);
+        }
+    };
+
+    return <>
+        <Tooltip>
+            <TooltipTrigger asChild>
+                <button
+                    type="button"
+                    aria-label={text.label}
+                    disabled={pending}
+                    onClick={() => dialog.current?.showModal()}
+                    className={buttonVariants({ variant: 'ghost', size: 'icon', className: 'rounded-xl transition-none hover:bg-transparent text-muted-foreground hover:text-foreground disabled:opacity-50' })}
+                >
+                    <Trash2 className="size-4 transition-colors duration-300" />
+                </button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom" align="end" sideOffset={8}>{text.label}</TooltipContent>
+        </Tooltip>
+        <dialog
+            ref={dialog}
+            aria-labelledby={`${id}-title`}
+            aria-describedby={`${id}-description`}
+            aria-busy={pending}
+            className="rounded-3xl border border-border bg-card p-6 text-card-foreground"
+            style={{ margin: 'auto', maxWidth: 'min(440px, calc(100vw - 32px))' }}
+            onCancel={(event) => { if (busy.current) event.preventDefault(); }}
+        >
+            <h2 id={`${id}-title`} className="text-lg font-bold">{text.title}</h2>
+            <p id={`${id}-description`} className="mt-4 text-sm text-muted-foreground">{text.description}</p>
+            <div className="mt-4 flex items-center justify-end gap-2">
+                <Button type="button" variant="outline" size="sm" className="rounded-xl" disabled={pending} onClick={() => dialog.current?.close()}>{text.cancel}</Button>
+                <Button type="button" variant="destructive" size="sm" className="rounded-xl" disabled={pending} onClick={clear}>{pending ? text.pending : text.confirm}</Button>
+            </div>
+        </dialog>
+    </>;
+}
 
 // HomeSections 汇总首页各统计区块, 屏内正文与分享图舞台共用。
 function HomeSections() {
@@ -27,7 +121,7 @@ function HomeSections() {
 // Home 渲染首页统计正文。
 export function Home() {
     return (
-        <div className="h-full min-h-0 overflow-y-auto overscroll-contain rounded-t-3xl pb-24 md:pb-4">
+        <div className="octo-home-scroll h-full min-h-0 overflow-y-auto overscroll-contain rounded-t-3xl pb-24 md:pb-4">
             <HomeSections />
         </div>
     );
@@ -92,37 +186,49 @@ export function HomeActions() {
 
     return (
         <div className="flex items-center gap-2">
-            <button
-                type="button"
-                onClick={() => setChannelNameHidden(!isChannelNameHidden)}
-                aria-pressed={isChannelNameHidden}
-                aria-label={t('hideChannelName')}
-                className={buttonVariants({
-                    variant: 'ghost',
-                    size: 'icon',
-                    className: 'rounded-xl transition-none hover:bg-transparent text-muted-foreground hover:text-foreground',
-                })}
-            >
-                {isChannelNameHidden
-                    ? <EyeOff className="size-4 transition-colors duration-300" />
-                    : <Eye className="size-4 transition-colors duration-300" />}
-            </button>
+            <ClearStatsAction />
 
-            <button
-                type="button"
-                onClick={() => setIsStaged(true)}
-                disabled={isStaged}
-                aria-label={t('share')}
-                className={buttonVariants({
-                    variant: 'ghost',
-                    size: 'icon',
-                    className: 'rounded-xl transition-none hover:bg-transparent text-muted-foreground hover:text-foreground disabled:opacity-50',
-                })}
-            >
-                {isStaged
-                    ? <Loader2 className="size-4 animate-spin" />
-                    : <Share2 className="size-4 transition-colors duration-300" />}
-            </button>
+            <Tooltip>
+                <TooltipTrigger asChild>
+                    <button
+                        type="button"
+                        onClick={() => setChannelNameHidden(!isChannelNameHidden)}
+                        aria-pressed={isChannelNameHidden}
+                        aria-label={t('hideChannelName')}
+                        className={buttonVariants({
+                            variant: 'ghost',
+                            size: 'icon',
+                            className: 'rounded-xl transition-none hover:bg-transparent text-muted-foreground hover:text-foreground',
+                        })}
+                    >
+                        {isChannelNameHidden
+                            ? <EyeOff className="size-4 transition-colors duration-300" />
+                            : <Eye className="size-4 transition-colors duration-300" />}
+                    </button>
+                </TooltipTrigger>
+                <TooltipContent side="bottom" align="end" sideOffset={8}>{t('hideChannelName')}</TooltipContent>
+            </Tooltip>
+
+            <Tooltip>
+                <TooltipTrigger asChild>
+                    <button
+                        type="button"
+                        onClick={() => setIsStaged(true)}
+                        disabled={isStaged}
+                        aria-label={t('share')}
+                        className={buttonVariants({
+                            variant: 'ghost',
+                            size: 'icon',
+                            className: 'rounded-xl transition-none hover:bg-transparent text-muted-foreground hover:text-foreground disabled:opacity-50',
+                        })}
+                    >
+                        {isStaged
+                            ? <Loader2 className="size-4 animate-spin" />
+                            : <Share2 className="size-4 transition-colors duration-300" />}
+                    </button>
+                </TooltipTrigger>
+                <TooltipContent side="bottom" align="end" sideOffset={8}>{t('share')}</TooltipContent>
+            </Tooltip>
 
             {isStaged && (
                 <div
