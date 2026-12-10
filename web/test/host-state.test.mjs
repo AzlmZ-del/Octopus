@@ -27,7 +27,8 @@ async function fixture(kind, stored = {}) {
       const index = cursor++;
       if (!active.deps[index] || deps.some((value, i) => value !== active.deps[index][i])) {
         active.deps[index] = deps;
-        pending.push(fn);
+        const owner = active;
+        pending.push(() => { owner.cleanups[index]?.(); owner.cleanups[index] = fn(); });
       }
     },
   };
@@ -46,7 +47,14 @@ async function fixture(kind, stored = {}) {
   const Provider = module.namespace[kind === 'theme' ? 'ThemeProvider' : 'LocaleProvider'];
   const create = () => {
     const classes = new Set();
-    return { slots: [], deps: [], scope: { lang: '', style: {}, classList: { toggle: (name, enabled) => enabled ? classes.add(name) : classes.delete(name) } }, classes };
+    const frames = new Map(), layouts = [];
+    let frameId = 0;
+    return { slots: [], deps: [], cleanups: [], frames, layouts,
+      scope: { lang: '', style: {}, ownerDocument: { defaultView: {
+        requestAnimationFrame(fn) { const id = ++frameId; frames.set(id, fn); return id; },
+        cancelAnimationFrame(id) { frames.delete(id); },
+      } }, getBoundingClientRect() { layouts.push([...classes]); return {}; },
+      classList: { add: name => classes.add(name), remove: name => classes.delete(name), toggle: (name, enabled) => enabled ? classes.add(name) : classes.delete(name) } }, classes };
   };
   const render = (instance, host, scoped = true) => {
     active = instance; cursor = 0; pending = [];
@@ -68,6 +76,34 @@ test('theme system resolves host initially and on update without global document
   assert.equal(a.scope.style.colorScheme, 'light');
   assert.equal(f.storage.size, 0, 'host updates do not persist a local preference');
   f.render(a, undefined, false);
+});
+
+test('theme changes settle colors before removing the instance transition guard and cancel stale frames', async () => {
+  const f = await fixture('theme'), a = f.create(), b = f.create();
+  f.render(a, { scheme: 'light', locale: 'en' });
+  f.render(b, { scheme: 'dark', locale: 'en' });
+  assert.ok(a.layouts[0].includes('octo-theme-changing'));
+  assert.ok(b.layouts[0].includes('dark'));
+  const stale = [...a.frames.values()][0];
+  f.render(a, { scheme: 'dark', locale: 'en' });
+  assert.equal(a.frames.size, 1);
+  assert.equal([...a.frames.values()].includes(stale), false);
+  assert.ok(a.layouts.at(-1).includes('dark'));
+  assert.equal(a.scope.style.colorScheme, 'dark');
+  [...a.frames.values()][0](); a.frames.clear();
+  assert.equal(a.classes.has('octo-theme-changing'), false);
+  assert.equal(a.classes.has('dark'), true);
+  assert.equal(b.classes.has('octo-theme-changing'), true, 'other instance retains its own pending update');
+  f.render(b, undefined, false);
+  assert.equal(b.frames.size, 0);
+  assert.equal(b.classes.has('octo-theme-changing'), false);
+});
+
+test('theme guard disables color transitions but preserves switch movement and page animations', () => {
+  const css = readFileSync(new URL('../src/styles/octopus-theme.css', import.meta.url), 'utf8');
+  const guard = css.match(/\.octo-root\.octo-theme-changing,[^{]+\{([^}]+)\}/);
+  assert.ok(guard); assert.equal(guard[1], 'transition:none!important');
+  assert.match(css, /\.octo-theme-glyph\{transition:transform \.32s cubic-bezier\(\.22,1,\.36,1\)!important\}/);
 });
 
 test('explicit theme overrides host, validates selections and does not change another mounted instance', async () => {

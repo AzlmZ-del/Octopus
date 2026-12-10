@@ -24,8 +24,16 @@ export function ThemeProvider({ children, scope, host = defaultHost }: { childre
 
     useLayoutEffect(() => {
         if (!scope) return;
+        const view = scope.ownerDocument.defaultView!;
+        scope.classList.add('octo-theme-changing');
         scope.classList.toggle('dark', resolvedTheme === 'dark');
         scope.style.colorScheme = resolvedTheme;
+        scope.getBoundingClientRect();
+        const frame = view.requestAnimationFrame(() => scope.classList.remove('octo-theme-changing'));
+        return () => {
+            view.cancelAnimationFrame(frame);
+            scope.classList.remove('octo-theme-changing');
+        };
     }, [resolvedTheme, scope]);
 
     const setTheme = (value: string) => {

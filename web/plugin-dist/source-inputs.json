@@ -6122,19 +6122,19 @@
   "styles": [
     {
       "path": "web/plugin-dist/client-styles.css",
-      "sha256": "dad66d82d324e9ff811c1bb7fc602bfc7006a3fe2fe77beaeb24cf0befb48a34",
+      "sha256": "b630ff474f4a30250a3adb4d67dea9da5a5e445cf44965c5d16bf3270555062a",
       "sonnerSha256": "8de8bfdfd239eacd5fbdbac152096735dc8e9dac32da5fcf7ddae6dd08e54a80",
       "embeddedInClient": true
     }
   ],
   "sourceMap": {
     "path": "client.js.map",
-    "sha256": "9017b684809bd9bd3e0327242d858471699aeb4a6001619ded25f088c9a594ee"
+    "sha256": "9db233d220eb8649d3d4695f1a3433dee9e2f4d4f8cad463121ca534d6ad84e0"
   },
   "artifacts": [
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "9017b684809bd9bd3e0327242d858471699aeb4a6001619ded25f088c9a594ee"
+      "sha256": "9db233d220eb8649d3d4695f1a3433dee9e2f4d4f8cad463121ca534d6ad84e0"
     }
   ],
   "wrapper": "ModuleLoader registration is authored in web/scripts/build-plugin.mjs"
