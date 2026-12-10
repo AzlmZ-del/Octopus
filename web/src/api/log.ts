@@ -96,11 +96,13 @@ export function useLogs(enabled = true) {
     const [error, setError] = useState<Error | null>(null);
     const retention = useRef(100);
     const committedLogs = useRef<RelayLogOverview[]>([]);
+    const arrivals = useRef(new Map<number, number>());
     const queryClient = useQueryClient();
 
     useEffect(() => {
         if (!enabled) return;
         let alive = true;
+        arrivals.current.clear();
         setIsLoading(true);
         setError(null);
         let source: EventSource | null = null;
@@ -108,6 +110,8 @@ export function useLogs(enabled = true) {
         let retryTimer: ReturnType<typeof setTimeout> | null = null;
         const hasRaf = typeof requestAnimationFrame === 'function';
         let rows = new Map(committedLogs.current.map(log => [log.id, log]));
+        let receivedSnapshot = false;
+        let newestId = Math.max(0, ...rows.keys());
         let refresh: Promise<void> | null = null;
         let statsDirty = false;
         const cancelFrame = () => {
@@ -122,6 +126,8 @@ export function useLogs(enabled = true) {
             const next = [...rows.values()].sort((a, b) => b.id - a.id).slice(0, retention.current);
             rows = new Map(next.map(log => [log.id, log]));
             committedLogs.current = next;
+            const now = Date.now();
+            for (const [id, at] of arrivals.current) if (!rows.has(id) || now - at >= 200) arrivals.current.delete(id);
             setLogs(next);
             setIsLoading(false);
             setError(null);
@@ -152,6 +158,8 @@ export function useLogs(enabled = true) {
         };
         const connect = () => {
             if (!alive || source) return;
+            receivedSnapshot = false;
+            arrivals.current.clear();
             const current = new EventSource(apiUrl('/api/v1/log/overview/stream'));
             source = current;
             const isCurrent = () => alive && source === current;
@@ -176,6 +184,9 @@ export function useLogs(enabled = true) {
                 for (const log of snapshot) if (isLog(log)) unique.set(log.id, log);
                 // Snapshots are authoritative, including after clearing or reconnecting.
                 rows = unique;
+                receivedSnapshot = true;
+                newestId = Math.max(0, ...unique.keys());
+                arrivals.current.clear();
                 cancelFrame();
                 flush();
             });
@@ -186,6 +197,8 @@ export function useLogs(enabled = true) {
                     setError(new Error('Invalid log update'));
                     return;
                 }
+                if (receivedSnapshot && next.id > newestId) arrivals.current.set(next.id, Date.now());
+                newestId = Math.max(newestId, next.id);
                 refreshStats(next, rows.get(next.id));
                 rows.set(next.id, next);
                 schedule();
@@ -206,6 +219,7 @@ export function useLogs(enabled = true) {
         connect();
         return () => {
             alive = false;
+            arrivals.current.clear();
             statsDirty = false;
             cancelFrame();
             if (retryTimer !== null) clearTimeout(retryTimer);
@@ -214,7 +228,7 @@ export function useLogs(enabled = true) {
         };
     }, [enabled, queryClient]);
 
-    return { logs, isLoading, error };
+    return { logs, isLoading, error, arrivals: arrivals.current };
 }
 
 // useLogRequestBody 在调用方启用时按需获取指定日志的请求体。

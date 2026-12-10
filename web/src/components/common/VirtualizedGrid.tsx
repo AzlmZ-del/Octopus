@@ -2,6 +2,7 @@ import {
     type ReactNode,
     useCallback,
     useEffect,
+    useLayoutEffect,
     useMemo,
     useRef,
     useState,
@@ -28,6 +29,7 @@ interface VirtualizedGridProps<T> {
     overscan?: number;
     getItemKey: (item: T, index: number) => string | number;
     renderItem: (item: T, index: number) => ReactNode;
+    getArrivalTime?: (item: T) => number | undefined;
     footer?: ReactNode;
     onReachEnd?: () => void;
     reachEndEnabled?: boolean;
@@ -55,6 +57,7 @@ export function VirtualizedGrid<T>({
     overscan = 4,
     getItemKey,
     renderItem,
+    getArrivalTime,
     footer = null,
     onReachEnd,
     reachEndEnabled = false,
@@ -129,6 +132,54 @@ export function VirtualizedGrid<T>({
     });
 
     const virtualRows = rowVirtualizer.getVirtualItems();
+    const positions = useRef(new Map<string, number>());
+    const playedArrivals = useRef(new Map<string, number>());
+    const animations = useRef(new Map<Element, Animation>());
+    const previousScroll = useRef(0);
+
+    useLayoutEffect(() => () => {
+        for (const animation of animations.current.values()) animation.cancel();
+        animations.current.clear();
+        positions.current.clear();
+        playedArrivals.current.clear();
+    }, []);
+
+    useLayoutEffect(() => {
+        if (!getArrivalTime || !containerRef.current) return;
+        const container = containerRef.current;
+        const now = Date.now();
+        const hasArrival = items.some(item => { const at = getArrivalTime(item); return at !== undefined && now - at < 200; });
+        const reduced = container.ownerDocument.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const nextPositions = new Map<string, number>();
+        const rowNodes = new Map(Array.from(container.querySelectorAll<HTMLElement>('[data-virtual-row]'), node => [node.dataset.virtualRow, node.firstElementChild]));
+        for (const row of virtualRows) {
+            const key = String(row.key), item = items[row.index * columnCount];
+            nextPositions.set(key, row.start);
+            const node = rowNodes.get(key);
+            if (!node || !item) continue;
+            const at = getArrivalTime(item);
+            const entering = at !== undefined && now - at < 200 && playedArrivals.current.get(key) !== at;
+            if (at !== undefined) playedArrivals.current.set(key, at);
+            const previous = positions.current.get(key);
+            const delta = previous === undefined ? 0 : previous - row.start;
+            if (reduced || !hasArrival || container.scrollTop !== previousScroll.current || (!entering && !delta)) continue;
+            const running = animations.current.get(node);
+            const visual = running ? container.ownerDocument.defaultView!.getComputedStyle(node) : null;
+            const transform = visual?.transform.match(/^matrix(?:3d)?\((.+)\)$/)?.[1].split(',').map(Number);
+            const offset = transform ? transform[transform.length === 16 ? 13 : 5] : 0;
+            const clipPath = visual?.clipPath && visual.clipPath !== 'none' ? visual.clipPath : 'inset(0 0 0 0 round 24px)';
+            running?.cancel();
+            const animation = node.animate(entering
+                ? [{ clipPath: 'inset(0 0 100% 0 round 24px)' }, { clipPath: 'inset(0 0 0 0 round 24px)' }]
+                : [{ clipPath, transform: `translateY(${delta + offset}px)` }, { clipPath: 'inset(0 0 0 0 round 24px)', transform: 'translateY(0)' }],
+                { duration: 400, easing: 'ease' });
+            animations.current.set(node, animation);
+            animation.finished.then(() => { if (animations.current.get(node) === animation) animations.current.delete(node); }, () => {});
+        }
+        for (const [key, at] of playedArrivals.current) if (now - at >= 200) playedArrivals.current.delete(key);
+        positions.current = nextPositions;
+        previousScroll.current = container.scrollTop;
+    });
 
     useEffect(() => {
         if (!onReachEnd || !reachEndEnabled || itemRowCount === 0) return;
@@ -158,6 +209,7 @@ export function VirtualizedGrid<T>({
                                 return (
                                     <div
                                     key={virtualRow.key}
+                                    data-virtual-row={String(virtualRow.key)}
                                     data-index={virtualRow.index}
                                     ref={rowVirtualizer.measureElement}
                                     className="absolute left-0 top-0 w-full"
@@ -188,6 +240,7 @@ export function VirtualizedGrid<T>({
                             return (
                                 <div
                                     key={virtualRow.key}
+                                    data-virtual-row={String(virtualRow.key)}
                                     data-index={virtualRow.index}
                                     ref={rowVirtualizer.measureElement}
                                     className="absolute left-0 top-0 w-full"

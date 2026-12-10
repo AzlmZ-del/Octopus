@@ -6,7 +6,7 @@ import ts from 'typescript';
 
 async function fixture({ raf = true, invalidate = async () => {} } = {}) {
   const instances = [], sources = [], requests = [], frames = new Map(), timers = new Map(), invalidations = [];
-  let nextId = 1;
+  let nextId = 1, now = 1000;
   const runFrames = () => { const callbacks = [...frames.values()]; frames.clear(); callbacks.forEach(fn => fn()); };
   const runTimers = ms => { for (const [id, timer] of [...timers]) if (timer.ms === ms) { timers.delete(id); timer.fn(); } };
   let active, cursor, pending;
@@ -27,7 +27,7 @@ async function fixture({ raf = true, invalidate = async () => {} } = {}) {
     '@tanstack/react-query': { useMutation: options => options, useQuery: options => options, useQueryClient: () => active.queries },
     './client': { apiUrl: path => '/__dsh-octopus' + path, apiRequest: async (path, options) => { requests.push({ path, options }); return null; } },
   };
-  const context = createContext({ EventSource: Stream,
+  const context = createContext({ Date: { now: () => now }, EventSource: Stream,
     requestAnimationFrame: raf ? fn => { const id = nextId++; frames.set(id, fn); return id; } : undefined,
     cancelAnimationFrame: id => frames.delete(id),
     setTimeout: (fn, ms) => { const id = nextId++; timers.set(id, { fn, ms }); return id; },
@@ -40,11 +40,27 @@ async function fixture({ raf = true, invalidate = async () => {} } = {}) {
   const create = () => { const instance = { slots: [], effects: [], writes: 0 }; instance.queries = { invalidateQueries(filters, options) { invalidations.push({ owner: instance, filters, options }); return invalidate(filters); } }; instances.push(instance); return instance; };
   const render = (instance, enabled = true, flush = true) => { if (flush) { runFrames(); runTimers(16); } active = instance; cursor = 0; pending = []; const view = module.namespace.useLogs(enabled); for (const effect of pending) effect(); return view; };
   const dispose = instance => { for (const effect of instance.effects) effect?.cleanup?.(); instance.effects = []; };
-  return { api: module.namespace, create, render, dispose, sources, requests, frames, timers, invalidations, runFrames, runTimers };
+  return { api: module.namespace, create, render, dispose, sources, requests, frames, timers, invalidations, runFrames, runTimers, time(value) { now = value; } };
 }
 const row = (id, status = 'success') => ({ id, status });
 const ids = view => Array.from(view.logs, log => log.id);
 const settle = async () => { for (let i = 0; i < 12; i++) await Promise.resolve(); };
+
+test('only new live IDs after a snapshot receive arrival times, never updates or reconnect snapshots', async () => {
+  const f = await fixture(), owner = f.create(); f.render(owner); const source = f.sources[0];
+  source.emit('snapshot', [row(4)]);
+  assert.equal(f.render(owner).arrivals.size, 0);
+  source.emit('log', row(5, 'running'));
+  assert.equal(f.render(owner).arrivals.get(5), 1000);
+  f.time(1100); source.emit('log', row(5, 'committed'));
+  assert.equal(f.render(owner).arrivals.get(5), 1000, 'progress does not restart arrival');
+  source.emit('log', row(3)); assert.equal(f.render(owner).arrivals.has(3), false);
+  f.time(1200); source.emit('log', row(5)); assert.equal(f.render(owner).arrivals.size, 0);
+  f.render(owner, false); f.render(owner, true); const fresh = f.sources.at(-1);
+  fresh.emit('snapshot', [row(6), row(5)]); assert.equal(f.render(owner).arrivals.size, 0);
+  fresh.emit('log', row(7, 'running')); assert.equal(f.render(owner).arrivals.get(7), 1200);
+  f.dispose(owner); assert.equal(f.render(owner, false).arrivals.size, 0);
+});
 
 test('incremental bursts commit once per RAF and authoritative snapshots cancel pending work', async () => {
   const f = await fixture(), instance = f.create(); f.render(instance); const source = f.sources[0];

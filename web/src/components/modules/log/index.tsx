@@ -12,7 +12,7 @@ export function Log({ active = true }: { active?: boolean }) {
     const t = useTranslations('log');
     const shared = useLogState();
     const standalone = useLogs(active && !shared);
-    const { logs, isLoading, error } = shared ?? standalone;
+    const { logs, isLoading, error, arrivals } = shared ?? standalone;
     const visibleLogs = shared?.filtered ?? logs;
     const { resolvedLocale } = useLocaleSelection();
     const copy = logActionCopy[resolvedLocale];
@@ -53,6 +53,7 @@ export function Log({ active = true }: { active?: boolean }) {
                     columns={{ default: 1 }}
                     estimateItemHeight={104}
                     overscan={8}
+                    getArrivalTime={(log) => arrivals?.get(log.id)}
                     getItemKey={(log) => `log-${log.id}`}
                     renderItem={(log) => <LogCard log={log} />}
                 />

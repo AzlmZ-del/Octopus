@@ -38539,10 +38539,12 @@ Try polyfilling it using "@formatjs/intl-pluralrules"
 		const [error, setError] = (0, import_react$210.useState)(null);
 		const retention = (0, import_react$210.useRef)(100);
 		const committedLogs = (0, import_react$210.useRef)([]);
+		const arrivals = (0, import_react$210.useRef)(/* @__PURE__ */ new Map());
 		const queryClient = useQueryClient();
 		(0, import_react$210.useEffect)(() => {
 			if (!enabled) return;
 			let alive = true;
+			arrivals.current.clear();
 			setIsLoading(true);
 			setError(null);
 			let source = null;
@@ -38550,6 +38552,8 @@ Try polyfilling it using "@formatjs/intl-pluralrules"
 			let retryTimer = null;
 			const hasRaf = typeof requestAnimationFrame === "function";
 			let rows = new Map(committedLogs.current.map((log) => [log.id, log]));
+			let receivedSnapshot = false;
+			let newestId = Math.max(0, ...rows.keys());
 			let refresh = null;
 			let statsDirty = false;
 			const cancelFrame = () => {
@@ -38564,6 +38568,8 @@ Try polyfilling it using "@formatjs/intl-pluralrules"
 				const next = [...rows.values()].sort((a, b) => b.id - a.id).slice(0, retention.current);
 				rows = new Map(next.map((log) => [log.id, log]));
 				committedLogs.current = next;
+				const now = Date.now();
+				for (const [id, at] of arrivals.current) if (!rows.has(id) || now - at >= 200) arrivals.current.delete(id);
 				setLogs(next);
 				setIsLoading(false);
 				setError(null);
@@ -38610,6 +38616,8 @@ Try polyfilling it using "@formatjs/intl-pluralrules"
 			};
 			const connect = () => {
 				if (!alive || source) return;
+				receivedSnapshot = false;
+				arrivals.current.clear();
 				const current = new EventSource(apiUrl("/api/v1/log/overview/stream"));
 				source = current;
 				const isCurrent = () => alive && source === current;
@@ -38636,6 +38644,9 @@ Try polyfilling it using "@formatjs/intl-pluralrules"
 					const unique = /* @__PURE__ */ new Map();
 					for (const log of snapshot) if (isLog(log)) unique.set(log.id, log);
 					rows = unique;
+					receivedSnapshot = true;
+					newestId = Math.max(0, ...unique.keys());
+					arrivals.current.clear();
 					cancelFrame();
 					flush();
 				});
@@ -38646,6 +38657,8 @@ Try polyfilling it using "@formatjs/intl-pluralrules"
 						setError(/* @__PURE__ */ new Error("Invalid log update"));
 						return;
 					}
+					if (receivedSnapshot && next.id > newestId) arrivals.current.set(next.id, Date.now());
+					newestId = Math.max(newestId, next.id);
 					refreshStats(next, rows.get(next.id));
 					rows.set(next.id, next);
 					schedule();
@@ -38666,6 +38679,7 @@ Try polyfilling it using "@formatjs/intl-pluralrules"
 			connect();
 			return () => {
 				alive = false;
+				arrivals.current.clear();
 				statsDirty = false;
 				cancelFrame();
 				if (retryTimer !== null) clearTimeout(retryTimer);
@@ -38676,7 +38690,8 @@ Try polyfilling it using "@formatjs/intl-pluralrules"
 		return {
 			logs,
 			isLoading,
-			error
+			error,
+			arrivals: arrivals.current
 		};
 	}
 	function useLogRequestBody(id, startedAt, enabled) {
@@ -39927,7 +39942,7 @@ Try polyfilling it using "@formatjs/intl-pluralrules"
 		if (width >= BREAKPOINTS.sm && columns.sm !== void 0) return columns.sm;
 		return columns.default ?? 1;
 	}
-	function VirtualizedGrid({ items, layout = "grid", columns, estimateItemHeight, gap = 16, overscan = 4, getItemKey, renderItem, footer = null, onReachEnd, reachEndEnabled = false, reachEndOffset = 1 }) {
+	function VirtualizedGrid({ items, layout = "grid", columns, estimateItemHeight, gap = 16, overscan = 4, getItemKey, renderItem, getArrivalTime, footer = null, onReachEnd, reachEndEnabled = false, reachEndOffset = 1 }) {
 		"use no memo";
 		const [containerWidth, setContainerWidth] = (0, import_react$208.useState)(() => typeof window === "undefined" ? 1024 : window.innerWidth);
 		const containerRef = (0, import_react$208.useRef)(null);
@@ -39979,6 +39994,63 @@ Try polyfilling it using "@formatjs/intl-pluralrules"
 			overscan
 		});
 		const virtualRows = rowVirtualizer.getVirtualItems();
+		const positions = (0, import_react$208.useRef)(/* @__PURE__ */ new Map());
+		const playedArrivals = (0, import_react$208.useRef)(/* @__PURE__ */ new Map());
+		const animations = (0, import_react$208.useRef)(/* @__PURE__ */ new Map());
+		const previousScroll = (0, import_react$208.useRef)(0);
+		(0, import_react$208.useLayoutEffect)(() => () => {
+			for (const animation of animations.current.values()) animation.cancel();
+			animations.current.clear();
+			positions.current.clear();
+			playedArrivals.current.clear();
+		}, []);
+		(0, import_react$208.useLayoutEffect)(() => {
+			if (!getArrivalTime || !containerRef.current) return;
+			const container = containerRef.current;
+			const now = Date.now();
+			const hasArrival = items.some((item) => {
+				const at = getArrivalTime(item);
+				return at !== void 0 && now - at < 200;
+			});
+			const reduced = container.ownerDocument.defaultView?.matchMedia("(prefers-reduced-motion: reduce)").matches;
+			const nextPositions = /* @__PURE__ */ new Map();
+			const rowNodes = new Map(Array.from(container.querySelectorAll("[data-virtual-row]"), (node) => [node.dataset.virtualRow, node.firstElementChild]));
+			for (const row of virtualRows) {
+				const key = String(row.key), item = items[row.index * columnCount];
+				nextPositions.set(key, row.start);
+				const node = rowNodes.get(key);
+				if (!node || !item) continue;
+				const at = getArrivalTime(item);
+				const entering = at !== void 0 && now - at < 200 && playedArrivals.current.get(key) !== at;
+				if (at !== void 0) playedArrivals.current.set(key, at);
+				const previous = positions.current.get(key);
+				const delta = previous === void 0 ? 0 : previous - row.start;
+				if (reduced || !hasArrival || container.scrollTop !== previousScroll.current || !entering && !delta) continue;
+				const running = animations.current.get(node);
+				const visual = running ? container.ownerDocument.defaultView.getComputedStyle(node) : null;
+				const transform = visual?.transform.match(/^matrix(?:3d)?\((.+)\)$/)?.[1].split(",").map(Number);
+				const offset = transform ? transform[transform.length === 16 ? 13 : 5] : 0;
+				const clipPath = visual?.clipPath && visual.clipPath !== "none" ? visual.clipPath : "inset(0 0 0 0 round 24px)";
+				running?.cancel();
+				const animation = node.animate(entering ? [{ clipPath: "inset(0 0 100% 0 round 24px)" }, { clipPath: "inset(0 0 0 0 round 24px)" }] : [{
+					clipPath,
+					transform: `translateY(${delta + offset}px)`
+				}, {
+					clipPath: "inset(0 0 0 0 round 24px)",
+					transform: "translateY(0)"
+				}], {
+					duration: 400,
+					easing: "ease"
+				});
+				animations.current.set(node, animation);
+				animation.finished.then(() => {
+					if (animations.current.get(node) === animation) animations.current.delete(node);
+				}, () => {});
+			}
+			for (const [key, at] of playedArrivals.current) if (now - at >= 200) playedArrivals.current.delete(key);
+			positions.current = nextPositions;
+			previousScroll.current = container.scrollTop;
+		});
 		(0, import_react$208.useEffect)(() => {
 			if (!onReachEnd || !reachEndEnabled || itemRowCount === 0) return;
 			if ((virtualRows.length > 0 ? virtualRows[virtualRows.length - 1].index : -1) < Math.max(0, itemRowCount - 1 - reachEndOffset)) {
@@ -40005,6 +40077,7 @@ Try polyfilling it using "@formatjs/intl-pluralrules"
 					style: { height: `${rowVirtualizer.getTotalSize()}px` },
 					children: virtualRows.map((virtualRow) => {
 						if (hasFooterRow && virtualRow.index === itemRowCount) return /* @__PURE__ */ (0, import_jsx_runtime$98.jsx)("div", {
+							"data-virtual-row": String(virtualRow.key),
 							"data-index": virtualRow.index,
 							ref: rowVirtualizer.measureElement,
 							className: "absolute left-0 top-0 w-full",
@@ -40016,6 +40089,7 @@ Try polyfilling it using "@formatjs/intl-pluralrules"
 						const rowItems = items.slice(rowStartIndex, rowEndIndex);
 						const rowPaddingBottom = virtualRow.index === itemRowCount - 1 && !hasFooterRow ? 0 : gap;
 						return /* @__PURE__ */ (0, import_jsx_runtime$98.jsx)("div", {
+							"data-virtual-row": String(virtualRow.key),
 							"data-index": virtualRow.index,
 							ref: rowVirtualizer.measureElement,
 							className: "absolute left-0 top-0 w-full",
@@ -57379,7 +57453,7 @@ get: (_target, key) => {
 		const t = v("log");
 		const shared = useLogState();
 		const standalone = useLogs(active && !shared);
-		const { logs, isLoading, error } = shared ?? standalone;
+		const { logs, isLoading, error, arrivals } = shared ?? standalone;
 		const visibleLogs = shared?.filtered ?? logs;
 		const { resolvedLocale } = useLocaleSelection();
 		const copy = logActionCopy[resolvedLocale];
@@ -57420,6 +57494,7 @@ get: (_target, key) => {
 						columns: { default: 1 },
 						estimateItemHeight: 104,
 						overscan: 8,
+						getArrivalTime: (log) => arrivals?.get(log.id),
 						getItemKey: (log) => `log-${log.id}`,
 						renderItem: (log) => /* @__PURE__ */ (0, import_jsx_runtime$62.jsx)(LogCard, { log })
 					})

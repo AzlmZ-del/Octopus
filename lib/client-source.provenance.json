@@ -2,15 +2,15 @@
   "entry": "web/src/dsh/release-entry.ts",
   "output": "lib/client-source.js",
   "buildType": "reconstructed-typescript-bundle",
-  "sha256": "ac73ceb7fc3e2d963e4800eac598be18684b0a39ac50116a51e3c2abb52723ed",
+  "sha256": "7d3a7acf5141ac0e269781e898b6222873b707a674ca5eb97c4c57e43f11f468",
   "sourceMap": {
     "path": "web/plugin-dist/client.js.map",
-    "sha256": "023e3e7fa4e3b27366a26087a8e80c870eaaaf8f0dbf8140d21cd9d1a4be9e5a"
+    "sha256": "ba39451a6c2d07952b1623bb617331c5bebaa5ccef1932b138be365b34b0f00b"
   },
   "lockfile": "web/pnpm-lock.yaml",
   "lockfileSha256": "d7bee1ff4ff9b24c121d056ce25260cbe43d31d168d8ebf22b09ab5f66728a93",
   "moduleManifest": "web/plugin-dist/source-inputs.json",
-  "moduleManifestSha256": "416eb54c65e871f67378f6c398b987e4a5b3a5835f0dc09ca9f6bd5e0d3eb3c4",
+  "moduleManifestSha256": "9414076163170a8546da591c5fb88576a0d3ce1fd66b1bdad5fc9a5983ae1356",
   "sources": [
     {
       "path": "lib/model-config-ui.js",
@@ -46,15 +46,15 @@
     },
     {
       "path": "web/plugin-dist/client.js",
-      "sha256": "ac73ceb7fc3e2d963e4800eac598be18684b0a39ac50116a51e3c2abb52723ed"
+      "sha256": "7d3a7acf5141ac0e269781e898b6222873b707a674ca5eb97c4c57e43f11f468"
     },
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "023e3e7fa4e3b27366a26087a8e80c870eaaaf8f0dbf8140d21cd9d1a4be9e5a"
+      "sha256": "ba39451a6c2d07952b1623bb617331c5bebaa5ccef1932b138be365b34b0f00b"
     },
     {
       "path": "web/plugin-dist/source-inputs.json",
-      "sha256": "416eb54c65e871f67378f6c398b987e4a5b3a5835f0dc09ca9f6bd5e0d3eb3c4"
+      "sha256": "9414076163170a8546da591c5fb88576a0d3ce1fd66b1bdad5fc9a5983ae1356"
     },
     {
       "path": "web/pnpm-lock.yaml",
@@ -98,7 +98,7 @@
     },
     {
       "path": "web/src/api/log.ts",
-      "sha256": "cd62727deb78dcdb0f1c07dd6810f8511fb8dc5a3a482dda85ba735ca04077df"
+      "sha256": "e61b33f95369a9dce984aa95e1ae47a34f8eeb32304e23f748c0a72d3b8bf782"
     },
     {
       "path": "web/src/api/model.ts",
@@ -162,7 +162,7 @@
     },
     {
       "path": "web/src/components/common/VirtualizedGrid.tsx",
-      "sha256": "9d69664f0e504250bcafdb7ed9c7a3602fc9df59d89a113f46b117d0b2079a21"
+      "sha256": "376ec80fb80b00dde0a7c6652bd7410c4b29e7a09f40e151a4c536b0ab188840"
     },
     {
       "path": "web/src/components/floating-modal.tsx",
@@ -302,7 +302,7 @@
     },
     {
       "path": "web/src/components/modules/log/index.tsx",
-      "sha256": "4307be8dbc20cb15fa4537046d1460b7ce960cd0ed5d82550d47d120d95da707"
+      "sha256": "43ae6b157b2d7336aae2a9f6fb11d9eacae3289e67356ecee79a888414dbdb0e"
     },
     {
       "path": "web/src/components/modules/log/state.tsx",
@@ -1353,7 +1353,7 @@
   "artifacts": [
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "023e3e7fa4e3b27366a26087a8e80c870eaaaf8f0dbf8140d21cd9d1a4be9e5a"
+      "sha256": "ba39451a6c2d07952b1623bb617331c5bebaa5ccef1932b138be365b34b0f00b"
     }
   ],
   "styles": [
