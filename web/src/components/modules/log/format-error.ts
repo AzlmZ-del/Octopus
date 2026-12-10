@@ -186,6 +186,13 @@ export function formatOctopusError(rawError: unknown, locale: OctopusErrorLocale
             raw,
         };
     }
+    if (lower === 'upstream service temporarily unavailable') {
+        return {
+            title: pick('上游服务暂不可用', '上游服務暫不可用'),
+            detail: pick('上游返回临时不可用错误。可稍后重试或切换渠道。', '上游回傳暫時無法使用的錯誤。可稍後重試或切換管道。'),
+            raw,
+        };
+    }
     if (lower === 'upstream stream failed') {
         return { title: pick('上游流式输出意外中断', '上游串流輸出意外中斷'), detail: '', raw };
     }

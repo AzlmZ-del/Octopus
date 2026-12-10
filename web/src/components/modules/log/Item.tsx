@@ -114,7 +114,7 @@ function LogMetrics({ log, now, brandColor, variant }: { log: RelayLogOverview; 
 function ErrorDetails({ raw, fallbackText }: { raw: string; fallbackText: string }) {
     const { resolvedLocale } = useLocaleSelection();
     const formatted = useMemo(() => formatOctopusError(raw, resolvedLocale), [raw, resolvedLocale]);
-    const rawLabel = resolvedLocale === 'zh_hant' ? '檢視原始報錯' : '查看原始报错';
+    const rawLabel = resolvedLocale === 'en' ? 'View original error' : resolvedLocale === 'zh_hant' ? '檢視原始報錯' : '查看原始报错';
 
     if (!formatted.title) {
         return (
@@ -454,6 +454,7 @@ function LogDetail({ log, now }: { log: RelayLogOverview; now: number }) {
 // LogCardBody 渲染日志概览卡片, 并在弹窗打开时挂载详情面板。
 function LogCardBody({ log }: { log: RelayLogOverview }) {
     const t = useTranslations('log.card');
+    const { resolvedLocale } = useLocaleSelection();
     const { isOpen } = useMorphingDialog();
     const [now, setNow] = useState(() => Date.now());
     const [displayError, setDisplayError] = useState(log.error ?? ''); // 保留重试期间最近一次错误, 直到响应真正开始。
@@ -462,6 +463,7 @@ function LogCardBody({ log }: { log: RelayLogOverview }) {
     const requestRunning = log.status === 'running' || log.status === 'committed';
     const errorText = log.error ?? '';
     const visibleError = log.status === 'committed' || log.status === 'success' ? '' : displayError;
+    const formattedError = formatOctopusError(visibleError, resolvedLocale);
     // retryErrors 与详情面板取自同一份服务端历史, 所以卡片上的入口数与详情内容永远一致。
     const retryErrors = getRetryErrors(log);
 
@@ -523,8 +525,8 @@ function LogCardBody({ log }: { log: RelayLogOverview }) {
                             <LogMetrics log={log} now={now} brandColor={brandColor} variant="card" />
                         </div>
                         {visibleError && (
-                            <div className="p-2.5 rounded-xl bg-destructive/10 border border-destructive/20 overflow-hidden">
-                                <p className="text-xs text-destructive line-clamp-1 whitespace-pre-line">{log.status === 'running' ? `${t('retryIndex', { index: log.round })}: ` : ''}{visibleError}</p>
+                            <div className="octo-err-box octo-err-box-compact">
+                                <p className="octo-err-title line-clamp-2">{log.status === 'running' ? `${t('retryIndex', { index: log.round })}: ` : ''}{formattedError.title}</p>
                             </div>
                         )}
                         {log.status !== 'running' && retryErrors.length > 0 && (

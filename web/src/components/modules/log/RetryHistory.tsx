@@ -2,12 +2,16 @@ import { Loader2 } from 'lucide-react';
 import { useTranslations } from 'use-intl';
 import { type RelayRetryError } from '@/api/log';
 import { CopyIconButton } from '@/components/common/CopyButton';
+import { useLocaleSelection } from '@/provider/locale';
+import { formatOctopusError } from './format-error';
 
 // RetryHistory 展示本次请求的全部失败轮次, 数据来自服务端持久化的历史,
 // 因此重开详情、进入下一轮或新一轮清空 error 都不会丢失。
 // 传入的 errors 已按轮次倒序, 最新的失败排在最前。
 export function RetryHistory({ errors, active }: { errors: RelayRetryError[]; active: boolean }) {
     const t = useTranslations('log.card');
+    const { resolvedLocale } = useLocaleSelection();
+    const rawLabel = resolvedLocale === 'en' ? 'View original error' : resolvedLocale === 'zh_hant' ? '檢視原始報錯' : '查看原始报错';
     if (!errors.length) return null;
 
     return (
@@ -16,8 +20,9 @@ export function RetryHistory({ errors, active }: { errors: RelayRetryError[]; ac
                 {t('retryHistory', { count: errors.length })}
             </summary>
             <div className="divide-y divide-border">
-                {errors.map((entry) => (
-                    <div key={entry.round} className="flex flex-col gap-1.5 px-4 py-2.5">
+                {errors.map((entry) => {
+                    const formatted = formatOctopusError(entry.error, resolvedLocale);
+                    return <div key={entry.round} className="flex flex-col gap-1.5 px-4 py-2.5">
                         <div className="flex flex-wrap items-center gap-2 text-muted-foreground">
                             <span className="shrink-0 tabular-nums">{t('retryIndex', { index: entry.round })}</span>
                             <span className="font-semibold text-foreground">{entry.target_channel_key || '-'}</span>
@@ -29,11 +34,17 @@ export function RetryHistory({ errors, active }: { errors: RelayRetryError[]; ac
                                 checkIconClassName="size-3.5"
                             />
                         </div>
-                        <div className="leading-relaxed text-muted-foreground whitespace-pre-wrap wrap-break-word">
-                            {entry.error}
+                        <div className="leading-relaxed text-foreground/90 whitespace-pre-wrap wrap-break-word">
+                            {formatted.title}
                         </div>
-                    </div>
-                ))}
+                        {formatted.raw && formatted.raw !== formatted.title && (
+                            <details className="octo-err-raw-details">
+                                <summary className="octo-err-raw-summary">{rawLabel}</summary>
+                                <pre className="octo-err-raw-pre">{formatted.raw}</pre>
+                            </details>
+                        )}
+                    </div>;
+                })}
             </div>
         </details>
     );
@@ -42,6 +53,8 @@ export function RetryHistory({ errors, active }: { errors: RelayRetryError[]; ac
 // RetryHistoryPending 渲染正在进行中的轮次, 用于让详情面板在等待上游时仍然有内容可看。
 export function RetryHistoryPending({ round, channelKey, startedAt, sending, error }: { round: number; channelKey: string; startedAt: string; sending: boolean; error: string }) {
     const t = useTranslations('log.card');
+    const { resolvedLocale } = useLocaleSelection();
+    const formatted = formatOctopusError(error, resolvedLocale);
     return (
         <div className="flex flex-col gap-1.5 px-3 py-2.5 text-xs">
             <div className="flex items-center gap-2">
@@ -51,7 +64,12 @@ export function RetryHistoryPending({ round, channelKey, startedAt, sending, err
                 <Loader2 className="ml-auto size-3.5 animate-spin text-muted-foreground" />
             </div>
             {error ? (
-                <div className="text-[11px] leading-relaxed text-destructive/90 whitespace-pre-wrap wrap-break-word">{error}</div>
+                <div className="flex flex-col gap-1">
+                    <div className="text-[11px] leading-relaxed text-destructive/90 whitespace-pre-wrap wrap-break-word">{formatted.title}</div>
+                    {formatted.raw && formatted.raw !== formatted.title && (
+                        <div className="text-[11px] leading-relaxed text-muted-foreground/80 font-mono break-all">{formatted.raw}</div>
+                    )}
+                </div>
             ) : (
                 <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
                     <Loader2 className="size-3.5 animate-spin" />
