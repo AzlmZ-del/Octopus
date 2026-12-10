@@ -58199,7 +58199,6 @@ get: (_target, key) => {
 				if (!field?.isConnected) return;
 				const surface = field.closest("[data-octopus-candidate]");
 				if (!surface || surface.hidden || surface.inert) return;
-				if (!event.composedPath().includes(surface)) return;
 				if (Array.from(surface.querySelectorAll("dialog[open], [role=\"dialog\"]:not([data-state=\"closed\"]):not([data-slot=\"popover-content\"]), [role=\"alertdialog\"], [role=\"listbox\"]")).some((node) => !node.closest("[data-octo-dialog-state=\"closed\"], [data-state=\"closed\"]"))) return;
 				event.preventDefault();
 				event.stopPropagation();
@@ -107015,7 +107014,7 @@ ${colorConfig.map(([key, itemConfig]) => {
 			};
 			const keydown = (event) => {
 				if (event.defaultPrevented || event.isComposing || event.altKey || event.shiftKey || event.ctrlKey === event.metaKey || event.key.toLowerCase() !== "f") return;
-				if (surface.hidden || surface.inert || !event.composedPath().includes(surface)) return;
+				if (surface.hidden || surface.inert) return;
 				if (surface.querySelector("dialog[open], [role=\"dialog\"]:not([data-state=\"closed\"]):not([data-slot=\"popover-content\"])")) return;
 				event.preventDefault();
 				event.stopPropagation();
