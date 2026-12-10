@@ -160,7 +160,8 @@
         },
         "statsSaveInterval": {
             "label": "統計保存週期（分鐘）",
-            "placeholder": "請輸入週期（分鐘）"
+            "placeholder": "預設10，支援1-1440",
+            "invalid": "請輸入 1–1440 之間的整數"
         },
         "corsAllowOrigins": {
             "label": "CORS 跨網域白名單",
@@ -304,6 +305,20 @@
         },
         "log": {
             "title": "日誌設定",
+            "retention": {
+                "label": "保留日誌條數",
+                "hint": "預設100，最大10000",
+                "invalid": "請輸入 1–10000 之間的整數",
+                "saveFailed": "儲存失敗，請重試"
+            },
+            "failureArchive": {
+                "title": "失敗歸檔",
+                "label": "失敗歸檔保留天數",
+                "hint": "預設7，範圍1–365",
+                "invalid": "請輸入 1–365 之間的整數",
+                "saveFailed": "儲存失敗，請重試",
+                "description": "僅儲存最終失敗；按 UTC 日期保留，當天計入保留天數，過期自動刪除。縮短保留天數並儲存後會立即刪除過期檔案，無法復原；清空歷史日誌不影響失敗歸檔。"
+            },
             "clear": {
                 "label": "清空歷史日誌",
                 "button": "清空",
@@ -311,7 +326,8 @@
             },
             "clearSuccess": "日誌已清空",
             "clearFailed": "清空失敗"
-        }
+        },
+        "sourceCode": "程式碼來源"
     },
     "group": {
         "toast": {
@@ -498,7 +514,15 @@
             "toast": {
                 "enabled": "供應源已啟用",
                 "disabled": "供應源已停用"
-            }
+            },
+            "modelsCount": "（{count}個模型）",
+            "localSpending": "本地開銷",
+            "accountBalance": "帳戶餘額",
+            "todayRequestCount": "今日請求次數",
+            "todaySuccessRequests": "今日成功請求",
+            "todayFailedRequests": "今日失敗請求",
+            "todayLocalSpending": "今日本地開銷",
+            "singleSpending": "單次消耗"
         },
         "stats": {
             "totalRequests": "總請求",

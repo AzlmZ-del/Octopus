@@ -2,7 +2,7 @@ import { useState } from "react"
 import { useTranslations } from 'use-intl'
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
+import { Field, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { useLogin } from "@/api/user"
 import { useAPIKeyLogin } from "@/api/apikey"
@@ -138,7 +138,7 @@ export function LoginForm() {
               </TabsContent>
             </div>
 
-            {error && <FieldDescription className="text-destructive">{error}</FieldDescription>}
+            {error && <div className="octo-err-box"><div className="octo-err-title">{error}</div></div>}
 
             <Button type="submit" disabled={isPending} className="w-full">
               {isPending ? t('button.loading') : t('button.submit')}

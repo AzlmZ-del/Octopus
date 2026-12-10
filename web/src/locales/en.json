@@ -160,7 +160,8 @@
         },
         "statsSaveInterval": {
             "label": "Stats Save Interval",
-            "placeholder": "Enter interval in minutes"
+            "placeholder": "Default 10, 1-1440",
+            "invalid": "Enter an integer between 1 and 1440"
         },
         "corsAllowOrigins": {
             "label": "CORS Allowed Origins",
@@ -304,6 +305,20 @@
         },
         "log": {
             "title": "Log Settings",
+            "retention": {
+                "label": "Log retention count",
+                "hint": "Default 100, max 10000",
+                "invalid": "Enter an integer between 1 and 10000",
+                "saveFailed": "Save failed; retry"
+            },
+            "failureArchive": {
+                "title": "Failure Archive",
+                "label": "Failure archive retention days",
+                "hint": "Default 7, range 1-365",
+                "invalid": "Enter an integer between 1 and 365",
+                "saveFailed": "Save failed; retry",
+                "description": "Only final failures are stored, by UTC date; today counts toward retention and expired files are deleted automatically. Shortening the retention and saving deletes expired files immediately and cannot be undone; clearing history logs does not affect the failure archive."
+            },
             "clear": {
                 "label": "Clear History Logs",
                 "button": "Clear",
@@ -311,7 +326,8 @@
             },
             "clearSuccess": "Logs cleared",
             "clearFailed": "Failed to clear logs"
-        }
+        },
+        "sourceCode": "Source code"
     },
     "group": {
         "toast": {
@@ -498,7 +514,15 @@
             "toast": {
                 "enabled": "Channel enabled",
                 "disabled": "Channel disabled"
-            }
+            },
+            "modelsCount": "({count} models)",
+            "localSpending": "Local spending",
+            "accountBalance": "Account balance",
+            "todayRequestCount": "Requests today",
+            "todaySuccessRequests": "Successful requests today",
+            "todayFailedRequests": "Failed requests today",
+            "todayLocalSpending": "Local spending today",
+            "singleSpending": "Single spending"
         },
         "stats": {
             "totalRequests": "Total Requests",
