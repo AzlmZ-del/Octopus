@@ -74,6 +74,32 @@ test('first open owns shadow CSS and candidate root; close/reopen and host chang
     f.cleanup(); f.flush(); assert.equal(root.unmounts, 1); assert.equal(f.disconnects, 1); assert.equal(f.owner.body.children.length, 0); assert.deepEqual(f.publications, ['nested-dispose']);
 });
 
+test('retained floating host stays outside document flow with no layout or hit-test area', async () => {
+    const f = await fixture();
+    const append = f.owner.body.appendChild;
+    f.owner.body.appendChild = function (host) {
+        assert.equal(host.style.position, 'fixed', 'leave document flow before insertion');
+        assert.equal(host.style.inset, '0');
+        assert.equal(host.style.width, '0');
+        assert.equal(host.style.height, '0');
+        assert.equal(host.style.overflow, 'visible');
+        append.call(this, host);
+    };
+    click(f.render()); f.render();
+    const host = f.owner.body.children[0], root = f.roots[0];
+    root.trees.at(-1).props.onClose();
+    const closed = f.render();
+    assert.equal(root.trees.at(-1).props.open, false);
+    assert.equal(host.style.position, 'fixed');
+    assert.equal(host.style.width, '0');
+    assert.equal(host.style.height, '0');
+    click(closed); f.render();
+    assert.equal(f.owner.body.children[0], host);
+    assert.equal(root.trees.at(-1).props.open, true);
+    f.cleanup(); f.flush();
+    assert.equal(f.owner.body.children.length, 0);
+});
+
 test('StrictMode replay cancels final release, closes then restores current open state', async () => {
     const f = await fixture(); click(f.render()); f.render(); const root = f.roots[0];
     f.replay(); f.flush(); assert.equal(root.unmounts, 0); assert.equal(f.disconnects, 0); assert.equal(f.subscriptions, 1);

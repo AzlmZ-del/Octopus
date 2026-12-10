@@ -103,6 +103,7 @@ export function createHostLauncher(ctx: HostStateContext, hostReact: HostReact, 
                 const owner = triggerRef.current!.ownerDocument;
                 const host = owner.createElement('div');
                 host.setAttribute('data-octopus-launcher-host', '');
+                Object.assign(host.style, { position: 'fixed', inset: '0', width: '0', height: '0', overflow: 'visible' });
                 let root: Root | undefined;
                 try {
                     owner.body.appendChild(host);

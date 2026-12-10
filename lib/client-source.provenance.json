@@ -2,15 +2,15 @@
   "entry": "web/src/dsh/release-entry.ts",
   "output": "lib/client-source.js",
   "buildType": "reconstructed-typescript-bundle",
-  "sha256": "9ab5aaab79b8bf6a91cba932649ea205d810ed61d72b5e3c49ed585c742b72d3",
+  "sha256": "52e1380411ecd3ef99dc3ca83a9a3a0ff89d2fdd59540cb7237b8f18ae48dbbe",
   "sourceMap": {
     "path": "web/plugin-dist/client.js.map",
-    "sha256": "2c5c3008b28b79ba9af95eb5063354557ca06b9835cc3269711a9fdc94fb8723"
+    "sha256": "387f70f5364724c1c94e908590feb66231193a590b2a95c802b6e10b90a90f7d"
   },
   "lockfile": "web/pnpm-lock.yaml",
   "lockfileSha256": "d7bee1ff4ff9b24c121d056ce25260cbe43d31d168d8ebf22b09ab5f66728a93",
   "moduleManifest": "web/plugin-dist/source-inputs.json",
-  "moduleManifestSha256": "2fb9142785a7a1805df1413c11549228067fd7b18f921eb746ca45889355560b",
+  "moduleManifestSha256": "7c279d90f480c53117342cda93732957a5f75f0eef7fe00445fe1c7e592035b2",
   "sources": [
     {
       "path": "lib/model-config-ui.js",
@@ -46,15 +46,15 @@
     },
     {
       "path": "web/plugin-dist/client.js",
-      "sha256": "9ab5aaab79b8bf6a91cba932649ea205d810ed61d72b5e3c49ed585c742b72d3"
+      "sha256": "52e1380411ecd3ef99dc3ca83a9a3a0ff89d2fdd59540cb7237b8f18ae48dbbe"
     },
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "2c5c3008b28b79ba9af95eb5063354557ca06b9835cc3269711a9fdc94fb8723"
+      "sha256": "387f70f5364724c1c94e908590feb66231193a590b2a95c802b6e10b90a90f7d"
     },
     {
       "path": "web/plugin-dist/source-inputs.json",
-      "sha256": "2fb9142785a7a1805df1413c11549228067fd7b18f921eb746ca45889355560b"
+      "sha256": "7c279d90f480c53117342cda93732957a5f75f0eef7fe00445fe1c7e592035b2"
     },
     {
       "path": "web/pnpm-lock.yaml",
@@ -490,7 +490,7 @@
     },
     {
       "path": "web/src/dsh/launcher.ts",
-      "sha256": "f51c704bceec95c15adb89f46b7a26f87947c702239b2d59ca9b2353d1614bc2"
+      "sha256": "e421e30ffa9aa8ce44ef6db50e77f8f0dbe0cc767b1184c3c15a9fb04d128895"
     },
     {
       "path": "web/src/dsh/panel.ts",
@@ -1349,7 +1349,7 @@
   "artifacts": [
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "2c5c3008b28b79ba9af95eb5063354557ca06b9835cc3269711a9fdc94fb8723"
+      "sha256": "387f70f5364724c1c94e908590feb66231193a590b2a95c802b6e10b90a90f7d"
     }
   ],
   "styles": [
