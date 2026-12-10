@@ -137,7 +137,7 @@ export function useLogs(enabled = true) {
                 while (alive && statsDirty) {
                     statsDirty = false;
                     await Promise.allSettled([
-                        Promise.resolve().then(() => alive ? queryClient.invalidateQueries({ queryKey: ['channels', 'stats'], exact: true }, { cancelRefetch: true, throwOnError: true }) : undefined),
+                        Promise.resolve().then(() => alive ? queryClient.invalidateQueries({ queryKey: ['channels', 'stats'], exact: false }, { cancelRefetch: true, throwOnError: true }) : undefined),
                         Promise.resolve().then(() => alive ? queryClient.invalidateQueries({ queryKey: ['channels', 'balance-cache'], exact: true }, { cancelRefetch: true, throwOnError: true }) : undefined),
                     ]);
                 }

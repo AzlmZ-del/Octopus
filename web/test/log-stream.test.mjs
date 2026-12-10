@@ -90,14 +90,14 @@ test('CONNECTING errors use native retry; CLOSED retries once after 1500ms and o
   f.dispose(instance);
 });
 
-test('terminal events batch exact stats/balance invalidations only on their owning QueryClient', async () => {
+test('terminal events refresh cumulative and daily stats plus exact balances only on their owning QueryClient', async () => {
   const f = await fixture(), a = f.create(), b = f.create(); f.render(a); f.render(b); const source = f.sources[0];
   source.emit('snapshot', [row(1, 'running')]);
   source.emit('log', row(1, 'committed')); await settle(); assert.equal(f.invalidations.length, 0);
   source.emit('log', row(1, 'success')); source.emit('log', row(2, 'failed')); source.emit('log', row(3, 'canceled'));
   await settle(); assert.equal(f.invalidations.length, 2);
   assert.deepEqual(f.invalidations.map(call => Array.from(call.filters.queryKey)), [['channels', 'stats'], ['channels', 'balance-cache']]);
-  for (const call of f.invalidations) { assert.equal(call.owner, a); assert.equal(call.filters.exact, true); assert.equal(call.options.cancelRefetch, true); assert.equal(call.options.throwOnError, true); }
+  for (const call of f.invalidations) { assert.equal(call.owner, a); assert.equal(call.filters.exact, call.filters.queryKey[1] === 'balance-cache'); assert.equal(call.options.cancelRefetch, true); assert.equal(call.options.throwOnError, true); }
   source.emit('log', row(1, 'success')); source.emit('log', row(2, 'failed')); await settle(); assert.equal(f.invalidations.length, 2);
   f.dispose(a); f.dispose(b);
 });

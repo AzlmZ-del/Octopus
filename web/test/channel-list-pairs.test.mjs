@@ -23,7 +23,7 @@ const metrics = value => ({ request_count: metric(value), request_success: metri
 const row = (id, name, value, enabled = true) => ({ channel_id: id, channel_name: name, enabled, models: [], formatted: metrics(value) });
 
 async function fixture() {
-  let rows, balances, active, cursor;
+  let rows, dailyRows, balances, active, cursor;
   let balanceCalls = 0;
   const state = { searchTerms: {}, layouts: {}, sortOrders: {}, channelFilter: 'all' };
   state.setSort = (page, value) => { state.sortOrders[page] = value; };
@@ -44,7 +44,7 @@ async function fixture() {
     'react/jsx-runtime': { jsx, jsxs: jsx },
     'lucide-react': icons,
     'use-intl': { useTranslations: () => key => key },
-    '@/api/channel': { useChannelStats: () => ({ data: rows }), useChannelBalanceCache: () => { balanceCalls++; return { data: balances }; }, channelDisplayStats: helper.namespace.channelDisplayStats, useEnableChannel: () => ({ mutate() {}, isPending: false }) },
+    '@/api/channel': { useChannelStats: () => ({ data: rows }), useChannelStatsByPeriod: days => { assert.equal(days, 1); return { data: dailyRows }; }, useChannelBalanceCache: () => { balanceCalls++; return { data: balances }; }, channelDisplayStats: helper.namespace.channelDisplayStats, useEnableChannel: () => ({ mutate() {}, isPending: false }) },
     '@/components/common/PageActions': { PageActions: 'PageActions', usePageActionsStore: selector => selector(state) },
     '@/components/ui/morphing-dialog': ui,
     './Form': { ChannelForm: 'ChannelForm' },
@@ -65,12 +65,39 @@ async function fixture() {
   const page = new SourceTextModule(compile('../src/components/modules/channel/index.tsx'), { context });
   await page.link(linker); await page.evaluate();
   const pageSlots = [], cardSlots = [];
-  return { state, setRows(value) { rows = value; }, setBalances(value) { balances = value; }, get balanceCalls() { return balanceCalls; },
+  return { state, setRows(value) { rows = value; }, setDailyRows(value) { dailyRows = value; }, setBalances(value) { balances = value; }, get balanceCalls() { return balanceCalls; },
     page() { active = pageSlots; cursor = 0; return page.namespace.Channel(); },
     actions() { active = []; cursor = 0; return page.namespace.ChannelActions(); },
-    card(channel, fresh = false) { active = fresh ? [] : cardSlots; cursor = 0; return card.namespace.Card({ channel }); },
+    card(channel, fresh = false, props = {}) { active = fresh ? [] : cardSlots; cursor = 0; return card.namespace.Card({ channel, ...props }); },
   };
 }
+test('channel cards bind daily counters and local cost independently from upstream balance usage', async () => {
+  const f = await fixture();
+  const daily = row(1, 'Alpha', 12);
+  daily.formatted.request_success = metric(10);
+  daily.formatted.request_failed = metric(2);
+  daily.formatted.total_cost = metric(1.256);
+  f.setRows([row(1, 'Alpha', 100)]); f.setDailyRows([row(2, 'Other', 99), daily]); f.setBalances({});
+  const page = f.page(), props = page.props.renderItem(page.props.items[0]).props;
+  const hints = tree => {
+    if (!tree || typeof tree !== 'object') return [];
+    if (Array.isArray(tree)) return Array.from(tree).flatMap(hints);
+    return [...(tree.props?.label && tree.props?.text ? [[tree.props.label, tree.props.text]] : []), ...hints(tree.props?.children)];
+  };
+  for (const layout of ['grid', 'list']) {
+    f.state.layouts.channel = layout;
+    const tree = f.card(props.channel, true, { ...props, balance: { balance: '88.125', today_usage: '9.99' } });
+    assert.deepEqual(hints(tree), [
+      ['todayRequestCount', '+12'], ['todaySuccessRequests', '+10'], ['todayFailedRequests', '+2'], ['todayLocalSpending', '-1.26'],
+    ]);
+    assert.ok(text(tree).includes('88.13'));
+  }
+  for (const dailyStats of [undefined, row(1, 'Alpha', 0).formatted]) {
+    if (dailyStats) { dailyStats.request_success = metric(0); dailyStats.request_failed = metric(0); }
+    assert.deepEqual(hints(f.card(props.channel, true, { dailyStats, balance: { today_usage: '9.99' } })), []);
+  }
+});
+
 test('toolbar accepts all six saved values and rejects unknown sort changes', async () => {
   const f = await fixture();
   assert.deepEqual(Array.from(f.actions().props.sortOptions, option => option.value), sortValues);

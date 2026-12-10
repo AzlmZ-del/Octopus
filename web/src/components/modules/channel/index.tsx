@@ -1,7 +1,7 @@
 import { useMemo, useRef } from 'react';
 import { ArrowUpAZ } from 'lucide-react';
 import { useTranslations } from 'use-intl';
-import { useChannelStats, useChannelBalanceCache, channelDisplayStats, type ChannelStatsFormatted } from '@/api/channel';
+import { useChannelStats, useChannelStatsByPeriod, useChannelBalanceCache, channelDisplayStats, type ChannelStatsFormatted } from '@/api/channel';
 import { PageActions, usePageActionsStore } from '@/components/common/PageActions';
 import { MorphingDialogDescription } from '@/components/ui/morphing-dialog';
 import { Card } from './Card';
@@ -73,6 +73,8 @@ export function ChannelActions() {
 // Channel 渲染渠道列表正文。
 export function Channel() {
     const { data: statsData } = useChannelStats();
+    const { data: dailyStats } = useChannelStatsByPeriod(1);
+    const dailyById = new Map(dailyStats?.map(channel => [channel.channel_id, channel.formatted]));
     const { data: balances } = useChannelBalanceCache();
     const baselines = useRef(new Map<number, ChannelStatsFormatted>());
     const currentIds = new Set((statsData ?? []).map(channel => channel.channel_id));
@@ -110,7 +112,7 @@ export function Channel() {
             estimateItemHeight={232}
             getItemKey={(channel) => `channel-${channel.channel_id}`}
             renderItem={(channel) => (
-                <Card channel={channel} balance={balances?.[channel.channel_id]} />
+                <Card channel={channel} dailyStats={dailyById.get(channel.channel_id)} balance={balances?.[channel.channel_id]} />
             )}
         />
     );

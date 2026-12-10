@@ -22,14 +22,17 @@ const amountText = (value: unknown) => {
     return Number.isFinite(amount) ? amount.toFixed(2) : '—';
 };
 
-// 今日增量与单次消耗都用同一个小号红字提示, 与参考版一致。
 function SpendHint({ text, label }: { text: string; label: string }) {
     if (!text) return null;
     return <span aria-label={label} className="mr-2 text-[10px] font-bold tabular-nums text-destructive">{text}</span>;
 }
 
 // Card 展示单个渠道的概览; 名称, 启停与统计都在同一条统计查询里, 整份配置只在点开编辑时另取。
-export function Card({ channel, balance }: { channel: ChannelStatsFormatted & { displayStats?: ChannelStatsFormatted['formatted'] }; balance?: ChannelBalanceState }) {
+export function Card({ channel, balance, dailyStats }: {
+    channel: ChannelStatsFormatted & { displayStats?: ChannelStatsFormatted['formatted'] };
+    balance?: ChannelBalanceState;
+    dailyStats?: ChannelStatsFormatted['formatted'];
+}) {
     const t = useTranslations('channel.card');
     // 布局是渠道页共享的视图选项, 直接取用而不由列表层层传入。
     const layout = usePageActionsStore((state) => state.layouts.channel || 'grid');
@@ -38,9 +41,11 @@ export function Card({ channel, balance }: { channel: ChannelStatsFormatted & { 
     const [openInEditing, setOpenInEditing] = useState(false);
     const metrics = channel.displayStats ?? channel.formatted;
 
-    // 今日消耗: 余额侧给出的当日用量, 只在大于 0 时显示。
-    const todayUsage = Number(balance?.today_usage);
-    const todaySpend = Number.isFinite(todayUsage) && Number(todayUsage.toFixed(2)) > 0 ? `-${todayUsage.toFixed(2)}` : '';
+    const todayCounts = [dailyStats?.request_count.raw, dailyStats?.request_success.raw, dailyStats?.request_failed.raw]
+        .map(count => count !== undefined && Number.isSafeInteger(count) && count > 0 ? `+${count}` : '');
+    const todayCost = dailyStats?.total_cost.raw;
+    const todaySpend = todayCost !== undefined && Number.isFinite(todayCost) && Number(todayCost.toFixed(2)) > 0
+        ? `-${todayCost.toFixed(2)}` : '';
     // 单次消耗: 余额侧在最近一次消费后 5 秒内提供。
     const singleUsage = Number(balance?.single_usage);
     const singleSpend = Number.isFinite(singleUsage) && singleUsage > 0 && Date.now() - Number(balance?.usage_at) < 5000
@@ -49,9 +54,9 @@ export function Card({ channel, balance }: { channel: ChannelStatsFormatted & { 
 
     // 磁贴顺序与参考版一致: 请求次数, 成功, 失败, 本地开销, 账户余额。
     const tiles: { icon: React.ReactNode; label: string; value: string; unit?: string; hint?: string; hintLabel?: string }[] = [
-        { icon: <MessageSquare className="size-4 shrink-0 text-primary" />, label: t('requestCount'), value: metrics.request_count.formatted.value, unit: metrics.request_count.formatted.unit, hint: todaySpend, hintLabel: t('todayRequestCount') },
-        { icon: <CheckCircle2 className="size-4 shrink-0 text-emerald-500" />, label: t('successRequests'), value: metrics.request_success.formatted.value, hint: todaySpend, hintLabel: t('todaySuccessRequests') },
-        { icon: <XCircle className="size-4 shrink-0 text-destructive" />, label: t('failedRequests'), value: metrics.request_failed.formatted.value, hint: todaySpend, hintLabel: t('todayFailedRequests') },
+        { icon: <MessageSquare className="size-4 shrink-0 text-primary" />, label: t('requestCount'), value: metrics.request_count.formatted.value, unit: metrics.request_count.formatted.unit, hint: todayCounts[0], hintLabel: t('todayRequestCount') },
+        { icon: <CheckCircle2 className="size-4 shrink-0 text-emerald-500" />, label: t('successRequests'), value: metrics.request_success.formatted.value, hint: todayCounts[1], hintLabel: t('todaySuccessRequests') },
+        { icon: <XCircle className="size-4 shrink-0 text-destructive" />, label: t('failedRequests'), value: metrics.request_failed.formatted.value, hint: todayCounts[2], hintLabel: t('todayFailedRequests') },
         { icon: <DollarSign className="size-4 shrink-0 text-primary" />, label: t('localSpending'), value: amountText(metrics.total_cost.raw), hint: todaySpend, hintLabel: t('todayLocalSpending') },
         { icon: <DollarSign className="size-4 shrink-0 text-primary" />, label: t('accountBalance'), value: amountText(balance?.balance), hint: singleSpend, hintLabel: t('singleSpending') },
     ];

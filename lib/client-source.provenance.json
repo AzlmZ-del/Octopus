@@ -2,15 +2,15 @@
   "entry": "web/src/dsh/release-entry.ts",
   "output": "lib/client-source.js",
   "buildType": "reconstructed-typescript-bundle",
-  "sha256": "9edf1e23a0b90287503b78e75cd9d49691cca12a47f4e258de8201a950c5e88e",
+  "sha256": "9ab5aaab79b8bf6a91cba932649ea205d810ed61d72b5e3c49ed585c742b72d3",
   "sourceMap": {
     "path": "web/plugin-dist/client.js.map",
-    "sha256": "4416ccde73847c7a8daabb871f9e8c934318002486bf7689e9a48b961540b41f"
+    "sha256": "2c5c3008b28b79ba9af95eb5063354557ca06b9835cc3269711a9fdc94fb8723"
   },
   "lockfile": "web/pnpm-lock.yaml",
   "lockfileSha256": "d7bee1ff4ff9b24c121d056ce25260cbe43d31d168d8ebf22b09ab5f66728a93",
   "moduleManifest": "web/plugin-dist/source-inputs.json",
-  "moduleManifestSha256": "cd942d043591e8850b9990d46ef598b05b78b695b3db2e21f4b6cd0b8fcf180b",
+  "moduleManifestSha256": "2fb9142785a7a1805df1413c11549228067fd7b18f921eb746ca45889355560b",
   "sources": [
     {
       "path": "lib/model-config-ui.js",
@@ -46,15 +46,15 @@
     },
     {
       "path": "web/plugin-dist/client.js",
-      "sha256": "9edf1e23a0b90287503b78e75cd9d49691cca12a47f4e258de8201a950c5e88e"
+      "sha256": "9ab5aaab79b8bf6a91cba932649ea205d810ed61d72b5e3c49ed585c742b72d3"
     },
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "4416ccde73847c7a8daabb871f9e8c934318002486bf7689e9a48b961540b41f"
+      "sha256": "2c5c3008b28b79ba9af95eb5063354557ca06b9835cc3269711a9fdc94fb8723"
     },
     {
       "path": "web/plugin-dist/source-inputs.json",
-      "sha256": "cd942d043591e8850b9990d46ef598b05b78b695b3db2e21f4b6cd0b8fcf180b"
+      "sha256": "2fb9142785a7a1805df1413c11549228067fd7b18f921eb746ca45889355560b"
     },
     {
       "path": "web/pnpm-lock.yaml",
@@ -98,7 +98,7 @@
     },
     {
       "path": "web/src/api/log.ts",
-      "sha256": "54ceaadfd4ba284769d05e2ba9504e06fe623784554cc8b3e1d9236724eed35f"
+      "sha256": "cd62727deb78dcdb0f1c07dd6810f8511fb8dc5a3a482dda85ba735ca04077df"
     },
     {
       "path": "web/src/api/model.ts",
@@ -174,7 +174,7 @@
     },
     {
       "path": "web/src/components/modules/channel/Card.tsx",
-      "sha256": "4b26b369fcdcc21e155614cc7f191bb57246b161f55714a5af3bec15d7251043"
+      "sha256": "365d7f9fe73e69307c0a624b63a16b493478cb1677ec7c63e6443556895099d5"
     },
     {
       "path": "web/src/components/modules/channel/Form.tsx",
@@ -202,7 +202,7 @@
     },
     {
       "path": "web/src/components/modules/channel/index.tsx",
-      "sha256": "ff57fb7afe0a34a550b690db65a7bb14ef60192db62cf2b6ce0e2d5a6367637a"
+      "sha256": "58a76809b8b5b4dca22a63c67cf40aa9b7a720ca0750b9dd6e55d318a0f9b289"
     },
     {
       "path": "web/src/components/modules/channel/probe.ts",
@@ -1349,7 +1349,7 @@
   "artifacts": [
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "4416ccde73847c7a8daabb871f9e8c934318002486bf7689e9a48b961540b41f"
+      "sha256": "2c5c3008b28b79ba9af95eb5063354557ca06b9835cc3269711a9fdc94fb8723"
     }
   ],
   "styles": [
