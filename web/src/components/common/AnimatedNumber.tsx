@@ -42,7 +42,11 @@ export function AnimatedNumber({ value, duration = 800, grouping = true, updates
             setDisplayValue(0);
             return;
         }
-        if (!valid || current.current === target) return;
+        if (!valid) return;
+        if (current.current === target) {
+            setDisplayValue(target);
+            return;
+        }
         const animation = animate(current.current, target, {
             duration: duration / 1000,
             ease: 'easeOut',

@@ -7,13 +7,20 @@ import ts from 'typescript';
 async function fixture() {
   let cursor = 0, pending = [], stateWrites = 0, formatterCount = 0, reconnect = false;
   const slots = [], animations = [], element = { textContent: '' };
+  let renderedText;
   const react = {
     useRef(value) { const i = cursor++; return slots[i] ??= { current: value }; },
     useState(initial) { const i = cursor++; if (!(i in slots)) slots[i] = initial; return [slots[i], value => { stateWrites++; slots[i] = value; }]; },
     useMemo(fn, deps) { const i = cursor++; if (!slots[i] || deps.some((v, j) => !Object.is(v, slots[i].deps[j]))) slots[i] = { deps, value: fn() }; return slots[i].value; },
     useEffect(fn, deps) { const i = cursor++; const old = slots[i]; if (reconnect || !old || deps.some((v, j) => !Object.is(v, old.deps[j]))) pending.push(() => { old?.cleanup?.(); slots[i] = { deps, cleanup: fn() }; }); },
   };
-  const jsx = (type, props) => { if (props.ref) props.ref.current = element; element.textContent = String(props.children ?? ''); return { type, props }; };
+  const jsx = (type, props) => {
+    if (props.ref) props.ref.current = element;
+    const text = String(props.children ?? '');
+    if (text !== renderedText) element.textContent = text;
+    renderedText = text;
+    return { type, props };
+  };
   const context = createContext({ Intl: { NumberFormat: class extends Intl.NumberFormat { constructor(...args) { super(...args); formatterCount++; } } } });
   const imports = { react, 'react/jsx-runtime': { jsx, jsxs: jsx }, 'motion/react': { animate(from, to, options) { const animation = { from, to, options, stopped: false, stop() { this.stopped = true; } }; animations.push(animation); return animation; } } };
   const source = readFileSync(new URL('../src/components/common/AnimatedNumber.tsx', import.meta.url), 'utf8');
@@ -75,6 +82,18 @@ test('active updates restart from the last frame and formatting changes reuse ca
   assert.equal(f.animations[1].options.duration, .4); assert.equal(f.formatters(), 1);
   f.commit({ value: '30.00', grouping: false, updatesOnly: true }); assert.equal(f.formatters(), 2);
   f.unmount(); assert.ok(f.animations.every(animation => animation.stopped));
+});
+
+test('an interrupted animation adopts an equal target when formatting changes', async () => {
+  const f = await fixture(); const props = { updatesOnly: true, grouping: false };
+  f.commit({ ...props, value: 10 }); f.commit({ ...props, value: 20 });
+  const animation = f.animations[0]; animation.options.onUpdate(15);
+  assert.equal(f.element.textContent, '15');
+  const tree = f.commit({ ...props, value: '15.00' });
+  assert.equal(animation.stopped, true); assert.equal(f.animations.length, 1);
+  assert.equal(tree.props.children, '15.00'); assert.equal(f.element.textContent, '15.00');
+  f.commit({ ...props, value: '15.00' }); assert.equal(f.element.textContent, '15.00');
+  f.unmount();
 });
 
 test('Activity effect teardown stops frames and reconnect adopts the latest target without replay', async () => {

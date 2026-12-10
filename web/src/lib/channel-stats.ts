@@ -12,6 +12,7 @@ export interface ChannelBalanceState {
     refreshing?: boolean;
     error?: string;
     channel_stats?: ChannelStatsFormatted;
+    daily_stats?: ChannelStatsFormatted;
 }
 
 export type ChannelBalanceCache = Record<string, ChannelBalanceState>;
@@ -20,6 +21,7 @@ export type ChannelBalanceCache = Record<string, ChannelBalanceState>;
 export function createChannelStatsCoordinator(
     queryClient: QueryClient,
     format: (row: ChannelStats) => ChannelStatsFormatted,
+    readDaily: () => Promise<ChannelStats[]>,
 ) {
     const checks = new Map<string, ChannelBalanceState>();
     let queue: Promise<unknown> = Promise.resolve();
@@ -38,16 +40,20 @@ export function createChannelStatsCoordinator(
             }
             if (updated.length) {
                 try {
-                    await queryClient.invalidateQueries({ queryKey: ['channels', 'stats'], exact: true }, { throwOnError: true, cancelRefetch: true });
+                    const [, daily] = await Promise.all([
+                        queryClient.invalidateQueries({ queryKey: ['channels', 'stats'], exact: true }, { throwOnError: true, cancelRefetch: true }),
+                        readDaily(),
+                    ]);
                     const rows = queryClient.getQueryData<ChannelStats[]>(['channels', 'stats']);
                     if (!Array.isArray(rows)) throw new Error('Channel statistics unavailable');
                     for (const [id, value] of updated) {
                         const row = rows.find(row => String(row.channel_id) === id);
-                        if (!row) continue;
+                        const day = daily.find(row => String(row.channel_id) === id);
+                        if (!row || !day) continue;
                         const previous = checks.get(id);
                         const usage_at = value.usage_event && value.usage_event !== previous?.usage_event
                             ? Date.now() : previous?.usage_at ?? value.usage_at;
-                        checks.set(id, { ...value, usage_at, channel_stats: format(row) });
+                        checks.set(id, { ...value, usage_at, channel_stats: format(row), daily_stats: format(day) });
                     }
                 } catch { /* Keep the previous pair; the same check can retry. */ }
             }

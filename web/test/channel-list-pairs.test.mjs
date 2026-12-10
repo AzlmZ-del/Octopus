@@ -165,22 +165,22 @@ test('six orders compare displayed raw totals, break ties by name, and leave sou
   assert.deepEqual(rows.map(item => item.channel_id), [1, 2, 3, 4]);
 });
 
-test('metric ordering follows frozen baseline, failed checks and paired publication used by cards', async () => {
+test('metric ordering follows live gateway statistics independently of balance checks', async () => {
   const f = await fixture(); f.state.sortOrders.channel = 'countAsc';
   f.setRows([row(1, 'Alpha', 10), row(2, 'Beta', 20, false)]);
   const ids = () => Array.from(f.page().props.items, item => item.channel_id);
   assert.deepEqual(ids(), [1, 2]);
-  f.setRows([row(1, 'Alpha', 100), row(2, 'Beta', 20, false)]); assert.deepEqual(ids(), [1, 2]);
-  f.setBalances({ 1: { error: 'timeout' } }); assert.deepEqual(ids(), [1, 2]);
+  f.setRows([row(1, 'Alpha', 100), row(2, 'Beta', 20, false)]); assert.deepEqual(ids(), [2, 1]);
+  f.setBalances({ 1: { error: 'timeout' } }); assert.deepEqual(ids(), [2, 1]);
   f.setBalances({ 1: { channel_stats: row(1, 'Alpha', 100) } }); assert.deepEqual(ids(), [2, 1]);
   f.setRows([row(1, 'Alpha', 200), row(2, 'Beta', 300, false)]); assert.deepEqual(ids(), [1, 2]);
-  const paired = f.page().props.items[0]; assert.equal(paired.displayStats.request_count.raw, 100);
-  assert.ok(text(f.card(paired, true)).includes('100'));
+  const live = f.page().props.items[0]; assert.equal(live.formatted.request_count.raw, 200);
+  assert.ok(text(f.card(live, true)).includes('200'));
   f.state.channelFilter = 'disabled'; assert.deepEqual(ids(), [2]);
   f.state.channelFilter = 'all'; f.state.searchTerms.channel = ' ALPHA '; assert.deepEqual(ids(), [1]);
 });
 
-const display = item => item.displayStats?.request_count.raw;
+const display = item => (item.displayStats ?? item.formatted).request_count.raw;
 const text = tree => {
   if (tree == null || typeof tree === 'boolean') return '';
   if (typeof tree !== 'object') return String(tree);
@@ -189,24 +189,45 @@ const text = tree => {
   return text(tree.props?.children);
 };
 
- test('page freezes initial totals until a pair exists, retains failed pair and uses live unconfigured rows', async () => {
+test('gateway totals update while the page stays mounted even if balance is stale or failed', async () => {
   const f = await fixture(); const initial = row(1, 'Alpha', 10);
-  f.setRows([initial]); let page = f.page(); assert.equal(display(page.props.items[0]), 10);
-  f.setRows([row(1, 'Alpha', 20)]); page = f.page(); assert.equal(display(page.props.items[0]), 10);
-  f.setBalances({ 1: { error: 'timeout' } }); assert.equal(display(f.page().props.items[0]), 10);
-  f.setBalances({ 1: { error: 'timeout', channel_stats: row(1, 'old', 15) } }); assert.equal(display(f.page().props.items[0]), 15);
-  f.setBalances({ 1: { channel_stats: row(1, 'paired', 18) } }); page = f.page(); assert.equal(display(page.props.items[0]), 18);
-  assert.equal(page.props.items[0].channel_name, 'Alpha'); assert.equal(page.props.items[0].formatted.request_count.raw, 20);
-  f.setRows([row(1, 'Alpha', 30)]); assert.equal(display(f.page().props.items[0]), 18);
-  f.setBalances({}); assert.equal(display(f.page().props.items[0]), 30);
+  f.setRows([initial]); assert.equal(display(f.page().props.items[0]), 10);
+  for (const balance of [undefined, { error: 'timeout' }, { channel_stats: row(1, 'old', 15), balance: '100' }]) {
+    f.setBalances(balance ? { 1: balance } : undefined);
+    f.setRows([row(1, 'Alpha', 20)]); assert.equal(display(f.page().props.items[0]), 20);
+    f.setRows([row(1, 'Alpha', 30)]); assert.equal(display(f.page().props.items[0]), 30);
+  }
   assert.equal(initial.displayStats, undefined, 'do not mutate API rows');
   assert.ok(f.balanceCalls > 0);
 });
 
-test('baseline tracks all source IDs independent of search and resets for disappeared or newly created IDs', async () => {
+test('configured channels publish cumulative, daily and model statistics only with their balance snapshot', async () => {
+  const f = await fixture();
+  const configured = value => ({ ...row(1, 'Synced', value), balance_sync_enabled: true });
+  f.setRows([configured(10), row(2, 'Independent', 5)]); f.setDailyRows([row(1, '', 2), row(2, '', 1)]);
+  let items = f.page().props.items;
+  assert.equal(display(items.find(item => item.channel_id === 1)), 10);
+  f.setRows([configured(20), row(2, 'Independent', 15)]); f.setDailyRows([row(1, '', 4), row(2, '', 3)]);
+  f.setBalances({ 1: { error: 'timeout' } }); items = f.page().props.items;
+  assert.equal(display(items.find(item => item.channel_id === 1)), 10);
+  assert.equal(display(items.find(item => item.channel_id === 2)), 15);
+  assert.equal(items.find(item => item.channel_id === 1).dailyStats.request_count.raw, 2);
+  const paired = configured(18); paired.models = [{ model_id: 9 }];
+  f.setBalances({ 1: { balance: '99', channel_stats: paired, daily_stats: row(1, '', 3) } });
+  items = f.page().props.items;
+  assert.equal(display(items.find(item => item.channel_id === 1)), 18);
+  assert.equal(items.find(item => item.channel_id === 1).dailyStats.request_count.raw, 3);
+  assert.equal(items.find(item => item.channel_id === 1).models, paired.models);
+  f.setRows([row(1, 'Synced', 25)]); items = f.page().props.items;
+  assert.equal(display(items[0]), 25, 'removing the balance interface resumes independent updates');
+  f.setRows([configured(30)]); f.setBalances({});
+  assert.equal(display(f.page().props.items[0]), 30, 'adding the interface establishes a fresh baseline');
+});
+
+test('live totals track source IDs independent of search and recreated channels', async () => {
   const f = await fixture(); f.setRows([row(1, 'Alpha', 10), row(2, 'Beta', 20)]); f.page();
   f.state.searchTerms.channel = ' beta '; f.setRows([row(1, 'Alpha', 40), row(2, 'Beta', 50)]); f.page();
-  f.state.searchTerms.channel = ''; assert.equal(display(f.page().props.items[0]), 10);
+  f.state.searchTerms.channel = ''; assert.equal(display(f.page().props.items[0]), 40);
   f.setRows([row(2, 'Beta', 60), row(3, 'New', 70)]); let items = f.page().props.items; assert.equal(display(items.find(item => item.channel_id === 3)), 70);
   f.setRows([row(1, 'Recreated', 99)]); assert.equal(display(f.page().props.items[0]), 99);
   f.setRows(undefined); assert.equal(f.page().props.items.length, 0);
@@ -224,13 +245,13 @@ test('search filter name sorting and grid/list keep existing semantics without m
   assert.deepEqual(rows.map(item => item.channel_id), [1, 2]);
 });
 
-test('actual Card uses page display stats in grid/list including virtual remount, and falls back for direct callers', async () => {
+test('actual Card renders live gateway totals despite older paired balance statistics in both layouts', async () => {
   const f = await fixture(); f.setRows([row(1, 'Alpha', 901)]); f.setBalances({ 1: { channel_stats: row(1, 'pair', 123) } });
   const page = f.page(), item = page.props.items[0]; assert.equal(page.props.renderItem(item).props.channel, item);
   for (const layout of ['grid', 'list']) {
     f.state.layouts.channel = layout;
     const tree = f.card(item, true); const output = text(tree);
-    assert.ok(output.includes('123')); assert.equal(output.includes('901'), false);
+    assert.ok(output.includes('901')); assert.equal(output.includes('123'), false);
   }
   assert.ok(text(f.card(row(2, 'Direct', 456), true)).includes('456'));
 });

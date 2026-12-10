@@ -1,7 +1,7 @@
 import { useMemo, useRef } from 'react';
 import { ArrowUpAZ } from 'lucide-react';
 import { useTranslations } from 'use-intl';
-import { useChannelStats, useChannelStatsByPeriod, useChannelBalanceCache, channelDisplayStats, type ChannelStatsFormatted } from '@/api/channel';
+import { useChannelStats, useChannelStatsByPeriod, useChannelBalanceCache, type ChannelStatsFormatted } from '@/api/channel';
 import { PageActions, usePageActionsStore } from '@/components/common/PageActions';
 import { MorphingDialogDescription } from '@/components/ui/morphing-dialog';
 import { Card } from './Card';
@@ -76,14 +76,23 @@ export function Channel({ active = true }: { active?: boolean } = {}) {
     const { data: dailyStats } = useChannelStatsByPeriod(1);
     const dailyById = new Map(dailyStats?.map(channel => [channel.channel_id, channel.formatted]));
     const { data: balances } = useChannelBalanceCache();
-    const baselines = useRef(new Map<number, ChannelStatsFormatted>());
-    const currentIds = new Set((statsData ?? []).map(channel => channel.channel_id));
+    const baselines = useRef(new Map<number, { channel: ChannelStatsFormatted; daily?: ChannelStatsFormatted['formatted'] }>());
+    const currentIds = new Set(statsData?.map(channel => channel.channel_id));
     for (const id of baselines.current.keys()) if (!currentIds.has(id)) baselines.current.delete(id);
     const displayedChannels = (statsData ?? []).map(channel => {
-        if (!baselines.current.has(channel.channel_id)) baselines.current.set(channel.channel_id, channel);
+        const id = channel.channel_id;
+        if (!channel.balance_sync_enabled) {
+            baselines.current.delete(id);
+            return { ...channel, dailyStats: dailyById.get(id) };
+        }
+        if (!baselines.current.has(id)) baselines.current.set(id, { channel, daily: dailyById.get(id) });
+        const baseline = baselines.current.get(id)!;
+        const paired = balances?.[id];
         return {
             ...channel,
-            displayStats: channelDisplayStats(channel, balances?.[channel.channel_id], balances !== undefined, baselines.current.get(channel.channel_id)!),
+            models: paired?.channel_stats?.models ?? baseline.channel.models,
+            displayStats: paired?.channel_stats?.formatted ?? baseline.channel.formatted,
+            dailyStats: paired?.daily_stats?.formatted ?? baseline.daily,
         };
     });
     const searchTerm = usePageActionsStore((state) => state.searchTerms.channel || '');
@@ -112,7 +121,7 @@ export function Channel({ active = true }: { active?: boolean } = {}) {
             estimateItemHeight={232}
             getItemKey={(channel) => `channel-${channel.channel_id}`}
             renderItem={(channel) => (
-                <Card channel={channel} active={active} dailyStats={dailyById.get(channel.channel_id)} balance={balances?.[channel.channel_id]} />
+                <Card channel={channel} active={active} dailyStats={channel.dailyStats} balance={balances?.[channel.channel_id]} />
             )}
         />
     );

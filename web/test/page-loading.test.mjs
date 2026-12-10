@@ -25,6 +25,11 @@ test('channel switch notices align with the content header rather than the full 
   assert.ok(code.includes('active && <Toaster />'), 'other messages retain the default toaster');
 });
 
+test('channel page keeps the shared completion subscription active for live statistics', () => {
+  assert.ok(code.includes("<LogProvider active={active && (page === 'log' || page === 'channel')}>"));
+  assert.equal((code.match(/<LogProvider\b/g) ?? []).length, 1, 'channel and log pages share one stream owner');
+});
+
 test('every page module the application renders is imported statically', () => {
   for (const specifier of [
     './modules/home',

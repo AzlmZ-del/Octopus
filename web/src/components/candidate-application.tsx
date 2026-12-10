@@ -36,7 +36,7 @@ export function CandidateApplication({ active, portal }: { active: boolean; port
     });
     const visited = useRef(new Set<Page>());
     visited.current.add(page);
-    return <LogProvider active={active && page === 'log'}><AppShell embedded version={version.data?.version}
+    return <LogProvider active={active && (page === 'log' || page === 'channel')}><AppShell embedded version={version.data?.version}
         notice={active ? <Toaster id="channel-switch" position="top-center" offset={0} mobileOffset={0} className="toaster group octo-switch-toaster" /> : undefined}
         actions={active ? <>
         {page === 'home' && <HomeActions />}

@@ -9,6 +9,36 @@ import { getChannelBalanceMonitor } from '../lib/balance.js';
 const config={url:'/usage',json_path:'$.balance',key_source:'saved',key_name:'primary'};
 function addChannel(store){return store.channelCreate({name:'balance-test',base_url:'https://balance.invalid',keys:[{name:'primary',key:'fixture-secret',enabled:true}],models:[],grants:[],balance_config:config})}
 
+test('channel statistics expose balance synchronization configuration without credentials',()=>{
+  const store=createStore(':memory:');
+  try{
+    const cases=[
+      {name:'unconfigured',balance_config:undefined,enabled:false},
+      {name:'blank-url',balance_config:{...config,url:'   '},enabled:false},
+      {name:'saved',balance_config:{...config,url:' /private-balance-endpoint '},enabled:true},
+      {name:'access-token',balance_config:{...config,key_source:'access_token'},enabled:true},
+      {name:'manual',balance_config:{...config,key_source:'manual'},enabled:false},
+    ];
+    const channels=cases.map(item=>store.channelCreate({name:item.name,base_url:'https://balance.invalid',keys:[],models:[],grants:[],balance_config:item.balance_config}));
+    const expected=channels.map((channel,index)=>[channel.id,cases[index].enabled]);
+    const assertStats=()=>{
+      for(const days of [0,1,7]){
+        const rows=store.channelStatsList(days);
+        assert.deepEqual(rows.map(row=>[row.channel_id,row.balance_sync_enabled]),expected);
+        for(const row of rows){
+          assert.equal(typeof row.balance_sync_enabled,'boolean');
+          for(const field of ['balance_config','base_url','keys','key_name','url'])assert.equal(Object.hasOwn(row,field),false);
+        }
+        assert.equal(JSON.stringify(rows).includes('private-balance-endpoint'),false);
+      }
+    };
+    assertStats();
+    store.channelUpdate({...channels[2],balance_config:{}});
+    expected[2][1]=false;
+    assertStats();
+  }finally{store.close()}
+});
+
 test('daily usage counts only observed decreases and retains sub-cent precision',()=>{
   const store=createStore(':memory:');
   try{

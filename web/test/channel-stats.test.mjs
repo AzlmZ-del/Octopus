@@ -17,6 +17,7 @@ async function fixture() {
   const helper = new SourceTextModule(compile('../src/lib/channel-stats.ts'), { context });
   await helper.link(() => { throw Error('Helper must only import types'); }); await helper.evaluate();
   let current, rows = [row()], invalidate = async () => {}, response;
+  let readDaily = async client => client.getQueryData(['channels', 'stats']);
   const calls = [], queries = [], clients = [];
   const makeClient = () => {
     const client = new QueryClient(); clients.push(client);
@@ -26,7 +27,7 @@ async function fixture() {
   };
   const imports = {
     '@tanstack/react-query': { queryOptions: options => options, useMutation: options => options, useQueryClient: () => current, useQuery: options => { queries.push(options); return options; } },
-    './client': { apiRequest: async (path, options) => { calls.push({ path, options }); if (response instanceof Error) throw response; return response; } },
+    './client': { apiRequest: async (path, options) => { calls.push({ path, options }); if (response instanceof Error) throw response; if (path === '/api/v1/channel/stats?days=1') return rows; return response; } },
     './queries': { channelStatsQueryOptions: { queryKey: ['channels', 'stats'] }, groupListQueryOptions: { queryKey: ['groups', 'list'] }, modelListQueryOptions: { queryKey: ['models', 'list'] } },
     './stats': { formatStatsMetrics: item => ({ total_cost: { raw: item.input_cost + item.output_cost }, request_count: { raw: item.request_success + item.request_failed } }) },
   };
@@ -36,11 +37,11 @@ async function fixture() {
     const values = imports[specifier]; assert.ok(values, specifier);
     return new SyntheticModule(Object.keys(values), function () { for (const [key, value] of Object.entries(values)) this.setExport(key, value); }, { context });
   }); await module.evaluate();
-  const coordinator = (client = makeClient()) => ({ client, ...helper.namespace.createChannelStatsCoordinator(client, format) });
+  const coordinator = (client = makeClient()) => ({ client, ...helper.namespace.createChannelStatsCoordinator(client, format, () => readDaily(client)) });
   return { api: module.namespace, helper: helper.namespace, coordinator, makeClient, calls, queries,
     within(client, action) { current = client; return action(module.namespace); },
     setRows(client, value) { client.setQueryData(['channels', 'stats'], value); },
-    setInvalidate(value) { invalidate = value; }, setResponse(value) { response = value; },
+    setInvalidate(value) { invalidate = value; }, setDaily(value) { readDaily = value; }, setResponse(value) { response = value; },
     cleanup() { clients.forEach(client => client.clear()); },
   };
 }
@@ -56,6 +57,31 @@ test('new successful checks publish balance and stats together, never exposing a
   assert.equal(first[4].balance, '100'); assert.equal(first[4].channel_stats.formatted.total_cost.raw, 1);
   release(); const next = await pending;
   assert.equal(next[4].balance, '99'); assert.equal(next[4].channel_stats.formatted.total_cost.raw, 2);
+  f.cleanup();
+});
+
+test('balance publication waits for cumulative and daily data and retries failed daily reads', async () => {
+  const f = await fixture(), c = f.coordinator();
+  f.setDaily(async () => [row(4, .5)]);
+  const first = await c.sync({ 4: balance(1) });
+  assert.equal(first[4].daily_stats.formatted.total_cost.raw, .5);
+  f.setRows(c.client, [row(4, 3)]);
+  let release; f.setDaily(() => new Promise(resolve => { release = resolve; }));
+  let resolved = false;
+  const pending = c.sync({ 4: balance(2, '98') }).then(value => { resolved = true; return value; });
+  await Promise.resolve(); await Promise.resolve();
+  assert.equal(resolved, false); assert.equal(first[4].balance, '100');
+  release([row(4, 1.5)]);
+  const second = await pending;
+  assert.equal(second[4].balance, '98'); assert.equal(second[4].channel_stats.formatted.total_cost.raw, 3);
+  assert.equal(second[4].daily_stats.formatted.total_cost.raw, 1.5);
+  f.setDaily(async () => { throw Error('daily unavailable'); });
+  const failed = await c.sync({ 4: balance(3, '97') });
+  assert.equal(failed[4].balance, '98'); assert.equal(failed[4].daily_stats, second[4].daily_stats);
+  f.setDaily(async () => []);
+  assert.equal((await c.sync({ 4: balance(3, '97') }))[4].balance, '98');
+  f.setDaily(async () => [row(4, 2)]);
+  assert.equal((await c.sync({ 4: balance(3, '97') }))[4].daily_stats.formatted.total_cost.raw, 2);
   f.cleanup();
 });
 

@@ -115,6 +115,7 @@ export type ChannelStats = StatsMetrics & {
     channel_id: number;
     channel_name: string;
     enabled: boolean;
+    balance_sync_enabled: boolean;
     models: ChannelModelStats[];
 };
 
@@ -132,6 +133,7 @@ export type ChannelStatsFormatted = {
     channel_id: number;
     channel_name: string;
     enabled: boolean;
+    balance_sync_enabled: boolean;
     models: ChannelModelStatsFormatted[];
     formatted: StatsMetricsFormatted;
 };
@@ -224,6 +226,7 @@ const channelStatsFormattedQueryOptions = queryOptions({
         channel_id: item.channel_id,
         channel_name: item.channel_name,
         enabled: item.enabled,
+        balance_sync_enabled: item.balance_sync_enabled,
         models: item.models.map((channelModel) => ({
             model_id: channelModel.model_id,
             model_name: channelModel.model_name,
@@ -246,6 +249,7 @@ function formatChannelStats(item: ChannelStats): ChannelStatsFormatted {
         channel_id: item.channel_id,
         channel_name: item.channel_name,
         enabled: item.enabled,
+        balance_sync_enabled: item.balance_sync_enabled,
         models: item.models.map((channelModel) => ({
             model_id: channelModel.model_id,
             model_name: channelModel.model_name,
@@ -274,7 +278,7 @@ const balanceStatsByClient = new WeakMap<QueryClient, ReturnType<typeof createCh
 function balanceStatsCoordinator(queryClient: QueryClient) {
     let coordinator = balanceStatsByClient.get(queryClient);
     if (!coordinator) {
-        coordinator = createChannelStatsCoordinator(queryClient, formatChannelStats);
+        coordinator = createChannelStatsCoordinator(queryClient, formatChannelStats, () => apiRequest<ChannelStats[]>('/api/v1/channel/stats?days=1'));
         balanceStatsByClient.set(queryClient, coordinator);
     }
     return coordinator;

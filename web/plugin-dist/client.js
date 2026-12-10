@@ -42591,7 +42591,7 @@ Try polyfilling it using "@formatjs/intl-pluralrules"
 	}));
 	//#endregion
 	//#region src/lib/channel-stats.ts
-	function createChannelStatsCoordinator(queryClient, format) {
+	function createChannelStatsCoordinator(queryClient, format, readDaily) {
 		const checks = /* @__PURE__ */ new Map();
 		let queue = Promise.resolve();
 		const sync = (data) => {
@@ -42608,24 +42608,26 @@ Try polyfilling it using "@formatjs/intl-pluralrules"
 					updated.push([id, value]);
 				}
 				if (updated.length) try {
-					await queryClient.invalidateQueries({
+					const [, daily] = await Promise.all([queryClient.invalidateQueries({
 						queryKey: ["channels", "stats"],
 						exact: true
 					}, {
 						throwOnError: true,
 						cancelRefetch: true
-					});
+					}), readDaily()]);
 					const rows = queryClient.getQueryData(["channels", "stats"]);
 					if (!Array.isArray(rows)) throw new Error("Channel statistics unavailable");
 					for (const [id, value] of updated) {
 						const row = rows.find((row) => String(row.channel_id) === id);
-						if (!row) continue;
+						const day = daily.find((row) => String(row.channel_id) === id);
+						if (!row || !day) continue;
 						const previous = checks.get(id);
 						const usage_at = value.usage_event && value.usage_event !== previous?.usage_event ? Date.now() : previous?.usage_at ?? value.usage_at;
 						checks.set(id, {
 							...value,
 							usage_at,
-							channel_stats: format(row)
+							channel_stats: format(row),
+							daily_stats: format(day)
 						});
 					}
 				} catch {}
@@ -42651,11 +42653,6 @@ Try polyfilling it using "@formatjs/intl-pluralrules"
 			sync,
 			clear
 		};
-	}
-	function channelDisplayStats(channel, balance, ready, baseline) {
-		if (channel.displayStats) return channel.displayStats;
-		if (balance?.channel_stats?.formatted) return balance.channel_stats.formatted;
-		return ready && !balance ? channel.formatted : baseline.formatted;
 	}
 	var init_channel_stats = __esmMin((() => {}));
 	//#endregion
@@ -42805,6 +42802,7 @@ Try polyfilling it using "@formatjs/intl-pluralrules"
 			channel_id: item.channel_id,
 			channel_name: item.channel_name,
 			enabled: item.enabled,
+			balance_sync_enabled: item.balance_sync_enabled,
 			models: item.models.map((channelModel) => ({
 				model_id: channelModel.model_id,
 				model_name: channelModel.model_name,
@@ -42831,7 +42829,7 @@ Try polyfilling it using "@formatjs/intl-pluralrules"
 	function balanceStatsCoordinator(queryClient) {
 		let coordinator = balanceStatsByClient.get(queryClient);
 		if (!coordinator) {
-			coordinator = createChannelStatsCoordinator(queryClient, formatChannelStats);
+			coordinator = createChannelStatsCoordinator(queryClient, formatChannelStats, () => apiRequest("/api/v1/channel/stats?days=1"));
 			balanceStatsByClient.set(queryClient, coordinator);
 		}
 		return coordinator;
@@ -43053,6 +43051,7 @@ Try polyfilling it using "@formatjs/intl-pluralrules"
 				channel_id: item.channel_id,
 				channel_name: item.channel_name,
 				enabled: item.enabled,
+				balance_sync_enabled: item.balance_sync_enabled,
 				models: item.models.map((channelModel) => ({
 					model_id: channelModel.model_id,
 					model_name: channelModel.model_name,
@@ -64992,7 +64991,11 @@ ${h}
 				setDisplayValue(0);
 				return;
 			}
-			if (!valid || current.current === target) return;
+			if (!valid) return;
+			if (current.current === target) {
+				setDisplayValue(target);
+				return;
+			}
 			const animation = animate(current.current, target, {
 				duration: duration / 1e3,
 				ease: "easeOut",
@@ -96504,13 +96507,28 @@ ${colorConfig.map(([key, itemConfig]) => {
 		const dailyById = new Map(dailyStats?.map((channel) => [channel.channel_id, channel.formatted]));
 		const { data: balances } = useChannelBalanceCache();
 		const baselines = (0, import_react$27.useRef)(/* @__PURE__ */ new Map());
-		const currentIds = new Set((statsData ?? []).map((channel) => channel.channel_id));
+		const currentIds = new Set(statsData?.map((channel) => channel.channel_id));
 		for (const id of baselines.current.keys()) if (!currentIds.has(id)) baselines.current.delete(id);
 		const displayedChannels = (statsData ?? []).map((channel) => {
-			if (!baselines.current.has(channel.channel_id)) baselines.current.set(channel.channel_id, channel);
+			const id = channel.channel_id;
+			if (!channel.balance_sync_enabled) {
+				baselines.current.delete(id);
+				return {
+					...channel,
+					dailyStats: dailyById.get(id)
+				};
+			}
+			if (!baselines.current.has(id)) baselines.current.set(id, {
+				channel,
+				daily: dailyById.get(id)
+			});
+			const baseline = baselines.current.get(id);
+			const paired = balances?.[id];
 			return {
 				...channel,
-				displayStats: channelDisplayStats(channel, balances?.[channel.channel_id], balances !== void 0, baselines.current.get(channel.channel_id))
+				models: paired?.channel_stats?.models ?? baseline.channel.models,
+				displayStats: paired?.channel_stats?.formatted ?? baseline.channel.formatted,
+				dailyStats: paired?.daily_stats?.formatted ?? baseline.daily
 			};
 		});
 		const searchTerm = usePageActionsStore((state) => state.searchTerms.channel || "");
@@ -96547,7 +96565,7 @@ ${colorConfig.map(([key, itemConfig]) => {
 			renderItem: (channel) => /* @__PURE__ */ (0, import_jsx_runtime$33.jsx)(Card, {
 				channel,
 				active,
-				dailyStats: dailyById.get(channel.channel_id),
+				dailyStats: channel.dailyStats,
 				balance: balances?.[channel.channel_id]
 			})
 		});
@@ -107756,7 +107774,7 @@ ${colorConfig.map(([key, itemConfig]) => {
 		const visited = (0, import_react$3.useRef)(/* @__PURE__ */ new Set());
 		visited.current.add(page);
 		return /* @__PURE__ */ (0, import_jsx_runtime$2.jsx)(LogProvider, {
-			active: active && page === "log",
+			active: active && (page === "log" || page === "channel"),
 			children: /* @__PURE__ */ (0, import_jsx_runtime$2.jsxs)(AppShell, {
 				embedded: true,
 				version: version.data?.version,
