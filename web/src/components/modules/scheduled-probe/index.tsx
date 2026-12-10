@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/morphing-dialog';
 import { Plus } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
+import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
 import { useScheduledProbeList } from '@/api/scheduled-probe';
 import { CreateDialogContent } from './Create';
 import { IQSettingsButton } from './IQSettings';
@@ -27,12 +28,19 @@ export function ScheduledProbeActions() {
         <div className="flex items-center gap-2">
             <IQSettingsButton />
             <MorphingDialog>
-                <MorphingDialogTrigger
-                    className={buttonVariants({ variant: 'ghost', size: 'icon', className: 'rounded-xl transition-none text-muted-foreground hover:bg-transparent hover:text-foreground' })}
-                    aria-label={t('createTitle')}
-                >
-                    <Plus className="size-4 transition-colors duration-300" />
-                </MorphingDialogTrigger>
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <span className="inline-flex">
+                            <MorphingDialogTrigger
+                                className={buttonVariants({ variant: 'ghost', size: 'icon', className: 'rounded-xl transition-none text-muted-foreground hover:bg-transparent hover:text-foreground' })}
+                                aria-label={t('createTitle')}
+                            >
+                                <Plus className="size-4 transition-colors duration-300" />
+                            </MorphingDialogTrigger>
+                        </span>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" align="end" sideOffset={8}>{t('createTitle')}</TooltipContent>
+                </Tooltip>
                 <MorphingDialogContainer>
                     {/* 宽度必须显式给: 弹窗是居中 flex 容器里的子项, 不给宽度就收缩到内容宽度,
                         而表单里的输入框全是 flex-1、本身不产生宽度需求, 于是整只弹窗塌成一条窄缝。

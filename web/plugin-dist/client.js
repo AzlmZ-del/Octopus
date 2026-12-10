@@ -105559,15 +105559,26 @@ ${colorConfig.map(([key, itemConfig]) => {
 	}
 	function IQSettingsButton() {
 		const t = v("scheduledProbe");
-		return /* @__PURE__ */ (0, import_jsx_runtime$15.jsxs)(MorphingDialog, { children: [/* @__PURE__ */ (0, import_jsx_runtime$15.jsx)(MorphingDialogTrigger, {
-			className: buttonVariants({
-				variant: "ghost",
-				size: "icon",
-				className: "rounded-xl transition-none text-muted-foreground hover:bg-transparent hover:text-foreground"
-			}),
-			"aria-label": t("iqSettings.open"),
-			children: /* @__PURE__ */ (0, import_jsx_runtime$15.jsx)(Settings, { className: "size-4 transition-colors duration-300" })
-		}), /* @__PURE__ */ (0, import_jsx_runtime$15.jsx)(MorphingDialogContainer, { children: /* @__PURE__ */ (0, import_jsx_runtime$15.jsx)(MorphingDialogContent, {
+		return /* @__PURE__ */ (0, import_jsx_runtime$15.jsxs)(MorphingDialog, { children: [/* @__PURE__ */ (0, import_jsx_runtime$15.jsxs)(Tooltip$1, { children: [/* @__PURE__ */ (0, import_jsx_runtime$15.jsx)(TooltipTrigger, {
+			asChild: true,
+			children: /* @__PURE__ */ (0, import_jsx_runtime$15.jsx)("span", {
+				className: "inline-flex",
+				children: /* @__PURE__ */ (0, import_jsx_runtime$15.jsx)(MorphingDialogTrigger, {
+					className: buttonVariants({
+						variant: "ghost",
+						size: "icon",
+						className: "rounded-xl transition-none text-muted-foreground hover:bg-transparent hover:text-foreground"
+					}),
+					"aria-label": t("iqSettings.open"),
+					children: /* @__PURE__ */ (0, import_jsx_runtime$15.jsx)(Settings, { className: "size-4 transition-colors duration-300" })
+				})
+			})
+		}), /* @__PURE__ */ (0, import_jsx_runtime$15.jsx)(TooltipContent, {
+			side: "bottom",
+			align: "end",
+			sideOffset: 8,
+			children: t("iqSettings.open")
+		})] }), /* @__PURE__ */ (0, import_jsx_runtime$15.jsx)(MorphingDialogContainer, { children: /* @__PURE__ */ (0, import_jsx_runtime$15.jsx)(MorphingDialogContent, {
 			dismissOnClickOutside: false,
 			className: "relative flex h-[calc(100dvh-2rem)] w-screen max-w-full flex-col overflow-hidden rounded-3xl bg-card px-4 py-3 text-card-foreground md:h-auto md:max-h-[calc(100vh-2rem)] md:max-w-2xl md:px-6 md:py-4",
 			children: /* @__PURE__ */ (0, import_jsx_runtime$15.jsx)(IQSettingsDialogContent, {})
@@ -105583,6 +105594,7 @@ ${colorConfig.map(([key, itemConfig]) => {
 		init_button();
 		init_field();
 		init_input();
+		init_tooltip();
 		init_morphing_dialog();
 		import_jsx_runtime$15 = require_jsx_runtime();
 		TEXTAREA_CLASS = "min-h-32 w-full resize-y rounded-xl border border-input bg-transparent px-3 py-2 text-sm shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30";
@@ -106062,15 +106074,26 @@ ${colorConfig.map(([key, itemConfig]) => {
 		const t = v("scheduledProbe");
 		return /* @__PURE__ */ (0, import_jsx_runtime$11.jsxs)("div", {
 			className: "flex items-center gap-2",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime$11.jsx)(IQSettingsButton, {}), /* @__PURE__ */ (0, import_jsx_runtime$11.jsxs)(MorphingDialog, { children: [/* @__PURE__ */ (0, import_jsx_runtime$11.jsx)(MorphingDialogTrigger, {
-				className: buttonVariants({
-					variant: "ghost",
-					size: "icon",
-					className: "rounded-xl transition-none text-muted-foreground hover:bg-transparent hover:text-foreground"
-				}),
-				"aria-label": t("createTitle"),
-				children: /* @__PURE__ */ (0, import_jsx_runtime$11.jsx)(Plus, { className: "size-4 transition-colors duration-300" })
-			}), /* @__PURE__ */ (0, import_jsx_runtime$11.jsx)(MorphingDialogContainer, { children: /* @__PURE__ */ (0, import_jsx_runtime$11.jsx)(MorphingDialogContent, {
+			children: [/* @__PURE__ */ (0, import_jsx_runtime$11.jsx)(IQSettingsButton, {}), /* @__PURE__ */ (0, import_jsx_runtime$11.jsxs)(MorphingDialog, { children: [/* @__PURE__ */ (0, import_jsx_runtime$11.jsxs)(Tooltip$1, { children: [/* @__PURE__ */ (0, import_jsx_runtime$11.jsx)(TooltipTrigger, {
+				asChild: true,
+				children: /* @__PURE__ */ (0, import_jsx_runtime$11.jsx)("span", {
+					className: "inline-flex",
+					children: /* @__PURE__ */ (0, import_jsx_runtime$11.jsx)(MorphingDialogTrigger, {
+						className: buttonVariants({
+							variant: "ghost",
+							size: "icon",
+							className: "rounded-xl transition-none text-muted-foreground hover:bg-transparent hover:text-foreground"
+						}),
+						"aria-label": t("createTitle"),
+						children: /* @__PURE__ */ (0, import_jsx_runtime$11.jsx)(Plus, { className: "size-4 transition-colors duration-300" })
+					})
+				})
+			}), /* @__PURE__ */ (0, import_jsx_runtime$11.jsx)(TooltipContent, {
+				side: "bottom",
+				align: "end",
+				sideOffset: 8,
+				children: t("createTitle")
+			})] }), /* @__PURE__ */ (0, import_jsx_runtime$11.jsx)(MorphingDialogContainer, { children: /* @__PURE__ */ (0, import_jsx_runtime$11.jsx)(MorphingDialogContent, {
 				dismissOnClickOutside: false,
 				className: "relative flex h-[calc(100dvh-2rem)] w-screen max-w-full flex-col overflow-hidden rounded-3xl bg-card px-4 py-3 text-card-foreground md:h-auto md:max-h-[calc(100vh-2rem)] md:max-w-2xl md:px-6 md:py-4",
 				children: /* @__PURE__ */ (0, import_jsx_runtime$11.jsx)(CreateDialogContent, {})
@@ -106113,6 +106136,7 @@ ${colorConfig.map(([key, itemConfig]) => {
 		init_morphing_dialog();
 		init_lucide_react();
 		init_button();
+		init_tooltip();
 		init_scheduled_probe$1();
 		init_Create();
 		init_IQSettings();

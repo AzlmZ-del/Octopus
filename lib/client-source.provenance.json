@@ -2,15 +2,15 @@
   "entry": "web/src/dsh/release-entry.ts",
   "output": "lib/client-source.js",
   "buildType": "reconstructed-typescript-bundle",
-  "sha256": "52e1380411ecd3ef99dc3ca83a9a3a0ff89d2fdd59540cb7237b8f18ae48dbbe",
+  "sha256": "7e97b914a67cc6c8fd58a327857a2ad5aacd39f649f149b9475d8bd20463497b",
   "sourceMap": {
     "path": "web/plugin-dist/client.js.map",
-    "sha256": "387f70f5364724c1c94e908590feb66231193a590b2a95c802b6e10b90a90f7d"
+    "sha256": "d07acb35c6bdc0788b582552c2bc734d113f33183b27ea9326fd8d4bb4cea3ec"
   },
   "lockfile": "web/pnpm-lock.yaml",
   "lockfileSha256": "d7bee1ff4ff9b24c121d056ce25260cbe43d31d168d8ebf22b09ab5f66728a93",
   "moduleManifest": "web/plugin-dist/source-inputs.json",
-  "moduleManifestSha256": "7c279d90f480c53117342cda93732957a5f75f0eef7fe00445fe1c7e592035b2",
+  "moduleManifestSha256": "0b3a512902d046f2e7930279ac1e2ecb1a1f2cf8ce38e25515892394d0e96916",
   "sources": [
     {
       "path": "lib/model-config-ui.js",
@@ -46,15 +46,15 @@
     },
     {
       "path": "web/plugin-dist/client.js",
-      "sha256": "52e1380411ecd3ef99dc3ca83a9a3a0ff89d2fdd59540cb7237b8f18ae48dbbe"
+      "sha256": "7e97b914a67cc6c8fd58a327857a2ad5aacd39f649f149b9475d8bd20463497b"
     },
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "387f70f5364724c1c94e908590feb66231193a590b2a95c802b6e10b90a90f7d"
+      "sha256": "d07acb35c6bdc0788b582552c2bc734d113f33183b27ea9326fd8d4bb4cea3ec"
     },
     {
       "path": "web/plugin-dist/source-inputs.json",
-      "sha256": "7c279d90f480c53117342cda93732957a5f75f0eef7fe00445fe1c7e592035b2"
+      "sha256": "0b3a512902d046f2e7930279ac1e2ecb1a1f2cf8ce38e25515892394d0e96916"
     },
     {
       "path": "web/pnpm-lock.yaml",
@@ -346,7 +346,7 @@
     },
     {
       "path": "web/src/components/modules/scheduled-probe/IQSettings.tsx",
-      "sha256": "a7582caf845b6740aed0c1ac6946ca95ecb2de85f92966e9b84aaf6a44f37f7c"
+      "sha256": "7c16ef01f4edb9c84e075b36e25e97cbd2d50f80dcb8bc5cab3ad0616e7aa777"
     },
     {
       "path": "web/src/components/modules/scheduled-probe/Item.tsx",
@@ -378,7 +378,7 @@
     },
     {
       "path": "web/src/components/modules/scheduled-probe/index.tsx",
-      "sha256": "4d80452be037a5bdd3461c7bf5b08ec366a2648200f48622ba360606164d4c7f"
+      "sha256": "9bb32f3a127fe6eff8fc1ea5316da46906c3b2698dd573ad20c864c809f05937"
     },
     {
       "path": "web/src/components/modules/scheduled-probe/targets.ts",
@@ -1349,7 +1349,7 @@
   "artifacts": [
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "387f70f5364724c1c94e908590feb66231193a590b2a95c802b6e10b90a90f7d"
+      "sha256": "d07acb35c6bdc0788b582552c2bc734d113f33183b27ea9326fd8d4bb4cea3ec"
     }
   ],
   "styles": [

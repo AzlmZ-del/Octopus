@@ -6,6 +6,7 @@ import { SettingKey, useSetSetting, useSettingList } from '@/api/setting';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
 import {
     MorphingDialog,
     MorphingDialogContainer,
@@ -117,12 +118,19 @@ export function IQSettingsButton() {
     const t = useTranslations('scheduledProbe');
     return (
         <MorphingDialog>
-            <MorphingDialogTrigger
-                className={buttonVariants({ variant: 'ghost', size: 'icon', className: 'rounded-xl transition-none text-muted-foreground hover:bg-transparent hover:text-foreground' })}
-                aria-label={t('iqSettings.open')}
-            >
-                <Settings className="size-4 transition-colors duration-300" />
-            </MorphingDialogTrigger>
+            <Tooltip>
+                <TooltipTrigger asChild>
+                    <span className="inline-flex">
+                        <MorphingDialogTrigger
+                            className={buttonVariants({ variant: 'ghost', size: 'icon', className: 'rounded-xl transition-none text-muted-foreground hover:bg-transparent hover:text-foreground' })}
+                            aria-label={t('iqSettings.open')}
+                        >
+                            <Settings className="size-4 transition-colors duration-300" />
+                        </MorphingDialogTrigger>
+                    </span>
+                </TooltipTrigger>
+                <TooltipContent side="bottom" align="end" sideOffset={8}>{t('iqSettings.open')}</TooltipContent>
+            </Tooltip>
             <MorphingDialogContainer>
                 <MorphingDialogContent
                     dismissOnClickOutside={false}
