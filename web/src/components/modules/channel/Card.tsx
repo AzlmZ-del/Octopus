@@ -146,7 +146,10 @@ function CardBody({ channel, balance, dailyStats, active = true }: CardProps) {
             { id: channel.channel_id, enabled: checked },
             {
                 onSuccess: () => {
-                    toast.success(checked ? t('toast.enabled') : t('toast.disabled'));
+                    toast.success(checked ? t('toast.enabled') : t('toast.disabled'), {
+                        toasterId: 'channel-switch',
+                        icon: checked ? <CheckCircle2 className="size-4 shrink-0 text-emerald-500" /> : <XCircle className="size-4 shrink-0 text-destructive" />,
+                    });
                 },
                 onError: (error) => {
                     toast.error(error.message);

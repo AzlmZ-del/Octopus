@@ -2,15 +2,15 @@
   "entry": "web/src/dsh/release-entry.ts",
   "output": "lib/client-source.js",
   "buildType": "reconstructed-typescript-bundle",
-  "sha256": "12e177a08232ea35f748674d0f083324583f421c4533245150dca863d420f23f",
+  "sha256": "ac73ceb7fc3e2d963e4800eac598be18684b0a39ac50116a51e3c2abb52723ed",
   "sourceMap": {
     "path": "web/plugin-dist/client.js.map",
-    "sha256": "649cf01a66dd76ad6b6edd6d576f14a7ec10a44e3765bc20164c429fce515314"
+    "sha256": "023e3e7fa4e3b27366a26087a8e80c870eaaaf8f0dbf8140d21cd9d1a4be9e5a"
   },
   "lockfile": "web/pnpm-lock.yaml",
   "lockfileSha256": "d7bee1ff4ff9b24c121d056ce25260cbe43d31d168d8ebf22b09ab5f66728a93",
   "moduleManifest": "web/plugin-dist/source-inputs.json",
-  "moduleManifestSha256": "126be84267986ec0db6726599bc706f3aa0d9b6fcab86d5d55919b709e50a676",
+  "moduleManifestSha256": "416eb54c65e871f67378f6c398b987e4a5b3a5835f0dc09ca9f6bd5e0d3eb3c4",
   "sources": [
     {
       "path": "lib/model-config-ui.js",
@@ -42,19 +42,19 @@
     },
     {
       "path": "web/plugin-dist/client-styles.css",
-      "sha256": "014fa9e1d7080da88b258a64badfecb44936c4a1301e461ab9a23b9ea1711ae6"
+      "sha256": "c76d1e29b1c033089ae0b37006e5067fe03cdc0f163cac2d0c3989250c0cbde0"
     },
     {
       "path": "web/plugin-dist/client.js",
-      "sha256": "12e177a08232ea35f748674d0f083324583f421c4533245150dca863d420f23f"
+      "sha256": "ac73ceb7fc3e2d963e4800eac598be18684b0a39ac50116a51e3c2abb52723ed"
     },
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "649cf01a66dd76ad6b6edd6d576f14a7ec10a44e3765bc20164c429fce515314"
+      "sha256": "023e3e7fa4e3b27366a26087a8e80c870eaaaf8f0dbf8140d21cd9d1a4be9e5a"
     },
     {
       "path": "web/plugin-dist/source-inputs.json",
-      "sha256": "126be84267986ec0db6726599bc706f3aa0d9b6fcab86d5d55919b709e50a676"
+      "sha256": "416eb54c65e871f67378f6c398b987e4a5b3a5835f0dc09ca9f6bd5e0d3eb3c4"
     },
     {
       "path": "web/pnpm-lock.yaml",
@@ -130,7 +130,7 @@
     },
     {
       "path": "web/src/components/app-shell.tsx",
-      "sha256": "572cbc09cee92b7cadba2249c479dee7369a486bc61afdb10c0d8cdd4a238817"
+      "sha256": "3418716db58f46be360a40daf57b462a67bf3a97e991f8068c7025e622556a68"
     },
     {
       "path": "web/src/components/app.tsx",
@@ -138,7 +138,7 @@
     },
     {
       "path": "web/src/components/candidate-application.tsx",
-      "sha256": "75d79a767809b31f9202a7cd7e59196e5eb089b4e11c71319c1a52bc63adef4e"
+      "sha256": "67f3d7090a1972e369bd4af06f907673a773e91c12606e9c7ec3594876e85102"
     },
     {
       "path": "web/src/components/common/AnimatedNumber.tsx",
@@ -174,7 +174,7 @@
     },
     {
       "path": "web/src/components/modules/channel/Card.tsx",
-      "sha256": "02b152ca9db440dee00eb1c3ade3afb1ae30facd7b9225e85e316655c3b29832"
+      "sha256": "e2007493734a3a13171ac562ad19ebc61046467c2bc5f4ba4b2d803807b35b5f"
     },
     {
       "path": "web/src/components/modules/channel/Form.tsx",
@@ -518,7 +518,7 @@
     },
     {
       "path": "web/src/globals.css",
-      "sha256": "24678152a52c6c236eb43df67575aefd79f05e2336bd927e62da71d76cfa9049"
+      "sha256": "37601098e03e4e95d241158923d57583cd10bc4ade74530206bf239cffb163b2"
     },
     {
       "path": "web/src/hooks/useClickOutside.tsx",
@@ -1353,13 +1353,13 @@
   "artifacts": [
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "649cf01a66dd76ad6b6edd6d576f14a7ec10a44e3765bc20164c429fce515314"
+      "sha256": "023e3e7fa4e3b27366a26087a8e80c870eaaaf8f0dbf8140d21cd9d1a4be9e5a"
     }
   ],
   "styles": [
     {
       "path": "web/plugin-dist/client-styles.css",
-      "sha256": "014fa9e1d7080da88b258a64badfecb44936c4a1301e461ab9a23b9ea1711ae6",
+      "sha256": "c76d1e29b1c033089ae0b37006e5067fe03cdc0f163cac2d0c3989250c0cbde0",
       "sonnerSha256": "8de8bfdfd239eacd5fbdbac152096735dc8e9dac32da5fcf7ddae6dd08e54a80",
       "embeddedInClient": true
     }

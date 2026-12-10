@@ -233,6 +233,11 @@ html.dark,
   }
 }
 
+.octo-switch-toaster[data-sonner-toaster] {
+  position: absolute;
+  pointer-events: auto;
+}
+
 .octo-root:not(.dark) {
   --octo-toolbar-fill: linear-gradient(180deg, color-mix(in oklab, var(--sidebar-primary) 92%, var(--card)) 0%, color-mix(in oklab, var(--sidebar-primary) 68%, var(--card)) 100%);
   --octo-toolbar-edge: color-mix(in oklab, var(--sidebar-primary) 80%, var(--sidebar-border));

@@ -47,7 +47,7 @@ function NavigationTooltip({ children, label }: { children: ReactNode; label: st
 }
 
 // AppShell 作为普通用户界面的稳定布局层，统一渲染导航、顶栏和页面内容。
-export function AppShell({ children, actions, embedded = false, version }: { children: ReactNode; actions?: ReactNode; embedded?: boolean; version?: string }) {
+export function AppShell({ children, actions, notice, embedded = false, version }: { children: ReactNode; actions?: ReactNode; notice?: ReactNode; embedded?: boolean; version?: string }) {
     const currentPage = useAppStore((state) => state.currentPage);
     const direction = useAppStore((state) => state.direction);
     const setCurrentPage = useAppStore((state) => state.setCurrentPage);
@@ -157,7 +157,8 @@ export function AppShell({ children, actions, embedded = false, version }: { chi
                 </div>
             </div>
 
-            <header className="octo-page-header my-3 flex flex-none items-center gap-x-2 px-2 md:my-6">
+            <header className="octo-page-header relative my-3 flex flex-none items-center gap-x-2 px-2 md:my-6">
+                {notice && <div className="pointer-events-none absolute inset-x-0 top-0 z-60">{notice}</div>}
                 <Logo size={48} />
                 <div className="min-w-0 flex-1 overflow-hidden">
                     <AnimatePresence mode="wait" custom={direction}>
