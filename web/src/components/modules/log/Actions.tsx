@@ -34,7 +34,9 @@ export function LogActions() {
         };
         const keydown = (event: KeyboardEvent) => {
             if (event.defaultPrevented || event.isComposing || event.altKey || event.shiftKey || event.ctrlKey === event.metaKey || event.key.toLowerCase() !== 'f') return;
-            if (surface.hidden || surface.inert || !event.composedPath().includes(surface)) return;
+            // 只看插件是否可见, 不看按键来源: 点击空白处后焦点落在 body, 要求事件在
+            // 插件内部会漏掉这次快捷键。
+            if (surface.hidden || surface.inert) return;
             if (surface.querySelector('dialog[open], [role="dialog"]:not([data-state="closed"]):not([data-slot="popover-content"])')) return;
             event.preventDefault(); event.stopPropagation();
             setSearchOpen(true);

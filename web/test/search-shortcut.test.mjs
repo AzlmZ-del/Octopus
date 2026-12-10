@@ -132,9 +132,22 @@ test('the plugin dialog shell is not mistaken for an open editor', async () => {
   assert.equal(editing.press().defaultPrevented, false, 'a nested open dialog must block the shortcut');
 });
 
-test('Ctrl+F only reacts to keys inside the plugin surface', async () => {
+test('Ctrl+F still fires when focus sits outside the plugin', async () => {
   const f = await fixture('channel');
-  assert.equal(f.press({ outside: true }).defaultPrevented, false, 'keys typed elsewhere must pass through');
+  // Clicking empty space moves focus to <body>, so the key event no longer
+  // originates inside the plugin. The reference gates on visibility only, and so
+  // must this: otherwise the shortcut dies until the user clicks the panel again.
+  const event = f.press({ outside: true });
+  assert.equal(event.defaultPrevented, true, 'the shortcut must still fire after clicking empty space');
+  assert.deepEqual(f.focused, ['focus', 'select']);
+});
+
+test('a hidden or inert plugin ignores the shortcut', async () => {
+  for (const flag of ['hidden', 'inert']) {
+    const f = await fixture('channel');
+    f.shell[flag] = true;
+    assert.equal(f.press().defaultPrevented, false, `${flag} surface must not react`);
+  }
 });
 
 test('Ctrl+F is ignored on pages without a search box and while composing', async () => {

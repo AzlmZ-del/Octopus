@@ -121,11 +121,12 @@ function useSearchShortcut(input: React.RefObject<HTMLInputElement | null>, setE
             if (!SEARCH_PAGES.includes(readCurrentPage())) return;
             const field = input.current;
             if (!field?.isConnected) return;
-            // 插件整体挂在一个 role="dialog" 的浮窗里, 所以不能把任何 dialog 都当成
-            // 编辑弹层: 只跳过真正打开的内层弹层, 并要求按键发生在当前界面内。
+            // 参考版只看插件是否可见, 不看按键来自哪个节点: 点击空白处后焦点会落到
+            // body, 若要求事件在插件内部就会漏掉这次快捷键。
             const surface = field.closest<HTMLElement>('[data-octopus-candidate]');
             if (!surface || surface.hidden || surface.inert) return;
-            if (!event.composedPath().includes(surface)) return;
+            // 插件整体挂在一个 role="dialog" 的浮窗里, 不能把任何 dialog 都当成编辑弹层,
+            // 只跳过真正打开的内层弹层。
             const editing = Array.from(surface.querySelectorAll('dialog[open], [role="dialog"]:not([data-state="closed"]):not([data-slot="popover-content"]), [role="alertdialog"], [role="listbox"]'))
                 .some(node => !node.closest('[data-octo-dialog-state="closed"], [data-state="closed"]'));
             if (editing) return;

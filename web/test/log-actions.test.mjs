@@ -169,14 +169,16 @@ test('clear state survives action remount while the request completes', async ()
     assert.equal(f.find(node => node.props?.role === 'alert').props.children, 'Could not clear logs. Try again.');
 });
 
-test('Ctrl/Cmd+F is restricted to its own visible surface and releases queued focus on disposal', async () => {
+test('Ctrl/Cmd+F follows the plugin surface visibility and releases queued focus on disposal', async () => {
     const f = await fixture(), cleanups = f.effects();
     assert.equal(f.press().prevented, true); f.flush(); assert.equal(f.field.focused, 1); assert.equal(f.field.selected, 1);
     assert.equal(f.press({ ctrlKey: false, metaKey: true }).prevented, true); f.flush(); assert.equal(f.field.focused, 2);
-    assert.equal(f.press({ composedPath: () => [{}] }).prevented, undefined);
+    // Clicking empty space moves focus to <body>; the reference gates on surface
+    // visibility rather than event origin, so the shortcut must still fire.
+    assert.equal(f.press({ composedPath: () => [{}] }).prevented, true); f.flush(); assert.equal(f.field.focused, 3);
     for (const extra of [{ altKey: true }, { shiftKey: true }, { isComposing: true }, { defaultPrevented: true }, { metaKey: true }]) assert.equal(f.press(extra).prevented, undefined);
     f.surface.hidden = true; assert.equal(f.press().prevented, undefined); f.surface.hidden = false;
     f.surface.overlay = {}; assert.equal(f.press().prevented, undefined); f.surface.overlay = null;
-    f.press(); f.surface.inert = true; f.flush(); assert.equal(f.field.focused, 2); f.surface.inert = false;
+    f.press(); f.surface.inert = true; f.flush(); assert.equal(f.field.focused, 3); f.surface.inert = false;
     f.press(); cleanups.forEach(fn => fn()); assert.equal(f.frames.size, 0); assert.equal(f.listeners.size, 0);
 });
