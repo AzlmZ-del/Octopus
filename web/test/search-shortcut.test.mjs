@@ -1,0 +1,123 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { SourceTextModule, SyntheticModule, createContext } from 'node:vm';
+import ts from 'typescript';
+
+// Ctrl+F must read the page from the navigation store the mounted app subscribes
+// to. AppNavigationProvider creates a fresh store per mount, so reading the module
+// default store left currentPage pinned at 'home' and the shortcut never fired on
+// channel/group.
+async function fixture(initialPage) {
+  let page = initialPage;
+  const listeners = [];
+  const focused = [];
+  const doc = {
+    addEventListener: (type, fn) => { if (type === 'keydown') listeners.push(fn); },
+    removeEventListener: () => {},
+    querySelectorAll: () => [],
+  };
+  const field = {
+    isConnected: true, ownerDocument: doc,
+    getRootNode: () => doc,
+    focus: () => focused.push('focus'),
+    select: () => focused.push('select'),
+  };
+  const context = createContext({
+    requestAnimationFrame: fn => { fn(); return 1; },
+    cancelAnimationFrame: () => {},
+    document: doc,
+  });
+  context.window = context;
+  context.window.requestAnimationFrame = fn => { fn(); return 1; };
+  context.window.cancelAnimationFrame = () => {};
+  // React stand-in that keeps useState/useRef/useEffect/useCallback semantics minimal
+  // but runs effects synchronously so the keydown listener is registered.
+  const states = [];
+  let cursor = 0;
+  const refs = [];
+  const imports = {
+    react: {
+      createContext: () => ({ Provider: 'Provider' }),
+      createElement: (type, props) => ({ type, props }),
+      useContext: () => null,
+      // The search input ref must point at the fake field so the hook can register.
+      useRef: value => { const i = cursor++; if (value === null) return refs[i] ??= { current: field }; return refs[i] ??= { current: value }; },
+      useState: init => { const i = cursor++; if (!(i in states)) states[i] = init; return [states[i], value => { states[i] = value; }]; },
+      useEffect: fn => { fn(); },
+      useCallback: fn => fn,
+      useId: () => 'id',
+    },
+    zustand: {
+      createStore: () => {
+        const state = { currentPage: page, searchTerms: {}, layouts: {}, sortOrders: {}, channelFilter: 'all', groupFilter: 'all', modelFilter: 'all', setSearchTerm() {}, setLayout() {}, setSort() {}, setChannelFilter() {}, setGroupFilter() {}, setModelFilter() {} };
+        const store = () => state;
+        store.getState = () => state;
+        store.subscribe = () => () => {};
+        return store;
+      },
+      useStore: (store, selector) => selector(store.getState()),
+    },
+    'zustand/middleware': { persist: init => init },
+    'react/jsx-runtime': { jsx: (type, props) => ({ type, props }), jsxs: (type, props) => ({ type, props }) },
+    'lucide-react': Object.fromEntries(['LayoutGrid', 'List', 'Plus', 'Search', 'SlidersHorizontal', 'X'].map(n => [n, n])),
+    'use-intl': { useTranslations: () => key => key },
+    '@/components/ui/morphing-dialog': Object.fromEntries(['MorphingDialog', 'MorphingDialogContainer', 'MorphingDialogContent', 'MorphingDialogTrigger'].map(n => [n, n])),
+    '@/components/ui/popover': { Popover: 'Popover', PopoverContent: 'PopoverContent', PopoverTrigger: 'PopoverTrigger' },
+    '@/components/ui/tooltip': Object.fromEntries(['Tooltip', 'TooltipContent', 'TooltipTrigger'].map(n => [n, n])),
+    '@/components/ui/button': { buttonVariants: () => '' },
+    '@/lib/utils': { cn: (...items) => items.filter(Boolean).join(' ') },
+    '@/stores/app': {
+      useAppStore: selector => selector({ currentPage: page }),
+      useCurrentPageRef: () => () => page,
+    },
+  };
+  const code = ts.transpileModule(readFileSync(new URL('../src/components/common/PageActions.tsx', import.meta.url), 'utf8'), {
+    compilerOptions: { jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
+  }).outputText;
+  const module = new SourceTextModule(code, { context });
+  await module.link(name => {
+    const values = imports[name];
+    assert.ok(values, name);
+    return new SyntheticModule(Object.keys(values), function () { for (const [k, v] of Object.entries(values)) this.setExport(k, v); }, { context });
+  });
+  await module.evaluate();
+  cursor = 0;
+  const tree = module.namespace.PageActions({
+    searchTerm: '', onSearchTermChange() {}, layout: 'grid', onLayoutChange() {},
+    sortOptions: [], sortValue: '', onSortChange() {},
+    filterOptions: [], filterValue: '', onFilterChange() {},
+    children: null,
+  });
+  return {
+    field, focused, tree,
+    setPage: value => { page = value; },
+    press(overrides = {}) {
+      const event = {
+        defaultPrevented: false, isComposing: false, ctrlKey: true, altKey: false, metaKey: false, shiftKey: false,
+        key: 'f', preventDefault() { this.defaultPrevented = true; }, stopPropagation() {},
+        ...overrides,
+      };
+      for (const fn of listeners) fn(event);
+      return event;
+    },
+  };
+}
+
+test('Ctrl+F expands the search field on channel and group pages', async () => {
+  for (const page of ['channel', 'group']) {
+    const f = await fixture(page);
+    const event = f.press();
+    assert.equal(event.defaultPrevented, true, `${page}: Ctrl+F must be handled`);
+  }
+});
+
+test('Ctrl+F is ignored on pages without a search box and while composing', async () => {
+  const home = await fixture('home');
+  assert.equal(home.press().defaultPrevented, false, 'home has no search field');
+
+  const channel = await fixture('channel');
+  assert.equal(channel.press({ isComposing: true }).defaultPrevented, false, 'IME composition must pass through');
+  assert.equal(channel.press({ ctrlKey: false, key: 'f' }).defaultPrevented, false, 'plain f must type normally');
+  assert.equal(channel.press({ shiftKey: true }).defaultPrevented, false, 'Ctrl+Shift+F is not the shortcut');
+});

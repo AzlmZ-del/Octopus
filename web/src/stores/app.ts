@@ -1,4 +1,4 @@
-import { createContext, createElement, useContext, useState, type ReactNode } from 'react';
+import { createContext, createElement, useCallback, useContext, useState, type ReactNode } from 'react';
 import { createStore, useStore } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { LucideIcon } from 'lucide-react';
@@ -56,7 +56,10 @@ export function useAppStore<T>(selector: (state: AppState) => T): T {
     return useStore(useContext(NavigationContext) ?? defaultStore, selector);
 }
 
-// getCurrentPage 供事件监听等非渲染场景读取当前页, 与导航 store 同源。
-export function getCurrentPage(): Page {
-    return defaultStore.getState().currentPage;
+// useCurrentPageRef 返回稳定的读取函数, 供事件监听等非渲染场景取当前页。
+// 必须走组件已订阅的 store: AppNavigationProvider 每次挂载都会新建实例,
+// 直接读模块默认 store 会永远停在初始页。
+export function useCurrentPageRef(): () => Page {
+    const store = useContext(NavigationContext) ?? defaultStore;
+    return useCallback(() => store.getState().currentPage, [store]);
 }

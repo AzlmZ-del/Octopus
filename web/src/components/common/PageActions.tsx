@@ -13,7 +13,7 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { buttonVariants } from '@/components/ui/button';
-import { getCurrentPage, useAppStore } from '@/stores/app';
+import { useCurrentPageRef } from '@/stores/app';
 import { cn } from '@/lib/utils';
 
 interface PageActionOption {
@@ -112,13 +112,13 @@ const SEARCH_PAGES = ['channel', 'group', 'log'];
 
 // useSearchShortcut 在列表页按 Ctrl+F 展开搜索框并聚焦, 编辑弹层打开时不拦截。
 function useSearchShortcut(input: React.RefObject<HTMLInputElement | null>, setExpanded: (value: boolean) => void) {
-    const currentPage = useAppStore((state) => state.currentPage);
+    const readCurrentPage = useCurrentPageRef();
     useEffect(() => {
         const doc = input.current?.ownerDocument ?? document;
         let frame = 0;
         const search = (event: KeyboardEvent) => {
             if (event.defaultPrevented || event.isComposing || !event.ctrlKey || event.altKey || event.metaKey || event.shiftKey || event.key.toLowerCase() !== 'f') return;
-            if (!SEARCH_PAGES.includes(getCurrentPage())) return;
+            if (!SEARCH_PAGES.includes(readCurrentPage())) return;
             const field = input.current;
             if (!field?.isConnected) return;
             const root = field.getRootNode() as Document | ShadowRoot;
@@ -138,7 +138,7 @@ function useSearchShortcut(input: React.RefObject<HTMLInputElement | null>, setE
         };
         doc.addEventListener('keydown', search, true);
         return () => { doc.removeEventListener('keydown', search, true); window.cancelAnimationFrame(frame); };
-    }, [input, setExpanded, currentPage]);
+    }, [input, setExpanded, readCurrentPage]);
 }
 
 // useToolbarPopover 让弹层在鼠标点外部时关闭, 键盘操作时把焦点还给触发按钮。

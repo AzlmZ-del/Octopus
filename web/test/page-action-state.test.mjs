@@ -19,7 +19,7 @@ async function fixture() {
         '@/components/ui/morphing-dialog': Object.fromEntries(['MorphingDialog', 'MorphingDialogContainer', 'MorphingDialogContent', 'MorphingDialogTrigger'].map(name => [name, name])),
         '@/components/ui/popover': { Popover: 'Popover', PopoverContent: 'PopoverContent', PopoverTrigger: 'PopoverTrigger' },
         '@/components/ui/tooltip': Object.fromEntries(['Tooltip', 'TooltipContent', 'TooltipTrigger'].map(name => [name, name])),
-        '@/stores/app': { useAppStore: () => 'channel', getCurrentPage: () => 'channel' },
+        '@/stores/app': { useAppStore: () => 'channel', useCurrentPageRef: () => () => 'channel' },
         '@/components/ui/button': { buttonVariants() {} }, '@/lib/utils': { cn() {} },
     };
     const code = ts.transpileModule(readFileSync(new URL('../src/components/common/PageActions.tsx', import.meta.url), 'utf8'), { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
