@@ -1,10 +1,10 @@
-import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from 'recharts';
 import { useTranslations } from 'use-intl';
 import { useStatsDaily, useStatsHourly, type StatsMetricsFormatted } from '@/api/stats';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { AnimatedNumber } from '@/components/common/AnimatedNumber';
-import { formatCount, formatMoney } from '@/lib/utils';
+import { formatCount, formatInteger, formatMoney } from '@/lib/utils';
 import { useTheme } from '@/provider/theme';
 import { PERIOD_SEQUENCE, periodSinceDate, useHomeViewStore } from './store';
 import { MetricTabs } from './metric-tabs';
@@ -61,44 +61,39 @@ export function StatsChart() {
     }, [metricType, resolvedTheme]);
     const periodLabel = { '1': t('period.today'), '7': t('period.last7Days'), '30': t('period.last30Days'), all: t('period.all') }[period];
     const summary = [
-        { label: t('totalRequests'), metric: formatCount(source.reduce((sum, item) => sum + item.stat.request_count.raw, 0)) },
+        { label: t('totalRequests'), metric: formatInteger(source.reduce((sum, item) => sum + item.stat.request_count.raw, 0)) },
         { label: t('totalCost'), metric: formatMoney(source.reduce((sum, item) => sum + item.stat.total_cost.raw, 0)) },
         { label: t('totalTokens'), metric: formatCount(source.reduce((sum, item) => sum + item.stat.total_token.raw, 0)) },
     ];
 
     return (
-        <div ref={chartRef} className="rounded-3xl bg-card border-border border pt-2 pb-0 text-card-foreground">
-            <div className="px-4 pb-2 space-y-2">
-                <div className="flex justify-between items-center">
+        <div ref={chartRef} className="octo-trend-card rounded-3xl bg-card border-border border pt-3 pb-0 text-card-foreground">
+            <div className="octo-trend-head px-4 pb-3 space-y-3">
+                <div className="octo-trend-bar">
                     <h3 className="font-semibold text-base">{t('title')}</h3>
                     <MetricTabs value={metricType} onChange={setMetricType} />
                 </div>
 
-                <div className="flex justify-between items-start">
-                    <div className="flex gap-2 text-sm">
-                        {summary.map(({ label, metric }, index) => (
-                            <Fragment key={label}>
-                                {index > 0 && <div className="w-px bg-border self-stretch" />}
-                                <div>
-                                    <div className="text-xs text-muted-foreground">{label}</div>
-                                    <div className="text-xl font-semibold">
-                                        <AnimatedNumber value={metric.formatted.value} />
-                                        <span className="ml-0.5 text-sm text-muted-foreground">{metric.formatted.unit}</span>
-                                    </div>
+                <div className="octo-trend-summary">
+                    <div className="octo-trend-kpis">
+                        {summary.map(({ label, metric }) => (
+                            <div key={label} className="octo-trend-kpi">
+                                <div className="text-xs text-muted-foreground">{label}</div>
+                                <div className="octo-trend-kpi-val tabular-nums">
+                                    <AnimatedNumber value={metric.formatted.value} />
+                                    {metric.formatted.unit && <span className="octo-trend-kpi-unit">{metric.formatted.unit}</span>}
                                 </div>
-                            </Fragment>
+                            </div>
                         ))}
                     </div>
-                    <div
-                        className="flex gap-2 text-sm cursor-pointer hover:opacity-80 transition-opacity"
-                        // 周期在首页三处共用, 此处切换会同时改变顶部汇总与下方榜单的统计范围。
+                    <button
+                        type="button"
+                        className="octo-trend-period"
                         onClick={() => setPeriod(PERIOD_SEQUENCE[(PERIOD_SEQUENCE.indexOf(period) + 1) % PERIOD_SEQUENCE.length])}
                     >
-                        <div>
-                            <div className="text-xs text-muted-foreground">{t('timePeriod')}</div>
-                            <div className="text-base font-semibold">{periodLabel}</div>
-                        </div>
-                    </div>
+                        <span className="octo-trend-period-label">{t('timePeriod')}</span>
+                        <span className="octo-trend-period-value">{periodLabel}</span>
+                    </button>
                 </div>
             </div>
 
@@ -117,7 +112,7 @@ export function StatsChart() {
                         tickLine={false}
                         axisLine={false}
                         tickFormatter={(value) => {
-                            const formatted = metricType === 'cost' ? formatMoney(value) : formatCount(value);
+                            const formatted = metricType === 'cost' ? formatMoney(value) : metricType === 'count' ? formatInteger(value) : formatCount(value);
                             return `${formatted.formatted.value}${formatted.formatted.unit}`;
                         }}
                     />

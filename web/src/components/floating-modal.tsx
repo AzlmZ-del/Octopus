@@ -119,7 +119,9 @@ export function CandidateFloatingModal({ host, options, open = true, onClose, tr
     if (!open) { closeDialog(); return; }
     if (!dialog.open) dialog.showModal();
     try {
-      if (!disposeRef.current) disposeRef.current = mount(node, latest.current.host, latest.current.options);
+      if (!disposeRef.current) disposeRef.current = mount(node, latest.current.host, latest.current.options, () => {
+        if (latest.current.open && dialogRef.current?.open) latest.current.onClose();
+      });
       else setVisible(node, true);
     } catch (error) {
       dialog.close();

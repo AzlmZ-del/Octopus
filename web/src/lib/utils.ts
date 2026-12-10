@@ -21,6 +21,10 @@ export function formatCount(num: number | undefined): { raw: number, formatted: 
     formatted: formatNumber(num, [1000000000, 1000000, 1000, 1], ['', 'B', 'M', 'K', '', '']),
   };
 }
+export function formatInteger(num: number | undefined): { raw: number, formatted: { value: string, unit: string } } {
+  return { raw: num ?? 0, formatted: { value: Math.round(num ?? 0).toString(), unit: '' } };
+}
+
 export function formatMoney(num: number | undefined): { raw: number, formatted: { value: string, unit: string } } {
   return {
     raw: num ?? 0,

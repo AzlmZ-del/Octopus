@@ -195,4 +195,84 @@ html.dark,
     bottom: 10%;
     left: 5%;
   }
+
+  [data-octopus-candidate]::before,
+  [data-octopus-candidate]::after {
+    content: '';
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    opacity: 0.52;
+    z-index: -1;
+  }
+
+  [data-octopus-candidate]::before {
+    width: 460px;
+    height: 460px;
+    top: -4%;
+    right: 2%;
+    background: radial-gradient(circle at 40% 40%, oklch(72% .075 148 / .34) 0%, oklch(72% .06 148 / .12) 42%, transparent 72%);
+  }
+
+  [data-octopus-candidate]::after {
+    width: 420px;
+    height: 420px;
+    bottom: -4%;
+    left: 0%;
+    background: radial-gradient(circle at 50% 50%, oklch(82% .04 195 / .3) 0%, oklch(82% .03 195 / .1) 44%, transparent 72%);
+  }
+
+  [data-octopus-candidate].dark::before {
+    opacity: 0.42;
+    background: radial-gradient(circle at 40% 40%, oklch(62% .11 152 / .24) 0%, oklch(50% .08 152 / .08) 45%, transparent 72%);
+  }
+
+  [data-octopus-candidate].dark::after {
+    opacity: 0.38;
+    background: radial-gradient(circle at 50% 50%, oklch(55% .07 195 / .2) 0%, oklch(45% .05 195 / .06) 46%, transparent 72%);
+  }
+}
+
+.octo-total-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.octo-total-card { min-width: 0; display: flex; flex-direction: column; padding: 1rem 1.125rem; gap: .75rem; }
+.octo-total-heading { display: flex; align-items: center; gap: .5rem; padding-bottom: .625rem; border-bottom: 1px solid color-mix(in oklab, var(--border) 60%, transparent); min-width: 0; }
+.octo-total-items { display: grid; grid-template-columns: 1fr; gap: .75rem; min-width: 0; }
+.octo-total-item { display: flex; align-items: center; gap: .625rem; min-width: 0; }
+.octo-total-icon { width: 2.25rem; height: 2.25rem; }
+.octo-total-copy { flex: 1; display: flex; flex-direction: column; gap: .125rem; min-width: 0; }
+.octo-total-label { line-height: 1.25; }
+.octo-total-value { display: flex; align-items: baseline; gap: .25rem; white-space: nowrap; min-width: 0; font-variant-numeric: tabular-nums; }
+.octo-total-num { font-size: 1.25rem; line-height: 1.2; }
+
+@container home (width < 56rem) {
+  .octo-total-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .octo-total-card { padding: .875rem 1rem; gap: .625rem; }
+  .octo-total-items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem; }
+}
+
+@container home (width < 30rem) {
+  .octo-total-grid { grid-template-columns: 1fr; gap: .625rem; }
+  .octo-total-card { padding: .75rem .875rem; gap: .5rem; }
+  .octo-total-icon { width: 2rem; height: 2rem; }
+  .octo-total-num { font-size: 1.125rem; }
+}
+
+.octo-trend-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.octo-trend-summary { display: flex; align-items: flex-end; justify-content: space-between; gap: .75rem 1rem; flex-wrap: wrap; }
+.octo-trend-kpis { display: flex; align-items: stretch; gap: .75rem 1.25rem; flex-wrap: wrap; min-width: 0; }
+.octo-trend-kpi { display: flex; flex-direction: column; gap: .125rem; min-width: 0; }
+.octo-trend-kpi + .octo-trend-kpi { padding-left: 1rem; border-left: 1px solid color-mix(in oklab, var(--border) 70%, transparent); }
+.octo-trend-kpi-val { display: inline-flex; align-items: baseline; gap: .25rem; font-size: 1.25rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.octo-trend-kpi-unit { font-size: .75rem; font-weight: 500; color: var(--muted-foreground); }
+.octo-trend-period { display: inline-flex; flex-direction: column; align-items: flex-end; gap: .125rem; padding: .3125rem .625rem; border-radius: .75rem; border: 1px solid color-mix(in oklab, var(--border) 80%, transparent); background: color-mix(in oklab, var(--muted) 45%, transparent); color: inherit; font: inherit; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; margin-left: auto; }
+.octo-trend-period:hover { background: var(--muted); border-color: var(--border); }
+.octo-trend-period:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.octo-trend-period-label { font-size: .6875rem; line-height: 1.1; color: var(--muted-foreground); }
+.octo-trend-period-value { font-size: .875rem; font-weight: 600; line-height: 1.25; color: var(--card-foreground); }
+
+@container home (width < 34rem) {
+  .octo-trend-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; width: 100%; }
+  .octo-trend-kpi + .octo-trend-kpi { padding-left: .5rem; }
+  .octo-trend-kpi-val { font-size: 1.0625rem; }
+  .octo-trend-period { flex-direction: row; align-items: center; gap: .375rem; margin-left: 0; }
 }

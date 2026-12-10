@@ -182,6 +182,26 @@ test('invalid mount options are rejected before DOM allocation or query construc
   f.api.unmount(f.container);
 });
 
+test('app close callback stays instance-owned across visibility and host updates', async () => {
+  const f = await fixture();
+  let closed = 0;
+  const onClose = () => closed++;
+  for (const invalid of [null, true, {}, 'close']) assert.throws(() => f.api.mount(f.container, undefined, { page: 'app' }, invalid), /callback/);
+  assert.equal(f.allocatedNodes.length, 0);
+  f.api.mount(f.container, undefined, { page: 'app' }, onClose);
+  const app = () => findType(f.events.filter(event => event[0] === 'render').at(-1)[2], 'CandidateApplication');
+  assert.equal(app().props.onClose, onClose);
+  f.api.setVisible(f.container, false);
+  f.api.updateHost(f.container, { locale: 'en' });
+  assert.equal(app().props.onClose, onClose);
+  assert.equal(app().props.active, false);
+  f.commit();
+  f.api.setVisible(f.container, true);
+  app().props.onClose();
+  assert.equal(closed, 1);
+  f.api.unmount(f.container);
+});
+
 test('visibility immediately updates surface and model active without replacing owned identities', async () => {
   const f = await fixture();
   const dispose = f.api.mount(f.container, undefined, { page: 'model' });

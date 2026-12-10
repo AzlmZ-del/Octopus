@@ -3097,6 +3097,7 @@
     "src/components/modules/home/chart.tsx",
     "src/components/modules/home/index.tsx",
     "src/components/modules/home/metric-tabs.tsx",
+    "src/components/modules/home/rank.css",
     "src/components/modules/home/rank.tsx",
     "src/components/modules/home/store.ts",
     "src/components/modules/home/total.tsx",
@@ -4196,6 +4197,7 @@
         "src/components/modules/home/chart.tsx",
         "src/components/modules/home/index.tsx",
         "src/components/modules/home/metric-tabs.tsx",
+        "src/components/modules/home/rank.css",
         "src/components/modules/home/rank.tsx",
         "src/components/modules/home/store.ts",
         "src/components/modules/home/total.tsx",
@@ -5292,6 +5294,7 @@
     "src/components/modules/home/chart.tsx",
     "src/components/modules/home/index.tsx",
     "src/components/modules/home/metric-tabs.tsx",
+    "src/components/modules/home/rank.css",
     "src/components/modules/home/rank.tsx",
     "src/components/modules/home/store.ts",
     "src/components/modules/home/total.tsx",
@@ -6102,19 +6105,19 @@
   "styles": [
     {
       "path": "web/plugin-dist/client-styles.css",
-      "sha256": "80626fb0fba3dc61d0d202166e59467170f2f0acadd902c35844a7adb8d38595",
+      "sha256": "eb45fc0524e6850becc6ba235b312c8c75b0a4f02c31000e37cb0d3519b45297",
       "sonnerSha256": "8de8bfdfd239eacd5fbdbac152096735dc8e9dac32da5fcf7ddae6dd08e54a80",
       "embeddedInClient": true
     }
   ],
   "sourceMap": {
     "path": "client.js.map",
-    "sha256": "bcb4ff53c8ab03c9c0baed5295328b28446b953a700a350f0510b0bf69004c5a"
+    "sha256": "52536df36be2872d4880d886a94326fdb8782fb0124a842d594dda7975007562"
   },
   "artifacts": [
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "bcb4ff53c8ab03c9c0baed5295328b28446b953a700a350f0510b0bf69004c5a"
+      "sha256": "52536df36be2872d4880d886a94326fdb8782fb0124a842d594dda7975007562"
     }
   ],
   "wrapper": "ModuleLoader registration is authored in web/scripts/build-plugin.mjs"

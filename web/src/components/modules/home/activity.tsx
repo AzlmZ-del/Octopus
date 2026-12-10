@@ -21,18 +21,13 @@ export function Activity() {
     const [tooltip, setTooltip] = useState<ActivityDay & { x: number; y: number; visible: boolean } | null>(null);
     const [edges, setEdges] = useState({ atStart: true, atEnd: true }); // 横向滚动是否已抵达两端。
 
-    // 自本周向前推 53 周的周日起逐日铺满 54 列; 今天之后的日期为 null, 只占位不渲染格子。
-    // 378 次 dayjs 运算加建表, 只应随统计数据变化重算。
-    const days = useMemo<(ActivityDay | null)[]>(() => {
+    const days = useMemo<ActivityDay[]>(() => {
         if (!stats) return [];
         const byDate = new Map(stats.map((stat) => [stat.date, stat]));
-        const today = dayjs();
-        const start = today.subtract(today.day() + 53 * 7, 'day');
+        const start = dayjs().subtract(377, 'day');
 
         return Array.from({ length: 54 * 7 }, (_, index) => {
-            const date = start.add(index, 'day');
-            if (date.isAfter(today, 'day')) return null;
-            const dateStr = date.format('YYYYMMDD');
+            const dateStr = start.add(index, 'day').format('YYYYMMDD');
             return { dateStr, formatted: byDate.get(dateStr) ?? null };
         });
     }, [stats]);
@@ -41,22 +36,37 @@ export function Activity() {
     const checkScroll = () => {
         const node = scrollRef.current;
         if (!node) return;
-        setEdges({
-            atStart: node.scrollLeft <= 1,
-            atEnd: Math.abs(node.scrollWidth - node.clientWidth - node.scrollLeft) <= 1,
-        });
+        const atStart = node.scrollLeft <= 1;
+        const atEnd = Math.abs(node.scrollWidth - node.clientWidth - node.scrollLeft) <= 1;
+        setEdges(previous => previous.atStart === atStart && previous.atEnd === atEnd ? previous : { atStart, atEnd });
     };
 
-    // 默认停在最右侧, 露出最近的日期; 窗口尺寸变化后重新贴右。
-    // 赋值 scrollLeft 会触发 scroll 事件, 边缘状态由 onScroll 更新, 此处无需重复计算。
     useLayoutEffect(() => {
-        const scrollToRight = () => {
-            if (!scrollRef.current) return;
-            scrollRef.current.scrollLeft = scrollRef.current.scrollWidth;
+        const node = scrollRef.current;
+        if (!node) return;
+        let frame = 0;
+        let stopped = false;
+        const align = () => {
+            if (stopped || node.clientWidth === 0) return;
+            node.scrollLeft = node.scrollWidth;
+            checkScroll();
         };
-        scrollToRight();
-        window.addEventListener('resize', scrollToRight);
-        return () => window.removeEventListener('resize', scrollToRight);
+        const schedule = () => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(align);
+        };
+        const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(schedule) : null;
+        observer?.observe(node);
+        if (node.firstElementChild) observer?.observe(node.firstElementChild);
+        window.addEventListener('resize', schedule);
+        align();
+        schedule();
+        return () => {
+            stopped = true;
+            cancelAnimationFrame(frame);
+            observer?.disconnect();
+            window.removeEventListener('resize', schedule);
+        };
     }, [days]);
 
     // 网格与悬浮状态无关: 悬浮会重渲染本组件, 但不应重建这 378 个节点。
@@ -82,8 +92,6 @@ export function Activity() {
             }}
         >
             {days.map((day, index) => {
-                if (!day) return <div key={`future-${index}`} />;
-
                 const level = maxRequestCount > 0
                     ? Math.min(4, Math.ceil((day.formatted?.request_count.raw ?? 0) * 4 / maxRequestCount))
                     : 0;
@@ -92,7 +100,8 @@ export function Activity() {
                     <div
                         key={day.dateStr}
                         data-index={index}
-                        className="rounded-sm transition-all cursor-pointer hover:scale-150"
+                        data-date={day.dateStr}
+                        className="rounded-sm transition-transform cursor-pointer hover:scale-150"
                         style={{
                             backgroundColor: level === 0 ? 'var(--muted)' : 'var(--primary)',
                             opacity: level === 0 ? 1 : level / 4,

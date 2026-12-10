@@ -7,6 +7,8 @@ import { ModelConfigPage, ModelConfigProvider } from './modules/model/config-run
 import { Toaster } from './ui/sonner';
 import { LogProvider } from './modules/log/state';
 import { LogActions } from './modules/log/Actions';
+import { useQuery } from '@tanstack/react-query';
+import { apiRequest } from '@/api/client';
 
 const Home = lazy(() => pageImports.home().then(module => ({ default: module.Home })));
 const Channel = lazy(() => pageImports.channel().then(module => ({ default: module.Channel })));
@@ -27,12 +29,17 @@ function ModelPage({ active }: { active: boolean }) {
     return <ModelConfigPage search={search} layout={layout} sort={sort} filter={filter} active={active} />;
 }
 
-export function CandidateApplication({ active, portal }: { active: boolean; portal: HTMLElement }) {
+export function CandidateApplication({ active, portal, onClose }: { active: boolean; portal: HTMLElement; onClose?: () => void }) {
     const page = useAppStore(state => state.currentPage);
+    const version = useQuery({
+        queryKey: ['plugin-version'],
+        queryFn: () => apiRequest<{ version: string }>('/api/v1/version'),
+        enabled: active,
+    });
     const visited = useRef(new Set<Page>());
     visited.current.add(page);
     const loading = <div role="status" className="p-4 text-sm text-muted-foreground">Loading…</div>;
-    return <LogProvider active={active && page === 'log'}><AppShell embedded actions={active ? <Suspense fallback={null}>
+    return <LogProvider active={active && page === 'log'}><AppShell embedded onClose={onClose} version={version.data?.version} actions={active ? <Suspense fallback={null}>
         {page === 'home' && <HomeActions />}
         {page === 'channel' && <ChannelActions />}
         {page === 'group' && <GroupActions />}

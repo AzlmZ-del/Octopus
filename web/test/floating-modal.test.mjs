@@ -29,7 +29,7 @@ async function fixture({ detached = false, mountFails = false, disposeFails = fa
   const imports = {
     react,
     'react/jsx-runtime': { jsx, jsxs: jsx },
-    '../client': { setVisible(node, visible) { events.push(['visible', node, visible]); }, mount(node, state, options) { events.push(['mount', node, state, options]); if (mountFails) throw Error('invalid options'); return () => { disposed = true; events.push('dispose'); if (disposeFails) throw Error('dispose failed'); }; }, updateHost(node, state) { events.push(['update', node, state]); } },
+    '../client': { setVisible(node, visible) { events.push(['visible', node, visible]); }, mount(node, state, options, onClose) { events.push(['mount', node, state, options, onClose]); if (mountFails) throw Error('invalid options'); return () => { disposed = true; events.push('dispose'); if (disposeFails) throw Error('dispose failed'); }; }, updateHost(node, state) { events.push(['update', node, state]); } },
   };
   const microtasks = [];
   const context = createContext({ queueMicrotask: fn => microtasks.push(fn) });
@@ -68,6 +68,24 @@ test('native modal mounts candidate with explicit host/options, updates host wit
   assert.equal(f.events.filter(item => Array.isArray(item) && item[0] === 'update').length, 2);
   f.windowListeners.get('keydown')(event());
   assert.equal(calls, 1); assert.equal(f.closes, 0);
+  f.cleanup();
+});
+
+test('header close uses the latest callback and ignores retained hidden content', async () => {
+  const f = await fixture();
+  f.render();
+  const close = f.events.find(event => Array.isArray(event) && event[0] === 'mount')[4];
+  let calls = 0;
+  f.render({ onClose: () => calls++ });
+  close();
+  assert.equal(calls, 1);
+  f.render({ open: false, onClose: () => calls++ });
+  close();
+  assert.equal(calls, 1);
+  f.render({ open: true, onClose: () => calls++ });
+  close();
+  assert.equal(calls, 2);
+  assert.equal(f.events.filter(event => Array.isArray(event) && event[0] === 'mount').length, 1);
   f.cleanup();
 });
 

@@ -20,11 +20,11 @@
 
 ## 2. 当前维护源码构建与历史来源限制
 
-历史 1.0.0 Release 及其标签已撤回。当前客户端入口为 [client-source.js](lib/client-source.js)，由 [build-web-client.mjs](scripts/build-web-client.mjs) 从 [web/src](web/src/) 的维护源码经 TypeScript/Vite 构建。业务界面使用 React/ReactDOM 19.2.8 独立根，宿主 React 通过 DSH 注入用于接入容器。构建不安装依赖，须先按 [BUILD.md](docs/BUILD.md) 冻结安装。
+当前客户端入口为 [client-source.js](lib/client-source.js)，由 [build-web-client.mjs](scripts/build-web-client.mjs) 从 [web/src](web/src/) 的维护源码经 TypeScript/Vite 构建。业务界面使用 React/ReactDOM 19.2.8 独立根，宿主 React 通过 DSH 注入用于接入容器。构建不自动安装依赖，须先用 pnpm 按锁文件冻结安装。
 
 [client-source.provenance.json](lib/client-source.provenance.json) 的 `buildType` 为 `reconstructed-typescript-bundle`，记录维护源码、锁文件、补丁、source map、构建依赖和产物摘要。当前构建清单记录 102 个实际打包包版本，均有原 139 包参考许可材料对应；样式来源另行记录。新版安装包应包含这些对应材料，并排除历史压缩客户端、`src/legacy/`、`src/dsh/` 及旧组装脚本。最终包内容及严格检查结果须以实际 tgz 验收为准。
 
-历史客户端 SHA-256 `695c4c2e2bb496f7e716788bd10baafd1ec93c74fc7259e79e0018cb88845804` 的压缩核心 UI 原始未压缩源码、精确依赖版本与构建谱系仍未证实。此前 `preserved-client-assembly` 只是保存片段的确定性拼接，不能补齐该历史来源缺口。当前维护源码及其 source map 证明当前重建实现，不能倒推原版源码已经恢复，也不证明界面、功能及交互已全部等价；调查证据见 [SOURCE-PROVENANCE.md](docs/SOURCE-PROVENANCE.md)。
+历史客户端 SHA-256 `695c4c2e2bb496f7e716788bd10baafd1ec93c74fc7259e79e0018cb88845804` 的压缩核心 UI 原始未压缩源码、精确依赖版本与构建谱系仍未证实。此前 `preserved-client-assembly` 只是保存片段的确定性拼接，不能补齐该历史来源缺口。当前维护源码及其 source map 证明当前重建实现，不能倒推原版源码已经恢复，也不证明界面、功能及交互已全部等价。
 
 ## 3. 已随仓库提供的第三方许可材料
 
@@ -112,11 +112,11 @@ npm 依赖原文按上游 `web/pnpm-lock.yaml` 的运行时闭包抓取，tarbal
 
 ## 5. 发布与验证边界
 
-当前维护源码版本的构建、回归、独立重建、严格材料校验、实际 tgz 及真实宿主验收，均需重新执行并记录，不能沿用旧实验前端或历史片段版的结果。仓库保持私有，历史 1.0.0 已撤回；后续发布按明确授权执行。
+当前维护源码版本的构建、回归、独立重建、严格材料校验、实际 tgz 及真实宿主验收，均需重新执行并记录，不能沿用旧实验前端或历史片段版的结果。仓库当前为公开仓库；后续发布按明确授权执行。
 
 1. **历史来源限制**：原压缩 bundle 的未压缩源码和精确依赖谱系仍未证实。该事实针对历史产物及片段组装版；当前源码构建应根据自身实际输入、依赖和安装包材料审查。
 2. **来源材料范围**：资料库 142 条、原参考闭包 139 包、当前产物 102 包是不同范围。当前产物的依赖证据来自生成清单和冻结锁文件，不能用历史包表代替。
-3. **构建与运行验收分开**：源码构建、mock/离线测试不替代实际包检查、真实 DSH 界面和真实上游/登录验证。独立重建与实际包材料核查仍在进行，最终结果和未完成项见 [RELEASE-STATUS.md](docs/RELEASE-STATUS.md)。
+3. **构建与运行验收分开**：源码构建、mock/离线测试不替代实际包检查、真实 DSH 界面和真实上游/登录验证。
 4. **Octicons 材料沿用现有文件**：版权年份按随源码保存的原文保留，未另行改变。
 
 本说明不构成已发布或完整可发布的结论。

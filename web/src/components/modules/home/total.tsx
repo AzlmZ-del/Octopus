@@ -96,32 +96,31 @@ export function Total() {
     ];
 
     return (
-        <div className="grid grid-cols-1 @xl/home:grid-cols-2 @3xl/home:grid-cols-4 gap-4">
+        <div className="octo-total-grid grid">
             {cards.map((card) => (
                 <section
                     key={card.title}
-                    className="rounded-3xl bg-card border-border border p-5 text-card-foreground flex flex-row items-center gap-4"
+                    className="octo-total-card rounded-3xl bg-card border-border border text-card-foreground"
                 >
-                    <div className="flex flex-col items-center justify-center gap-3 border-r border-border/50 pr-4 py-1 self-stretch">
-                        <card.headerIcon className="w-4 h-4" />
-                        <h3 className="font-medium text-sm [writing-mode:vertical-lr]">{card.title}</h3>
+                    <div className="octo-total-heading">
+                        <card.headerIcon className="w-4 h-4 shrink-0 text-primary" />
+                        <h3 className="font-semibold text-xs text-muted-foreground truncate">{card.title}</h3>
                     </div>
 
-                    <div className="flex flex-col gap-4 flex-1 min-w-0">
+                    <div className="octo-total-items">
                         {card.items.map((item) => (
-                            <div key={item.label} className="flex items-center gap-3">
-                                <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-primary ${item.bgColor}`}>
-                                    <item.icon className="w-5 h-5" />
+                            <div key={item.label} className="octo-total-item">
+                                <div className={`octo-total-icon rounded-xl flex items-center justify-center shrink-0 text-primary ${item.bgColor}`}>
+                                    <item.icon className="w-4 h-4" />
                                 </div>
-                                <div className="flex flex-col min-w-0">
-                                    <span className="text-xs text-muted-foreground">{item.label}</span>
-                                    <div className="flex items-baseline gap-1">
-                                        <span className="text-xl">
+                                <div className="octo-total-copy">
+                                    <span className="octo-total-label text-xs text-muted-foreground truncate">{item.label}</span>
+                                    <div className="octo-total-value tabular-nums">
+                                        <span className="octo-total-num font-bold text-card-foreground">
                                             <AnimatedNumber value={item.metric?.formatted.value} />
                                         </span>
-                                        {/* 计数在千位以下 unit 为空串, 空 span 仍是 flex 项, 会多出 gap-1 的间距。 */}
                                         {item.metric?.formatted.unit && (
-                                            <span className="text-sm text-muted-foreground">{item.metric.formatted.unit}</span>
+                                            <span className="octo-total-unit text-xs font-medium text-muted-foreground">{item.metric.formatted.unit}</span>
                                         )}
                                     </div>
                                 </div>

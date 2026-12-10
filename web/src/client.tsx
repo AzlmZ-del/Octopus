@@ -39,7 +39,7 @@ function readPage(options: unknown): 'diagnostic' | 'model' | 'log' | 'log-setti
   return input.page as NonNullable<MountOptions['page']>;
 }
 
-type Instance = { root: Root; queries: QueryClient; surface: HTMLElement; portal: HTMLElement; host: HostState; page: 'diagnostic' | 'model' | 'log' | 'log-settings' | 'app'; visible: boolean; pause: object | null; disposed: boolean; hostRelease: (() => void) | null };
+type Instance = { root: Root; queries: QueryClient; surface: HTMLElement; portal: HTMLElement; host: HostState; page: 'diagnostic' | 'model' | 'log' | 'log-settings' | 'app'; visible: boolean; pause: object | null; disposed: boolean; hostRelease: (() => void) | null; onClose?: () => void };
 
 function PauseCommit({ instance, token }: { instance: Instance; token: object | null }) {
   useEffect(() => {
@@ -62,8 +62,9 @@ function applyVisibility(instance: Instance) {
 
 const mounted = new WeakMap<HTMLElement, Instance>();
 
-export function mount(container: HTMLElement, host?: Partial<HostState>, options?: MountOptions): () => void {
+export function mount(container: HTMLElement, host?: Partial<HostState>, options?: MountOptions, onClose?: () => void): () => void {
   if (mounted.has(container)) throw new Error('Octopus candidate is already mounted in this container');
+  if (onClose !== undefined && typeof onClose !== 'function') throw new TypeError('Close callback must be a function');
   const state = mergeHost(host);
   const page = readPage(options);
   const surface = container.ownerDocument.createElement('div');
@@ -82,7 +83,7 @@ export function mount(container: HTMLElement, host?: Partial<HostState>, options
   container.appendChild(surface);
   const root = createRoot(content);
   const queries = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } } });
-  const instance = { root, queries, surface, portal, host: state, page, visible: true, pause: null, disposed: false, hostRelease: null };
+  const instance = { root, queries, surface, portal, host: state, page, visible: true, pause: null, disposed: false, hostRelease: null, onClose };
   mounted.set(container, instance);
   render(instance);
   return () => {
@@ -102,7 +103,7 @@ function render(instance: Instance) {
               <AppNavigationProvider>
               <PageActionsProvider>
               {page === 'app' ? (
-                <CandidateApplication active={visible && pause === null} portal={portal} />
+                <CandidateApplication active={visible && pause === null} portal={portal} onClose={instance.onClose} />
               ) : page === 'model' ? (
                 <ModelConfigProvider portal={portal}>
                   <ModelConfigPage active={visible && pause === null} />
