@@ -2,15 +2,15 @@
   "entry": "web/src/dsh/release-entry.ts",
   "output": "lib/client-source.js",
   "buildType": "reconstructed-typescript-bundle",
-  "sha256": "c0aea3c6dad524ce0c92d0eae0192c098ff0586c3924b0a314a79336cc2e87df",
+  "sha256": "242e3f56d9e24a889bc9017c8258c521b9dc80510162df92606d96a171f5c4e4",
   "sourceMap": {
     "path": "web/plugin-dist/client.js.map",
-    "sha256": "0a5ebc7f9b4a97b7be9fb88aab85dfb6dc29cd0e19195849eae7965ab5c7782f"
+    "sha256": "7c5c49fd8322dd0d51863dd9c79e3459e5f8e60d2d12f9ee0901afbe34b5ac80"
   },
   "lockfile": "web/pnpm-lock.yaml",
   "lockfileSha256": "d7bee1ff4ff9b24c121d056ce25260cbe43d31d168d8ebf22b09ab5f66728a93",
   "moduleManifest": "web/plugin-dist/source-inputs.json",
-  "moduleManifestSha256": "43ae441c4164b2209f26e7def28853be9d44c5e31b0a64ef6f1c26e9b04a94da",
+  "moduleManifestSha256": "e0f43a3c6b54a555a37d6154d4efe6ec69511ee1c0ed0db15d2a3c903c6701c3",
   "sources": [
     {
       "path": "lib/model-config-ui.js",
@@ -46,15 +46,15 @@
     },
     {
       "path": "web/plugin-dist/client.js",
-      "sha256": "c0aea3c6dad524ce0c92d0eae0192c098ff0586c3924b0a314a79336cc2e87df"
+      "sha256": "242e3f56d9e24a889bc9017c8258c521b9dc80510162df92606d96a171f5c4e4"
     },
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "0a5ebc7f9b4a97b7be9fb88aab85dfb6dc29cd0e19195849eae7965ab5c7782f"
+      "sha256": "7c5c49fd8322dd0d51863dd9c79e3459e5f8e60d2d12f9ee0901afbe34b5ac80"
     },
     {
       "path": "web/plugin-dist/source-inputs.json",
-      "sha256": "43ae441c4164b2209f26e7def28853be9d44c5e31b0a64ef6f1c26e9b04a94da"
+      "sha256": "e0f43a3c6b54a555a37d6154d4efe6ec69511ee1c0ed0db15d2a3c903c6701c3"
     },
     {
       "path": "web/pnpm-lock.yaml",
@@ -154,7 +154,7 @@
     },
     {
       "path": "web/src/components/common/PageActions.tsx",
-      "sha256": "396ba0f479ac9b2d4a94705f5a1a59e4e762b69fad3c96d5830cfdc896cef1cb"
+      "sha256": "1da216b64ee377d84e6657f5ea48148c80a440dcaec069d2ff7b2cf5f85a4623"
     },
     {
       "path": "web/src/components/common/ProbeButtons.tsx",
@@ -1349,7 +1349,7 @@
   "artifacts": [
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "0a5ebc7f9b4a97b7be9fb88aab85dfb6dc29cd0e19195849eae7965ab5c7782f"
+      "sha256": "7c5c49fd8322dd0d51863dd9c79e3459e5f8e60d2d12f9ee0901afbe34b5ac80"
     }
   ],
   "styles": [
