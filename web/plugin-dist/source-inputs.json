@@ -3105,6 +3105,7 @@
     "src/components/modules/log/Item.tsx",
     "src/components/modules/log/RetryHistory.tsx",
     "src/components/modules/log/filters.ts",
+    "src/components/modules/log/format-error.ts",
     "src/components/modules/log/index.tsx",
     "src/components/modules/log/state.tsx",
     "src/components/modules/login/index.tsx",
@@ -3129,11 +3130,12 @@
     "src/components/modules/scheduled-probe/targets.ts",
     "src/components/modules/setting/Appearance.tsx",
     "src/components/modules/setting/Backup.tsx",
-    "src/components/modules/setting/Info.tsx",
     "src/components/modules/setting/LLMPrice.tsx",
     "src/components/modules/setting/Log.tsx",
     "src/components/modules/setting/System.tsx",
     "src/components/modules/setting/index.tsx",
+    "src/components/source-icon.png",
+    "src/components/source-link.tsx",
     "src/components/ui/accordion.tsx",
     "src/components/ui/badge.tsx",
     "src/components/ui/button.tsx",
@@ -3177,7 +3179,10 @@
     "src/provider/locale.tsx",
     "src/provider/portal.tsx",
     "src/provider/theme.tsx",
-    "src/stores/app.ts"
+    "src/stores/app.ts",
+    "src/styles/octopus-model-card.css",
+    "src/styles/octopus-reference.css",
+    "src/styles/octopus-theme.css"
   ],
   "chunks": [
     {
@@ -3646,7 +3651,9 @@
         "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/file-text.mjs",
         "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/folder-plus.mjs",
         "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/folder-tree.mjs",
+        "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/funnel.mjs",
         "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/gauge.mjs",
+        "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/globe.mjs",
         "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/grip-vertical.mjs",
         "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/hand.mjs",
         "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/heart-crack.mjs",
@@ -3682,7 +3689,6 @@
         "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/sparkles.mjs",
         "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/square.mjs",
         "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/sun.mjs",
-        "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/tag.mjs",
         "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/trash-2.mjs",
         "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/trending-up.mjs",
         "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/triangle-alert.mjs",
@@ -4205,6 +4211,7 @@
         "src/components/modules/log/Item.tsx",
         "src/components/modules/log/RetryHistory.tsx",
         "src/components/modules/log/filters.ts",
+        "src/components/modules/log/format-error.ts",
         "src/components/modules/log/index.tsx",
         "src/components/modules/log/state.tsx",
         "src/components/modules/logo/index.tsx",
@@ -4228,11 +4235,12 @@
         "src/components/modules/scheduled-probe/targets.ts",
         "src/components/modules/setting/Appearance.tsx",
         "src/components/modules/setting/Backup.tsx",
-        "src/components/modules/setting/Info.tsx",
         "src/components/modules/setting/LLMPrice.tsx",
         "src/components/modules/setting/Log.tsx",
         "src/components/modules/setting/System.tsx",
         "src/components/modules/setting/index.tsx",
+        "src/components/source-icon.png",
+        "src/components/source-link.tsx",
         "src/components/ui/accordion.tsx",
         "src/components/ui/badge.tsx",
         "src/components/ui/button.tsx",
@@ -4275,7 +4283,10 @@
         "src/provider/locale.tsx",
         "src/provider/portal.tsx",
         "src/provider/theme.tsx",
-        "src/stores/app.ts"
+        "src/stores/app.ts",
+        "src/styles/octopus-model-card.css",
+        "src/styles/octopus-reference.css",
+        "src/styles/octopus-theme.css"
       ]
     }
   ],
@@ -4743,7 +4754,9 @@
     "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/file-text.mjs",
     "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/folder-plus.mjs",
     "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/folder-tree.mjs",
+    "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/funnel.mjs",
     "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/gauge.mjs",
+    "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/globe.mjs",
     "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/grip-vertical.mjs",
     "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/hand.mjs",
     "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/heart-crack.mjs",
@@ -4779,7 +4792,6 @@
     "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/sparkles.mjs",
     "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/square.mjs",
     "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/sun.mjs",
-    "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/tag.mjs",
     "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/trash-2.mjs",
     "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/trending-up.mjs",
     "node_modules/.pnpm/lucide-react@1.38.0_react@19.2.8/node_modules/lucide-react/dist/esm/icons/triangle-alert.mjs",
@@ -5302,6 +5314,7 @@
     "src/components/modules/log/Item.tsx",
     "src/components/modules/log/RetryHistory.tsx",
     "src/components/modules/log/filters.ts",
+    "src/components/modules/log/format-error.ts",
     "src/components/modules/log/index.tsx",
     "src/components/modules/log/state.tsx",
     "src/components/modules/logo/index.tsx",
@@ -5325,11 +5338,12 @@
     "src/components/modules/scheduled-probe/targets.ts",
     "src/components/modules/setting/Appearance.tsx",
     "src/components/modules/setting/Backup.tsx",
-    "src/components/modules/setting/Info.tsx",
     "src/components/modules/setting/LLMPrice.tsx",
     "src/components/modules/setting/Log.tsx",
     "src/components/modules/setting/System.tsx",
     "src/components/modules/setting/index.tsx",
+    "src/components/source-icon.png",
+    "src/components/source-link.tsx",
     "src/components/ui/accordion.tsx",
     "src/components/ui/badge.tsx",
     "src/components/ui/button.tsx",
@@ -5372,7 +5386,10 @@
     "src/provider/locale.tsx",
     "src/provider/portal.tsx",
     "src/provider/theme.tsx",
-    "src/stores/app.ts"
+    "src/stores/app.ts",
+    "src/styles/octopus-model-card.css",
+    "src/styles/octopus-reference.css",
+    "src/styles/octopus-theme.css"
   ],
   "scope": "inputs are processed modules; outputModules are chunk membership records, not byte-level attribution",
   "external": [
@@ -5907,7 +5924,7 @@
       "name": "lucide-react",
       "version": "1.38.0",
       "integrity": "sha512-xZCyBd/wiVUDactoCc+42TjL0aB7EBOXsuX+tjz+W/sGzw2KhHpL1NOH3FIaVUcpimvUBpIYfz34Ofj9S5JEzQ==",
-      "modules": 91,
+      "modules": 92,
       "licenseStatus": "ok"
     },
     {
@@ -6105,19 +6122,19 @@
   "styles": [
     {
       "path": "web/plugin-dist/client-styles.css",
-      "sha256": "eb45fc0524e6850becc6ba235b312c8c75b0a4f02c31000e37cb0d3519b45297",
+      "sha256": "999b84ee388cab8b395b1726b1dc697c7892a23ad49d163e4bdc3195a509594c",
       "sonnerSha256": "8de8bfdfd239eacd5fbdbac152096735dc8e9dac32da5fcf7ddae6dd08e54a80",
       "embeddedInClient": true
     }
   ],
   "sourceMap": {
     "path": "client.js.map",
-    "sha256": "52536df36be2872d4880d886a94326fdb8782fb0124a842d594dda7975007562"
+    "sha256": "7e6f0d0b475d485cafb51cc84941dd871543c9d5a1e74d630b64c610ea63b728"
   },
   "artifacts": [
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "52536df36be2872d4880d886a94326fdb8782fb0124a842d594dda7975007562"
+      "sha256": "7e6f0d0b475d485cafb51cc84941dd871543c9d5a1e74d630b64c610ea63b728"
     }
   ],
   "wrapper": "ModuleLoader registration is authored in web/scripts/build-plugin.mjs"
