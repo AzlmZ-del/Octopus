@@ -58062,8 +58062,9 @@ get: (_target, key) => {
 	function useAppStore(selector) {
 		return useStore((0, import_react$149.useContext)(NavigationContext) ?? defaultStore, selector);
 	}
-	function getCurrentPage() {
-		return defaultStore.getState().currentPage;
+	function useCurrentPageRef() {
+		const store = (0, import_react$149.useContext)(NavigationContext) ?? defaultStore;
+		return (0, import_react$149.useCallback)(() => store.getState().currentPage, [store]);
 	}
 	var import_react$149, NAV_ITEMS, NAV_ORDER, isPage, defaultStore, NavigationContext;
 	var init_app = __esmMin((() => {
@@ -58187,13 +58188,13 @@ get: (_target, key) => {
 		return useStore((0, import_react$147.useContext)(PageActionsContext) ?? defaultPageActionsStore, selector);
 	}
 	function useSearchShortcut(input, setExpanded) {
-		const currentPage = useAppStore((state) => state.currentPage);
+		const readCurrentPage = useCurrentPageRef();
 		(0, import_react$147.useEffect)(() => {
 			const doc = input.current?.ownerDocument ?? document;
 			let frame = 0;
 			const search = (event) => {
 				if (event.defaultPrevented || event.isComposing || !event.ctrlKey || event.altKey || event.metaKey || event.shiftKey || event.key.toLowerCase() !== "f") return;
-				if (!SEARCH_PAGES.includes(getCurrentPage())) return;
+				if (!SEARCH_PAGES.includes(readCurrentPage())) return;
 				const field = input.current;
 				if (!field?.isConnected) return;
 				const root = field.getRootNode();
@@ -58217,7 +58218,7 @@ get: (_target, key) => {
 		}, [
 			input,
 			setExpanded,
-			currentPage
+			readCurrentPage
 		]);
 	}
 	function useToolbarPopover() {

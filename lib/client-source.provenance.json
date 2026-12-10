@@ -2,15 +2,15 @@
   "entry": "web/src/dsh/release-entry.ts",
   "output": "lib/client-source.js",
   "buildType": "reconstructed-typescript-bundle",
-  "sha256": "a4859814987a8539cc6915216462f76ff759eb0c04d94a4dec7256b3436a86f6",
+  "sha256": "c0aea3c6dad524ce0c92d0eae0192c098ff0586c3924b0a314a79336cc2e87df",
   "sourceMap": {
     "path": "web/plugin-dist/client.js.map",
-    "sha256": "91e35c6d01a2dfd9f7a0c227465b82e85c73b89ca5481f6c64856e9cf2a5e0bb"
+    "sha256": "0a5ebc7f9b4a97b7be9fb88aab85dfb6dc29cd0e19195849eae7965ab5c7782f"
   },
   "lockfile": "web/pnpm-lock.yaml",
   "lockfileSha256": "d7bee1ff4ff9b24c121d056ce25260cbe43d31d168d8ebf22b09ab5f66728a93",
   "moduleManifest": "web/plugin-dist/source-inputs.json",
-  "moduleManifestSha256": "ea356c92782fabeed21e45b034650eed31397be0f2d533bdac97ed1c77b0ce05",
+  "moduleManifestSha256": "43ae441c4164b2209f26e7def28853be9d44c5e31b0a64ef6f1c26e9b04a94da",
   "sources": [
     {
       "path": "lib/model-config-ui.js",
@@ -46,15 +46,15 @@
     },
     {
       "path": "web/plugin-dist/client.js",
-      "sha256": "a4859814987a8539cc6915216462f76ff759eb0c04d94a4dec7256b3436a86f6"
+      "sha256": "c0aea3c6dad524ce0c92d0eae0192c098ff0586c3924b0a314a79336cc2e87df"
     },
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "91e35c6d01a2dfd9f7a0c227465b82e85c73b89ca5481f6c64856e9cf2a5e0bb"
+      "sha256": "0a5ebc7f9b4a97b7be9fb88aab85dfb6dc29cd0e19195849eae7965ab5c7782f"
     },
     {
       "path": "web/plugin-dist/source-inputs.json",
-      "sha256": "ea356c92782fabeed21e45b034650eed31397be0f2d533bdac97ed1c77b0ce05"
+      "sha256": "43ae441c4164b2209f26e7def28853be9d44c5e31b0a64ef6f1c26e9b04a94da"
     },
     {
       "path": "web/pnpm-lock.yaml",
@@ -154,7 +154,7 @@
     },
     {
       "path": "web/src/components/common/PageActions.tsx",
-      "sha256": "d3d4ca092fa9d5b5f8361566da20c8ba436e72e974a6bb9ec93b06a7903e0815"
+      "sha256": "396ba0f479ac9b2d4a94705f5a1a59e4e762b69fad3c96d5830cfdc896cef1cb"
     },
     {
       "path": "web/src/components/common/ProbeButtons.tsx",
@@ -590,7 +590,7 @@
     },
     {
       "path": "web/src/stores/app.ts",
-      "sha256": "b97d9bacbfa77dd96b55164d42867a9f910fb9aa02a0e88ebb0331b36678cb3e"
+      "sha256": "fcbfad3252bb9afde8d3da0216cef3fef6da2f38d34b2645339fc4487e05370d"
     },
     {
       "path": "web/src/styles/octopus-model-card.css",
@@ -1349,7 +1349,7 @@
   "artifacts": [
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "91e35c6d01a2dfd9f7a0c227465b82e85c73b89ca5481f6c64856e9cf2a5e0bb"
+      "sha256": "0a5ebc7f9b4a97b7be9fb88aab85dfb6dc29cd0e19195849eae7965ab5c7782f"
     }
   ],
   "styles": [
