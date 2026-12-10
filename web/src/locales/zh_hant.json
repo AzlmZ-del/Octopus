@@ -80,7 +80,9 @@
                     "free": "未配置價格"
                 }
             }
-        }
+        },
+        "search": "搜尋",
+        "create": "新建"
     },
     "common": {
         "copy": {

@@ -55,3 +55,8 @@ export function AppNavigationProvider({ children }: { children: ReactNode }) {
 export function useAppStore<T>(selector: (state: AppState) => T): T {
     return useStore(useContext(NavigationContext) ?? defaultStore, selector);
 }
+
+// getCurrentPage 供事件监听等非渲染场景读取当前页, 与导航 store 同源。
+export function getCurrentPage(): Page {
+    return defaultStore.getState().currentPage;
+}

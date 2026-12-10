@@ -80,7 +80,9 @@
                     "free": "Pricing not configured"
                 }
             }
-        }
+        },
+        "search": "Search",
+        "create": "New"
     },
     "common": {
         "copy": {
