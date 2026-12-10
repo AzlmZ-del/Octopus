@@ -99,6 +99,7 @@ async function fixture(initialPage, { openEditor = false, outerShell = true } = 
   });
   return {
     field, focused, tree, shell,
+    toolbar() { cursor = 100; return module.namespace.useToolbarPopover(); },
     setPage: value => { page = value; },
     press(overrides = {}) {
       const event = {
@@ -112,6 +113,22 @@ async function fixture(initialPage, { openEditor = false, outerShell = true } = 
     },
   };
 }
+
+test('closed toolbar tracks initial Tab focus and suppresses mouse-only focus hints', async () => {
+  const f = await fixture('log'), toolbar = f.toolbar();
+  const focus = () => {
+    const event = { prevented: false, preventDefault() { this.prevented = true; } };
+    toolbar.trigger.onFocus(event);
+    return event.prevented;
+  };
+  assert.equal(focus(), true);
+  f.press({ key: 'Tab', ctrlKey: false });
+  assert.equal(focus(), false, 'first Tab into a closed toolbar permits the tooltip');
+  toolbar.trigger.onPointerDown();
+  assert.equal(focus(), true, 'mouse focus does not reopen a hint');
+  toolbar.trigger.onKeyDown({ key: 'Enter' });
+  assert.equal(focus(), false);
+});
 
 test('Ctrl+F expands the search field on channel and group pages', async () => {
   for (const page of ['channel', 'group']) {

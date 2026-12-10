@@ -36,7 +36,9 @@ async function fixture() {
         'lucide-react': Object.fromEntries(['Search', 'SlidersHorizontal', 'Trash2', 'X'].map(name => [name, name])),
         '@/provider/locale': { useLocaleSelection: () => ({ resolvedLocale: 'en' }) },
         '@/components/ui/popover': { Popover: 'Popover', PopoverContent: 'PopoverContent', PopoverTrigger: 'PopoverTrigger' },
-        '@/components/common/IconButton': { IconButton: 'IconButton' },
+        '@/components/ui/tooltip': { Tooltip: 'Tooltip', TooltipTrigger: 'TooltipTrigger', TooltipContent: 'TooltipContent' },
+        '@/components/ui/button': { buttonVariants: () => 'ghost-icon' },
+        '@/components/common/PageActions': { useToolbarPopover: () => ({ root: { open: false, onOpenChange() {} }, trigger: { onFocus() {} }, content: { onCloseAutoFocus() {} } }) },
         './state': { useLogState: () => ({ filters, setFilters: value => { filters = typeof value === 'function' ? value(filters) : value; }, logs, rows: filtersApi.describeLogs(logs), clear, get clearError() { return clearError; }, get clearOpen() { return clearOpen; }, openClear() { clearError = false; clearOpen = true; }, closeClear() { if (!pending) clearOpen = false; }, confirmClear() { if (pending) return; clearError = false; clear.mutate(undefined, { onSuccess() { clearOpen = false; notifications.push('Completed logs cleared'); }, onError() { clearError = true; } }); } }) },
     };
     const module = new SourceTextModule(compile('../src/components/modules/log/Actions.tsx'), { context });
@@ -76,12 +78,41 @@ test('toolbar search, multiple filter groups, sort and resets update the same in
     f.button('All channels').props.onClick(); f.render(); assert.deepEqual(plain(f.filters.channels), []);
     f.button('Reset filters and sort').props.onClick(); f.render();
     assert.equal(f.filters.query, 'Alpha'); assert.equal(f.filters.order, 'newest'); assert.equal(f.filters.statuses.length, 0);
-    f.find(node => node.props?.tip === 'Clear search').props.onClick(); f.render(); assert.equal(f.filters.query, '');
+    f.find(node => node.type === 'button' && node.props?.['aria-label'] === 'Clear search').props.onClick(); f.render(); assert.equal(f.filters.query, '');
+});
+
+test('log toolbar matches reference search states and anchors all three hints below their buttons', async () => {
+    const f = await fixture();
+    const searchButton = () => f.find(node => node.type === 'button' && node.props['aria-label'] === 'Search logs');
+    const field = () => f.find(node => node.type === 'input');
+    const frame = () => f.find(node => node.type === 'div' && node.props.className?.includes('absolute right-0'));
+    assert.ok(frame().props.className.includes('w-9 border-transparent px-0'));
+    assert.equal(frame().props.className.includes('bg-card'), false);
+    assert.ok(frame().props.className.includes('transition-[width,padding,border-color]'));
+    assert.ok(searchButton().props.className.endsWith('w-9'));
+    assert.equal(field().props.tabIndex, -1);
+    const tips = nodes(f.render()).filter(node => node.type === 'TooltipContent');
+    assert.deepEqual(tips.map(node => node.props.children), ['Search logs', 'Filter and sort', 'Clear logs']);
+    for (const tip of tips) {
+        assert.equal(tip.props.side, 'bottom'); assert.equal(tip.props.align, 'end'); assert.equal(tip.props.sideOffset, 8);
+    }
+    assert.equal(typeof f.find(node => node.type === 'PopoverContent').props.onCloseAutoFocus, 'function');
+    searchButton().props.onClick();
+    assert.equal(f.field.focused, 0, 'wait for expanded render before focusing');
+    f.render(); f.flush();
+    assert.ok(frame().props.className.includes('w-72 border-border px-3'));
+    assert.ok(searchButton().props.className.endsWith('w-4 cursor-default'));
+    assert.equal(field().props.tabIndex, 0); assert.equal(f.field.focused, 1);
+    searchButton().props.onClick(); assert.equal(f.frames.size, 0, 'already expanded does not refocus');
+    field().props.onChange({ target: { value: 'Alpha' } }); f.render();
+    f.find(node => node.type === 'button' && node.props['aria-label'] === 'Clear search').props.onClick(); f.render();
+    assert.equal(f.filters.query, ''); assert.equal(field().props.tabIndex, -1);
+    assert.ok(frame().props.className.includes('w-9 border-transparent px-0'));
 });
 
 test('clear requires confirmation, retains an accessible error for retry and closes only on success', async () => {
     const f = await fixture();
-    f.find(node => node.props?.tip === 'Clear logs').props.onClick(); assert.equal(f.dialog.open, true);
+    f.find(node => node.type === 'button' && node.props?.['aria-label'] === 'Clear logs').props.onClick(); assert.equal(f.dialog.open, true);
     f.button('Clear logs').props.onClick(); f.render();
     assert.equal(f.button('Clearing…').props.disabled, true);
     const event = { preventDefault() { this.prevented = true; } };
@@ -156,7 +187,7 @@ test('provider owns one stream per instance and preserves filters while its stre
 
 test('clear state survives action remount while the request completes', async () => {
     const f = await fixture();
-    f.find(node => node.props?.tip === 'Clear logs').props.onClick();
+    f.find(node => node.type === 'button' && node.props?.['aria-label'] === 'Clear logs').props.onClick();
     f.button('Clear logs').props.onClick(); f.render();
     assert.equal(f.button('Clearing…').props.disabled, true);
     f.dialog.open = false;

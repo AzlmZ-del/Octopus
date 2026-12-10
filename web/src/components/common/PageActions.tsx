@@ -147,7 +147,7 @@ function useSearchShortcut(input: React.RefObject<HTMLInputElement | null>, setE
 }
 
 // useToolbarPopover 让弹层在鼠标点外部时关闭, 键盘操作时把焦点还给触发按钮。
-function useToolbarPopover() {
+export function useToolbarPopover() {
     const [open, setOpen] = useState(false);
     const trigger = useRef<HTMLButtonElement | null>(null);
     const content = useRef<HTMLDivElement | null>(null);
@@ -157,10 +157,9 @@ function useToolbarPopover() {
         return [trigger.current, content.current].some(node => node && (path.includes(node) || node.contains(event.target as Node)));
     };
     useEffect(() => {
-        if (!open) return;
         const doc = trigger.current?.ownerDocument ?? document;
-        const pointer = (event: Event) => { keyboard.current = false; if (!inside(event)) setOpen(false); };
-        const focus = (event: Event) => { if (!inside(event)) { keyboard.current = false; setOpen(false); } };
+        const pointer = (event: Event) => { keyboard.current = false; if (open && !inside(event)) setOpen(false); };
+        const focus = (event: Event) => { if (open && !inside(event)) { keyboard.current = false; setOpen(false); } };
         const key = (event: KeyboardEvent) => { if (!event.altKey && !event.ctrlKey && !event.metaKey) keyboard.current = true; };
         doc.addEventListener('pointerdown', pointer, true);
         doc.addEventListener('focusin', focus, true);

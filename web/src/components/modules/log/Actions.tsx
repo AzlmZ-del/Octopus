@@ -2,7 +2,9 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Search, SlidersHorizontal, Trash2, X } from 'lucide-react';
 import { useLocaleSelection } from '@/provider/locale';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { IconButton } from '@/components/common/IconButton';
+import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
+import { buttonVariants } from '@/components/ui/button';
+import { useToolbarPopover } from '@/components/common/PageActions';
 import { useLogState } from './state';
 import { defaultLogFilters, logActionCopy, logOptions, type LogStatusFilter } from './filters';
 
@@ -15,6 +17,8 @@ export function LogActions() {
     const search = useRef<HTMLInputElement>(null);
     const [searchOpen, setSearchOpen] = useState(Boolean(filters.query));
     const id = useId();
+    const view = useToolbarPopover();
+    const ghost = buttonVariants({ variant: 'ghost', size: 'icon', className: 'rounded-xl transition-none hover:bg-transparent text-muted-foreground hover:text-foreground disabled:opacity-50' });
     const channelOptions = logOptions(rows.flatMap(row => row.routes), filters.channels, filters.labels.channel);
     const groupOptions = logOptions(rows.map(row => row.group), filters.groups, filters.labels.group);
     const filterCount = filters.channels.length + filters.groups.length + filters.statuses.length + Number(filters.order !== 'newest');
@@ -53,8 +57,9 @@ export function LogActions() {
     }, [clearOpen]);
 
     const openSearch = () => {
+        if (searchOpen) return;
         setSearchOpen(true);
-        search.current?.focus({ preventScroll: true });
+        search.current?.ownerDocument.defaultView?.requestAnimationFrame(() => search.current?.focus({ preventScroll: true }));
     };
     const section = (title: string, kind: 'channel' | 'group' | 'status', options: [string, string][], all: string) => {
         const field = kind === 'channel' ? 'channels' : kind === 'group' ? 'groups' : 'statuses';
@@ -77,17 +82,36 @@ export function LogActions() {
     const statuses: LogStatusFilter[] = ['inProgress', 'failed', 'notFailed', 'success', 'canceled'];
     return <div className="flex items-center gap-2">
         <div className="relative h-9 w-9">
-            <div className={`absolute right-0 top-0 flex h-9 items-center gap-2 overflow-hidden rounded-xl border bg-card ${searchOpen ? 'w-72 max-w-[70vw] px-3' : 'w-9 border-transparent'}`}>
-                <IconButton tip={copy.search} onClick={openSearch} className="size-8 shrink-0"><Search className="size-4" /></IconButton>
+            <div className={`absolute right-0 top-0 flex h-9 items-center gap-2 overflow-hidden rounded-xl border transition-[width,padding,border-color] duration-200 ease-linear ${searchOpen ? 'w-72 border-border px-3' : 'w-9 border-transparent px-0'}`}>
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <button type="button" aria-label={copy.search} onClick={openSearch}
+                            className={`flex h-full shrink-0 items-center justify-center text-muted-foreground transition-[width,color] duration-200 ease-linear hover:text-foreground ${searchOpen ? 'w-4 cursor-default' : 'w-9'}`}>
+                            <Search className="size-4" />
+                        </button>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" align="end" sideOffset={8}>{copy.search}</TooltipContent>
+                </Tooltip>
                 <input ref={search} type="text" aria-label={copy.search} placeholder={copy.placeholder} value={filters.query}
                     tabIndex={searchOpen ? 0 : -1} onChange={event => setFilters(old => ({ ...old, query: event.target.value }))}
-                    className="min-w-0 flex-1 bg-transparent text-sm outline-none" />
-                <IconButton tip={copy.clearSearch} tabIndex={searchOpen ? 0 : -1} onClick={() => { setFilters(old => ({ ...old, query: '' })); setSearchOpen(false); }}><X className="size-3.5" /></IconButton>
+                    className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground" />
+                <button type="button" aria-label={copy.clearSearch} tabIndex={searchOpen ? 0 : -1}
+                    className="shrink-0 rounded p-0.5 text-muted-foreground transition-colors hover:text-foreground"
+                    onClick={() => { setFilters(old => ({ ...old, query: '' })); setSearchOpen(false); }}><X className="size-3.5" /></button>
             </div>
         </div>
-        <Popover>
-            <PopoverTrigger asChild><button type="button" aria-label={copy.filter} className={`size-9 rounded-xl ${filterCount ? 'bg-muted text-foreground' : 'text-muted-foreground'}`}><SlidersHorizontal className="mx-auto size-4" /></button></PopoverTrigger>
-            <PopoverContent className="grid w-72 max-w-[calc(100vw-2rem)] gap-3 rounded-2xl" side="bottom" sideOffset={8}>
+        <Popover {...view.root}>
+            <Tooltip>
+                <PopoverTrigger asChild>
+                    <TooltipTrigger asChild>
+                        <button type="button" aria-label={copy.filter} {...view.trigger} className={`${ghost} ${filterCount ? 'bg-muted text-foreground' : ''}`}>
+                            <SlidersHorizontal className="size-4 transition-colors duration-300" />
+                        </button>
+                    </TooltipTrigger>
+                </PopoverTrigger>
+                <TooltipContent side="bottom" align="end" sideOffset={8}>{copy.filter}</TooltipContent>
+            </Tooltip>
+            <PopoverContent {...view.content} className="grid w-64 max-w-[calc(100vw-2rem)] gap-3 rounded-2xl border border-border/60 bg-card p-3 shadow-xl" align="center" side="bottom" sideOffset={8}>
                 {section(copy.channel, 'channel', channelOptions, copy.allChannels)}
                 {section(copy.group, 'group', groupOptions, copy.allGroups)}
                 {section(copy.status, 'status', statuses.map(value => [value, copy[value]]), copy.allStatuses)}
@@ -101,7 +125,13 @@ export function LogActions() {
                     onClick={() => setFilters(old => ({ ...defaultLogFilters, query: old.query }))}>{copy.reset}</button>
             </PopoverContent>
         </Popover>
-        <IconButton tip={copy.clear} disabled={clear.isPending || !clearable} className="size-9" onClick={() => { openClear(); dialog.current?.showModal(); }}><Trash2 className="size-4" /></IconButton>
+        <Tooltip>
+            <TooltipTrigger asChild>
+                <button type="button" aria-label={copy.clear} disabled={clear.isPending || !clearable} className={ghost}
+                    onClick={() => { openClear(); dialog.current?.showModal(); }}><Trash2 className="size-4 transition-colors duration-300" /></button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom" align="end" sideOffset={8}>{copy.clear}</TooltipContent>
+        </Tooltip>
         <dialog ref={dialog} aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`} aria-busy={clear.isPending}
             className="m-auto max-w-[min(420px,calc(100vw-32px))] rounded-3xl border border-border bg-card p-5 text-card-foreground"
             onCancel={event => { if (clear.isPending) event.preventDefault(); }}>
