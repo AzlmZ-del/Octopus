@@ -2,15 +2,15 @@
   "entry": "web/src/dsh/release-entry.ts",
   "output": "lib/client-source.js",
   "buildType": "reconstructed-typescript-bundle",
-  "sha256": "d35b02bab639e5ec6630b347306fa669576284e09740d4033cffd76133a660aa",
+  "sha256": "1ce07c530c4f7c0ed799e8e02da61cdc4fc45cc991093be0c17db4aed5d4fe20",
   "sourceMap": {
     "path": "web/plugin-dist/client.js.map",
-    "sha256": "4334141d868032f705764f1fb62a168701801dc9a2a177fa3352e0d0c3501c10"
+    "sha256": "0db055786f8e145e08a1bf03639f4cd0fa4b27028a06ef0a1ab73bc2c2ca1d1d"
   },
   "lockfile": "web/pnpm-lock.yaml",
   "lockfileSha256": "d7bee1ff4ff9b24c121d056ce25260cbe43d31d168d8ebf22b09ab5f66728a93",
   "moduleManifest": "web/plugin-dist/source-inputs.json",
-  "moduleManifestSha256": "475d40a2ed7fbb3bec26d28c663ae149356872e3532509a65cef9e74a31f5bfc",
+  "moduleManifestSha256": "058c2035a97ae8475564be4100af797c78501e25c57338223f6fc29ff2c10ea0",
   "sources": [
     {
       "path": "lib/model-config-ui.js",
@@ -46,15 +46,15 @@
     },
     {
       "path": "web/plugin-dist/client.js",
-      "sha256": "d35b02bab639e5ec6630b347306fa669576284e09740d4033cffd76133a660aa"
+      "sha256": "1ce07c530c4f7c0ed799e8e02da61cdc4fc45cc991093be0c17db4aed5d4fe20"
     },
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "4334141d868032f705764f1fb62a168701801dc9a2a177fa3352e0d0c3501c10"
+      "sha256": "0db055786f8e145e08a1bf03639f4cd0fa4b27028a06ef0a1ab73bc2c2ca1d1d"
     },
     {
       "path": "web/plugin-dist/source-inputs.json",
-      "sha256": "475d40a2ed7fbb3bec26d28c663ae149356872e3532509a65cef9e74a31f5bfc"
+      "sha256": "058c2035a97ae8475564be4100af797c78501e25c57338223f6fc29ff2c10ea0"
     },
     {
       "path": "web/pnpm-lock.yaml",
@@ -554,7 +554,7 @@
     },
     {
       "path": "web/src/locales/en.json",
-      "sha256": "302b4fbf31ca90b05ed440d317a0b693a4f107113b1de02344e5e1e60f9e1424"
+      "sha256": "7ee9a412e29a2f73ede4bc451e7414b0dda520a1368443fc53c4bfa329f5d370"
     },
     {
       "path": "web/src/locales/scheduled-probe.en.json",
@@ -570,11 +570,11 @@
     },
     {
       "path": "web/src/locales/zh_hans.json",
-      "sha256": "eddf9a0931ad19272981c11fc0ba8da54b63fffcaeb15e150bd04f525f5354b2"
+      "sha256": "5aa89c0ee536f3c49544a0d1bf5e90f6d88d7b10b93805944451da5240274d2c"
     },
     {
       "path": "web/src/locales/zh_hant.json",
-      "sha256": "cdbc595efb07700b2768dceb6bd874c0146b1b0807082908c3528d8d8c89ae0a"
+      "sha256": "e2a72057eb37f58e229ba1f48d39a995df7025a8aae747f289656c5dc16b7a87"
     },
     {
       "path": "web/src/provider/host.ts",
@@ -1353,7 +1353,7 @@
   "artifacts": [
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "4334141d868032f705764f1fb62a168701801dc9a2a177fa3352e0d0c3501c10"
+      "sha256": "0db055786f8e145e08a1bf03639f4cd0fa4b27028a06ef0a1ab73bc2c2ca1d1d"
     }
   ],
   "styles": [

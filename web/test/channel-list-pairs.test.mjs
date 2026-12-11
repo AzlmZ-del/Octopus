@@ -3,6 +3,7 @@ import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { SourceTextModule, SyntheticModule, createContext } from 'node:vm';
 import ts from 'typescript';
+import { createTranslator } from 'use-intl';
 
 const sortValues = ['asc', 'desc', 'countAsc', 'countDesc', 'costAsc', 'costDesc'];
 
@@ -22,7 +23,8 @@ const metric = value => ({ raw: value, formatted: { value: String(value), unit: 
 const metrics = value => ({ request_count: metric(value), request_success: metric(value - 1), request_failed: metric(1), total_cost: metric(value) });
 const row = (id, name, value, enabled = true) => ({ channel_id: id, channel_name: name, enabled, models: [], formatted: metrics(value) });
 
-async function fixture() {
+async function fixture(locale) {
+  const messages = locale && JSON.parse(readFileSync(new URL('../src/locales/' + locale + '.json', import.meta.url), 'utf8'));
   let rows, dailyRows, balances, active, cursor;
   let balanceCalls = 0;
   const state = { searchTerms: {}, layouts: {}, sortOrders: {}, channelFilter: 'all' };
@@ -50,7 +52,9 @@ async function fixture() {
     '@/provider/portal': { usePortalContainer: () => ({}) },
     './Spend': { LocalSpend: 'LocalSpend', SingleSpend: 'SingleSpend' },
     'lucide-react': icons,
-    'use-intl': { useTranslations: () => key => key },
+    'use-intl': { useTranslations: namespace => messages
+      ? createTranslator({ locale: locale.replace('_', '-'), messages, namespace, onError: error => { throw error; } })
+      : key => key },
     '@/api/channel': { useChannelStats: () => ({ data: rows }), useChannelStatsByPeriod: days => { assert.equal(days, 1); return { data: dailyRows }; }, useChannelBalanceCache: () => { balanceCalls++; return { data: balances }; }, channelDisplayStats: helper.namespace.channelDisplayStats, useDeleteChannel: () => ({ mutate() {}, isPending: false }), useEnableChannel: () => ({ mutate() {}, isPending: false }) },
     '@/components/common/PageActions': { PageActions: 'PageActions', usePageActionsStore: selector => selector(state) },
     '@/components/ui/morphing-dialog': { ...ui, useMorphingDialog: () => ({ setIsOpen() {} }) },
@@ -106,6 +110,31 @@ test('channel cards bind daily counters and local cost independently from upstre
 });
 
 const nodes = tree => !tree || typeof tree !== 'object' ? [] : Array.isArray(tree) ? Array.from(tree).flatMap(nodes) : [tree, ...nodes(tree.props?.children)];
+
+test('channel action hints resolve from shipped locales in every layout and action state', async () => {
+  const expected = {
+    zh_hans: ['隐藏名称', '显示名称', '分享', '编辑', '删除', '取消', '确认删除'],
+    zh_hant: ['隱藏名稱', '顯示名稱', '分享', '編輯', '刪除', '取消', '確認刪除'],
+    en: ['Hide name', 'Show name', 'Share', 'Edit', 'Delete', 'Cancel', 'Confirm Delete'],
+  };
+  for (const [locale, [hide, show, share, edit, remove, cancel, confirm]] of Object.entries(expected)) {
+    const f = await fixture(locale), channel = row(1, 'Alpha', 10);
+    const buttons = tree => nodes(tree).filter(node => node.type === 'IconButton');
+    for (const layout of ['grid', 'list']) {
+      f.state.layouts.channel = layout;
+      let tree = f.card(channel, true);
+      assert.deepEqual(buttons(tree).map(node => node.props.tip), [hide, share, edit, remove]);
+      const detail = nodes(tree).find(node => node.type === 'ChannelStats');
+      assert.deepEqual(buttons(detail.props.actions).map(node => node.props.tip), [hide, share, edit, remove]);
+      buttons(tree)[0].props.onClick(); tree = f.card(channel);
+      assert.equal(buttons(tree)[0].props.tip, show);
+      buttons(tree).find(node => node.props.tip === remove).props.onClick(); tree = f.card(channel);
+      assert.deepEqual(buttons(tree).map(node => node.props.tip), [show, share, cancel, confirm]);
+      buttons(tree).find(node => node.props.tip === cancel).props.onClick(); tree = f.card(channel);
+      assert.deepEqual(buttons(tree).map(node => node.props.tip), [show, share, edit, remove]);
+    }
+  }
+});
 
 test('reference tiles preserve layout, colors, header spending and unscaled monetary values', async () => {
   const f = await fixture(), channel = row(1, 'Alpha', 12345);
