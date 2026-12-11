@@ -198,6 +198,17 @@ test('waiting, retry, streaming and completed logs retain their status indicator
   assert.ok(waiting.some(node => node.type === 'span' && node.props.children === '0.0000'));
 });
 
+test('cache hit rate keeps one decimal without rounding to an integer first', async () => {
+  const f = await displayFixture('en');
+  for (const variant of ['card', 'footer']) {
+    for (const [prompt, cached, expected] of [[1000, 997, '99.7%'], [3, 2, '66.7%'], [1000, 1000, '100.0%'], [1000, 0, '0.0%'], [0, 0, '0.0%']]) {
+      const log = sampleLog({ usage: { ...sampleLog().usage, prompt_tokens: prompt, prompt_tokens_details: { cached_tokens: cached } } });
+      const cell = descendants(metricsTree(f, log, variant)).find(node => node.type === 'div' && nodes(node).some(child => child.type === 'Percent'));
+      assert.equal(nodes(cell).find(node => node.type === 'span').props.children, expected);
+    }
+  }
+});
+
 test('latency colors use raw timings at each threshold in both cards and details', async () => {
   const f = await displayFixture('en');
   const green = 'text-[#059669] dark:text-[#34d399]';
