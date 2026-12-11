@@ -72,6 +72,30 @@ const withoutTooltipClassName = node => {
   return next;
 };
 
+test('popover uses its own element portal as the collision boundary with safe size limits', async () => {
+  const f = await fixture('popover');
+  const first = { nodeType: 1 }, second = { nodeType: 1 }, explicit = { nodeType: 1 };
+  f.within(first, () => {
+    const tree = f.render({ className: 'w-64', style: { opacity: .8 } });
+    const content = tree.props.children.props;
+    assert.equal(content.collisionBoundary, first);
+    assert.equal(content.collisionPadding, 8);
+    assert.equal(content.style.maxWidth, 'var(--radix-popover-content-available-width)');
+    assert.equal(content.style.maxHeight, 'var(--radix-popover-content-available-height)');
+    assert.equal(content.style.overflowY, 'auto');
+    assert.equal(content.style.opacity, .8);
+    f.within(second, () => assert.equal(f.render({}).props.children.props.collisionBoundary, second));
+    assert.equal(f.render({}).props.children.props.collisionBoundary, first);
+    assert.equal(f.render({ container: explicit }).props.children.props.collisionBoundary, explicit);
+    assert.equal(f.render({ container: null }).props.children.props.collisionBoundary, undefined);
+    const override = f.render({ collisionBoundary: [explicit], collisionPadding: 12 }).props.children.props;
+    assert.equal(override.collisionBoundary[0], explicit);
+    assert.equal(override.collisionPadding, 12);
+    assert.equal(f.render({ collisionBoundary: null }).props.children.props.collisionBoundary, null);
+  });
+  f.within({ nodeType: 11 }, () => assert.equal(f.render({}).props.children.props.collisionBoundary, undefined));
+});
+
 for (const kind of ['tooltip', 'popover', 'select']) {
   test(kind + ': absent provider retains default portal and all upstream content props', async () => {
     const f = await fixture(kind), original = await fixture(kind, true);

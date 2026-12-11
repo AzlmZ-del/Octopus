@@ -2,15 +2,15 @@
   "entry": "web/src/dsh/release-entry.ts",
   "output": "lib/client-source.js",
   "buildType": "reconstructed-typescript-bundle",
-  "sha256": "1ce07c530c4f7c0ed799e8e02da61cdc4fc45cc991093be0c17db4aed5d4fe20",
+  "sha256": "c0906e99426d8718426e23d41e997a5d8857afaa45e61fc0d5b0ad8c4edeb3ec",
   "sourceMap": {
     "path": "web/plugin-dist/client.js.map",
-    "sha256": "0db055786f8e145e08a1bf03639f4cd0fa4b27028a06ef0a1ab73bc2c2ca1d1d"
+    "sha256": "6b3603c1dba85dbfbcd4ca826241329e99feaa5e943679e31f3d4ea700496225"
   },
   "lockfile": "web/pnpm-lock.yaml",
   "lockfileSha256": "d7bee1ff4ff9b24c121d056ce25260cbe43d31d168d8ebf22b09ab5f66728a93",
   "moduleManifest": "web/plugin-dist/source-inputs.json",
-  "moduleManifestSha256": "058c2035a97ae8475564be4100af797c78501e25c57338223f6fc29ff2c10ea0",
+  "moduleManifestSha256": "7141b3a2502dae08cd1bce3d433db59c712e89d308c38d1676d6e266723d62d9",
   "sources": [
     {
       "path": "lib/model-config-ui.js",
@@ -46,15 +46,15 @@
     },
     {
       "path": "web/plugin-dist/client.js",
-      "sha256": "1ce07c530c4f7c0ed799e8e02da61cdc4fc45cc991093be0c17db4aed5d4fe20"
+      "sha256": "c0906e99426d8718426e23d41e997a5d8857afaa45e61fc0d5b0ad8c4edeb3ec"
     },
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "0db055786f8e145e08a1bf03639f4cd0fa4b27028a06ef0a1ab73bc2c2ca1d1d"
+      "sha256": "6b3603c1dba85dbfbcd4ca826241329e99feaa5e943679e31f3d4ea700496225"
     },
     {
       "path": "web/plugin-dist/source-inputs.json",
-      "sha256": "058c2035a97ae8475564be4100af797c78501e25c57338223f6fc29ff2c10ea0"
+      "sha256": "7141b3a2502dae08cd1bce3d433db59c712e89d308c38d1676d6e266723d62d9"
     },
     {
       "path": "web/pnpm-lock.yaml",
@@ -458,7 +458,7 @@
     },
     {
       "path": "web/src/components/ui/popover.tsx",
-      "sha256": "36bcff5437d6f9b7aecef4507a014f95ea9c33a522bfb543ffaad5e890c0ed67"
+      "sha256": "f25d856ba6ed7778c6a064774bf4fc38186b74b7ba882bed69f909770edef017"
     },
     {
       "path": "web/src/components/ui/progress.tsx",
@@ -1353,7 +1353,7 @@
   "artifacts": [
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "0db055786f8e145e08a1bf03639f4cd0fa4b27028a06ef0a1ab73bc2c2ca1d1d"
+      "sha256": "6b3603c1dba85dbfbcd4ca826241329e99feaa5e943679e31f3d4ea700496225"
     }
   ],
   "styles": [

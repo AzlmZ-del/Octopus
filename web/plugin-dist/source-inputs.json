@@ -6132,12 +6132,12 @@
   ],
   "sourceMap": {
     "path": "client.js.map",
-    "sha256": "0db055786f8e145e08a1bf03639f4cd0fa4b27028a06ef0a1ab73bc2c2ca1d1d"
+    "sha256": "6b3603c1dba85dbfbcd4ca826241329e99feaa5e943679e31f3d4ea700496225"
   },
   "artifacts": [
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "0db055786f8e145e08a1bf03639f4cd0fa4b27028a06ef0a1ab73bc2c2ca1d1d"
+      "sha256": "6b3603c1dba85dbfbcd4ca826241329e99feaa5e943679e31f3d4ea700496225"
     }
   ],
   "wrapper": "ModuleLoader registration is authored in web/scripts/build-plugin.mjs"
