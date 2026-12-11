@@ -2,15 +2,15 @@
   "entry": "web/src/dsh/release-entry.ts",
   "output": "lib/client-source.js",
   "buildType": "reconstructed-typescript-bundle",
-  "sha256": "c0906e99426d8718426e23d41e997a5d8857afaa45e61fc0d5b0ad8c4edeb3ec",
+  "sha256": "2432c75f477e5196ff0ca1cd8d0c5f414dcdc51270889f883a5350dbd40fa460",
   "sourceMap": {
     "path": "web/plugin-dist/client.js.map",
-    "sha256": "6b3603c1dba85dbfbcd4ca826241329e99feaa5e943679e31f3d4ea700496225"
+    "sha256": "982e616ab40485dcb3e9531c2f8aed4ae946ed84eae76413aca991e9692768ea"
   },
   "lockfile": "web/pnpm-lock.yaml",
   "lockfileSha256": "d7bee1ff4ff9b24c121d056ce25260cbe43d31d168d8ebf22b09ab5f66728a93",
   "moduleManifest": "web/plugin-dist/source-inputs.json",
-  "moduleManifestSha256": "7141b3a2502dae08cd1bce3d433db59c712e89d308c38d1676d6e266723d62d9",
+  "moduleManifestSha256": "765a7c15d0ef952d9a86aadc0a6af8447b147f8d9f899fd0f2be899f7b17388a",
   "sources": [
     {
       "path": "lib/model-config-ui.js",
@@ -42,19 +42,19 @@
     },
     {
       "path": "web/plugin-dist/client-styles.css",
-      "sha256": "e8e1504a5748c3ed6413395632b1bee213572c3c1b1ccba11aaa0bcda870e1db"
+      "sha256": "fe35809a4ac095c30932ee32f349325acdbaa4d202ef7891bfa4f81369d4d5a4"
     },
     {
       "path": "web/plugin-dist/client.js",
-      "sha256": "c0906e99426d8718426e23d41e997a5d8857afaa45e61fc0d5b0ad8c4edeb3ec"
+      "sha256": "2432c75f477e5196ff0ca1cd8d0c5f414dcdc51270889f883a5350dbd40fa460"
     },
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "6b3603c1dba85dbfbcd4ca826241329e99feaa5e943679e31f3d4ea700496225"
+      "sha256": "982e616ab40485dcb3e9531c2f8aed4ae946ed84eae76413aca991e9692768ea"
     },
     {
       "path": "web/plugin-dist/source-inputs.json",
-      "sha256": "7141b3a2502dae08cd1bce3d433db59c712e89d308c38d1676d6e266723d62d9"
+      "sha256": "765a7c15d0ef952d9a86aadc0a6af8447b147f8d9f899fd0f2be899f7b17388a"
     },
     {
       "path": "web/pnpm-lock.yaml",
@@ -286,7 +286,7 @@
     },
     {
       "path": "web/src/components/modules/log/Item.tsx",
-      "sha256": "04332e93e3b61a0cb172e2fb8d0f1480b6edb1b141cf81367cbbc5b6ff8f90ad"
+      "sha256": "fbbe3119ab768fc23fd3138409a317f1b0ed307039446f5b02265eb4e6fe6682"
     },
     {
       "path": "web/src/components/modules/log/RetryHistory.tsx",
@@ -1353,13 +1353,13 @@
   "artifacts": [
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "6b3603c1dba85dbfbcd4ca826241329e99feaa5e943679e31f3d4ea700496225"
+      "sha256": "982e616ab40485dcb3e9531c2f8aed4ae946ed84eae76413aca991e9692768ea"
     }
   ],
   "styles": [
     {
       "path": "web/plugin-dist/client-styles.css",
-      "sha256": "e8e1504a5748c3ed6413395632b1bee213572c3c1b1ccba11aaa0bcda870e1db",
+      "sha256": "fe35809a4ac095c30932ee32f349325acdbaa4d202ef7891bfa4f81369d4d5a4",
       "sonnerSha256": "8de8bfdfd239eacd5fbdbac152096735dc8e9dac32da5fcf7ddae6dd08e54a80",
       "embeddedInClient": true
     }

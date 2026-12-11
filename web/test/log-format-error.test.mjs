@@ -195,6 +195,37 @@ test('waiting, retry, streaming and completed logs retain their status indicator
   assert.ok(waiting.some(node => node.type === 'span' && node.props.children === '0.0000'));
 });
 
+test('latency colors use raw timings at each threshold in both cards and details', async () => {
+  const f = await displayFixture('en');
+  const green = 'text-[#059669] dark:text-[#34d399]';
+  const amber = 'text-[#d97706] dark:text-[#fbbf24]';
+  const orange = 'text-[#ea580c] dark:text-[#fb923c]';
+  const red = 'text-[#dc2626] dark:text-[#f87171]';
+  const checkMetric = (tree, icon, expected, iconColor) => {
+    const cell = descendants(tree).find(node => node.type === 'div' && nodes(node).some(child => child.type === icon));
+    const symbol = nodes(cell).find(node => node.type === icon);
+    const value = nodes(cell).find(node => node.type === 'span');
+    assert.equal(value.props.className || '', expected);
+    assert.equal(symbol.props.className, `size-3.5 shrink-0 ${iconColor}`);
+  };
+  for (const variant of ['card', 'footer']) {
+    for (const [ms, expected] of [[1, green], [9999, green], [10000, amber], [29999, amber], [30000, orange], [59999, orange], [60000, red], [180000, red]]) {
+      checkMetric(metricsTree(f, sampleLog({ first_token_duration: ms * 1e6 }), variant), 'Zap', expected, 'text-amber-500');
+    }
+    for (const [ms, expected] of [[0, green], [59999, green], [60000, amber], [179999, amber], [180000, orange], [299999, orange], [300000, red], [600000, red]]) {
+      for (const status of ['success', 'failed', 'canceled', 'running', 'committed']) {
+        const log = sampleLog({ status, duration: ms * 1e6 });
+        checkMetric(metricsTree(f, log, variant, Date.parse(log.started_at) + ms), 'Cpu', expected, 'text-blue-500');
+      }
+    }
+    const waiting = metricsTree(f, sampleLog({ status: 'running', first_token_duration: 0 }), variant);
+    checkMetric(waiting, 'Zap', '', 'text-amber-500');
+    const firstToken = descendants(waiting).find(node => node.type === 'div' && nodes(node).some(child => child.type === 'Zap'));
+    assert.equal(nodes(firstToken).find(node => node.type === 'span').props.children, '-');
+    assert.equal(nodes(firstToken).find(node => node.type === 'Zap').props.className, 'size-3.5 shrink-0 text-amber-500');
+  }
+});
+
 test('english and empty input pass through untouched', async () => {
   const format = await load();
   const plain = value => JSON.parse(JSON.stringify(value));

@@ -66,6 +66,13 @@ const PROTOCOL_LABELS: Record<number, string> = {
     [Protocol.AnthropicMessage]: 'Message',
 };
 
+function latencyColor(milliseconds: number, warning: number, slow: number, critical: number) {
+    if (milliseconds >= critical) return 'text-[#dc2626] dark:text-[#f87171]';
+    if (milliseconds >= slow) return 'text-[#ea580c] dark:text-[#fb923c]';
+    if (milliseconds >= warning) return 'text-[#d97706] dark:text-[#fbbf24]';
+    return 'text-[#059669] dark:text-[#34d399]';
+}
+
 const metricCopy: Record<string, Record<string, string>> = {
     zh_hans: {
         time: '请求开始时间', apiKey: '调用方标识', firstToken: '首字耗时（含重试）', duration: '总耗时（含重试）',
@@ -101,6 +108,8 @@ function LogMetrics({ log, now, brandColor, variant }: { log: RelayLogOverview; 
     const responseMs = (log.stream_duration || log.response_duration) / 1_000_000;
     // 首字耗时从请求到达算起(含选路与重试), 非流式同样记录; 未提交前为零, 显示占位而不是形似真实的 0ms。
     const firstToken = log.first_token_duration > 0 ? formatMilliseconds(log.first_token_duration / 1_000_000) : '-';
+    const firstTokenColor = log.first_token_duration > 0 ? latencyColor(log.first_token_duration / 1_000_000, 10000, 30000, 60000) : '';
+    const durationColor = latencyColor(elapsedMs, 60000, 180000, 300000);
     // 请求进行中使用同一份服务端快照中的字符数和流式传输时长, 结束后改用最终 Token 数。
     const outputCount = requestActive ? log.output_chars : log.usage.completion_tokens;
     const outputSpeed = responseMs > 0 ? outputCount / (responseMs / 1000) : 0;
@@ -108,8 +117,8 @@ function LogMetrics({ log, now, brandColor, variant }: { log: RelayLogOverview; 
     const metrics = [
         { key: 'time', Icon: Clock, iconClassName: 'size-3.5 shrink-0', iconStyle: { color: brandColor } as CSSProperties, value: formatTime(log.started_at), cellClassName: 'whitespace-nowrap col-span-5 md:col-span-1' },
         { key: 'apiKey', Icon: KeyRound, iconClassName: 'size-3.5 shrink-0 text-orange-500', value: log.api_key_name || '-', cellClassName: 'whitespace-nowrap col-span-5 md:col-span-1' },
-        { key: 'firstToken', Icon: Zap, iconClassName: 'size-3.5 shrink-0 text-amber-500', value: firstToken, cellClassName: 'whitespace-nowrap col-span-5 md:col-span-1' },
-        { key: 'duration', Icon: Cpu, iconClassName: 'size-3.5 shrink-0 text-blue-500', value: duration, cellClassName: 'whitespace-nowrap col-span-5 md:col-span-1' },
+        { key: 'firstToken', Icon: Zap, iconClassName: 'size-3.5 shrink-0 text-amber-500', value: firstToken, valueClassName: firstTokenColor, cellClassName: 'whitespace-nowrap col-span-5 md:col-span-1' },
+        { key: 'duration', Icon: Cpu, iconClassName: 'size-3.5 shrink-0 text-blue-500', value: duration, valueClassName: durationColor, cellClassName: 'whitespace-nowrap col-span-5 md:col-span-1' },
         { key: 'prompt', Icon: ArrowDownToLine, iconClassName: 'size-3.5 shrink-0 text-green-500', value: (log.usage.prompt_tokens - cachedTokens).toLocaleString(), cellClassName: 'whitespace-nowrap col-span-4 md:col-span-1' },
         { key: 'cached', Icon: Database, iconClassName: 'size-3.5 shrink-0 text-cyan-500', value: `${cachedTokens.toLocaleString()}`, cellClassName: 'whitespace-nowrap col-span-4 md:col-span-1' },
         { key: 'cacheRate', Icon: Percent, iconClassName: 'size-3.5 shrink-0 text-teal-500', value: `${cacheRate}%`, valueClassName: 'tabular-nums', cellClassName: 'col-span-4 md:col-span-1' },
