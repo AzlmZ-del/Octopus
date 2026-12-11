@@ -180,6 +180,10 @@ export function useToolbarPopover() {
         },
         content: {
             ref: content,
+            style: { animation: 'none' },
+            onOpenAutoFocus: (event: Event) => {
+                if (!keyboard.current) event.preventDefault();
+            },
             onInteractOutside: (event: Event & { detail?: { originalEvent?: Event } }) => {
                 if (event.detail?.originalEvent && inside(event.detail.originalEvent)) event.preventDefault();
             },

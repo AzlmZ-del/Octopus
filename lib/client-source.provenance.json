@@ -2,15 +2,15 @@
   "entry": "web/src/dsh/release-entry.ts",
   "output": "lib/client-source.js",
   "buildType": "reconstructed-typescript-bundle",
-  "sha256": "5b0ed942c638fc0127f97073ef27bf859b724b103d4b7547ded51d796934366e",
+  "sha256": "aafdbe23cc45e5b7b145233cdb41aaa6dc1a00b695ed906563341231a75cb1c7",
   "sourceMap": {
     "path": "web/plugin-dist/client.js.map",
-    "sha256": "b638443179dd1a5053c092920f222eeb2b7a6cde7b3b72386871555ee1df41e3"
+    "sha256": "3f81c259c8fa0f090b81ea288175f5b560e2ae0f722f83e9cde9f6c7ffc42fa8"
   },
   "lockfile": "web/pnpm-lock.yaml",
   "lockfileSha256": "d7bee1ff4ff9b24c121d056ce25260cbe43d31d168d8ebf22b09ab5f66728a93",
   "moduleManifest": "web/plugin-dist/source-inputs.json",
-  "moduleManifestSha256": "82ec2ad0b6f7e06f456cf078874c83da1c5e1841e35f06cc04c509d1c0bad956",
+  "moduleManifestSha256": "a5b16b0283effb1b0171f6e05df6ed19b9693570ab200b7464c3021afb845248",
   "sources": [
     {
       "path": "lib/model-config-ui.js",
@@ -42,19 +42,19 @@
     },
     {
       "path": "web/plugin-dist/client-styles.css",
-      "sha256": "fe35809a4ac095c30932ee32f349325acdbaa4d202ef7891bfa4f81369d4d5a4"
+      "sha256": "d4c2eac9abdd2cc367c3665d5547b1eb53eab320501b429d2c41f6e2462f7fd0"
     },
     {
       "path": "web/plugin-dist/client.js",
-      "sha256": "5b0ed942c638fc0127f97073ef27bf859b724b103d4b7547ded51d796934366e"
+      "sha256": "aafdbe23cc45e5b7b145233cdb41aaa6dc1a00b695ed906563341231a75cb1c7"
     },
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "b638443179dd1a5053c092920f222eeb2b7a6cde7b3b72386871555ee1df41e3"
+      "sha256": "3f81c259c8fa0f090b81ea288175f5b560e2ae0f722f83e9cde9f6c7ffc42fa8"
     },
     {
       "path": "web/plugin-dist/source-inputs.json",
-      "sha256": "82ec2ad0b6f7e06f456cf078874c83da1c5e1841e35f06cc04c509d1c0bad956"
+      "sha256": "a5b16b0283effb1b0171f6e05df6ed19b9693570ab200b7464c3021afb845248"
     },
     {
       "path": "web/pnpm-lock.yaml",
@@ -154,7 +154,7 @@
     },
     {
       "path": "web/src/components/common/PageActions.tsx",
-      "sha256": "53d5f7ebdac2c8d55345f62727e59aa0ee21fa1dcfb004f20eba97d788e75536"
+      "sha256": "f786540a5c0f2ddb8a93d9e48e0c6342b7de41c688ac420c06998581820b7382"
     },
     {
       "path": "web/src/components/common/ProbeButtons.tsx",
@@ -458,7 +458,7 @@
     },
     {
       "path": "web/src/components/ui/popover.tsx",
-      "sha256": "f25d856ba6ed7778c6a064774bf4fc38186b74b7ba882bed69f909770edef017"
+      "sha256": "333501ce4fd4ba312ebc08299fe5bf5b90ce9822555c581291777f5c2bb17e8b"
     },
     {
       "path": "web/src/components/ui/progress.tsx",
@@ -518,7 +518,7 @@
     },
     {
       "path": "web/src/globals.css",
-      "sha256": "434d6dd8677e98d3fec94a4a33f34be1e37c1ac3688805ed354044a585d25bf2"
+      "sha256": "8596c47653986a86b6ba28ea07b834557f1c54d37f5e568d1f2a10cf226f591b"
     },
     {
       "path": "web/src/hooks/useClickOutside.tsx",
@@ -1353,13 +1353,13 @@
   "artifacts": [
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "b638443179dd1a5053c092920f222eeb2b7a6cde7b3b72386871555ee1df41e3"
+      "sha256": "3f81c259c8fa0f090b81ea288175f5b560e2ae0f722f83e9cde9f6c7ffc42fa8"
     }
   ],
   "styles": [
     {
       "path": "web/plugin-dist/client-styles.css",
-      "sha256": "fe35809a4ac095c30932ee32f349325acdbaa4d202ef7891bfa4f81369d4d5a4",
+      "sha256": "d4c2eac9abdd2cc367c3665d5547b1eb53eab320501b429d2c41f6e2462f7fd0",
       "sonnerSha256": "8de8bfdfd239eacd5fbdbac152096735dc8e9dac32da5fcf7ddae6dd08e54a80",
       "embeddedInClient": true
     }

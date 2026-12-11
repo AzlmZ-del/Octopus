@@ -130,6 +130,24 @@ test('closed toolbar tracks initial Tab focus and suppresses mouse-only focus hi
   assert.equal(focus(), false);
 });
 
+test('toolbar filters appear immediately and skip pointer autofocus while preserving keyboard entry', async () => {
+  const f = await fixture('channel'), toolbar = f.toolbar();
+  assert.equal(toolbar.content.style.animation, 'none');
+  const autofocus = () => {
+    const event = { defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+    toolbar.content.onOpenAutoFocus(event);
+    return event.defaultPrevented;
+  };
+  toolbar.trigger.onPointerDown();
+  assert.equal(autofocus(), true);
+  toolbar.trigger.onKeyDown({ key: 'Enter' });
+  assert.equal(autofocus(), false);
+  toolbar.trigger.onPointerDown();
+  assert.equal(autofocus(), true);
+  f.press({ key: 'Tab', ctrlKey: false });
+  assert.equal(autofocus(), false);
+});
+
 test('Ctrl+F expands the search field on channel and group pages', async () => {
   for (const page of ['channel', 'group']) {
     const f = await fixture(page);

@@ -72,6 +72,22 @@ const withoutTooltipClassName = node => {
   return next;
 };
 
+test('popover opening uses short opacity animations without transforms or filters', async () => {
+  const f = await fixture('popover');
+  const content = f.render({}).props.children.props;
+  assert.ok(content.className.includes('octo-popover-surface'));
+  assert.equal(/animate-in|animate-out|zoom-in|zoom-out|slide-in/.test(content.className), false);
+  const css = readFileSync(new URL('../src/globals.css', import.meta.url), 'utf8');
+  for (const name of ['in', 'out']) {
+    const keyframes = css.match(new RegExp(`@keyframes octo-popover-${name} \\{([\\s\\S]*?)\\n\\}`));
+    assert.ok(keyframes);
+    assert.equal(/transform|filter|width|height/.test(keyframes[1]), false);
+  }
+  assert.ok(css.includes('animation: octo-popover-in 120ms ease-out'));
+  assert.ok(css.includes('animation: octo-popover-out 80ms ease-in'));
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\.octo-popover-surface \{ animation: none; \}/);
+});
+
 test('popover uses its own element portal as the collision boundary with safe size limits', async () => {
   const f = await fixture('popover');
   const first = { nodeType: 1 }, second = { nodeType: 1 }, explicit = { nodeType: 1 };
@@ -107,6 +123,7 @@ for (const kind of ['tooltip', 'popover', 'select']) {
     const normalize = kind === 'tooltip' ? node => withoutTooltipClassName(shape(withoutArrow(node))) : shape;
     const upstreamShape = normalize(expected.props);
     if (kind !== 'tooltip') upstreamShape.children.props.className = upstreamShape.children.props.className.replace('z-50', 'z-80');
+    if (kind === 'popover') upstreamShape.children.props.className = 'octo-popover-surface ' + upstreamShape.children.props.className.replace(/data-\[state=open\]:animate-in[\s\S]*? z-80/, 'z-80');
     assert.deepEqual(normalize(actualPortal), upstreamShape);
     assert.equal(actual.props.children.props.onEscapeKeyDown, callback);
     assert.equal(actual.props.children.props.style, props.style);

@@ -292,6 +292,20 @@ html.dark,
   .octo-total-num { font-size: 1.125rem; }
 }
 
+@keyframes octo-popover-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes octo-popover-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.octo-popover-surface[data-state="open"] { animation: octo-popover-in 120ms ease-out; }
+.octo-popover-surface[data-state="closed"] { animation: octo-popover-out 80ms ease-in; }
+@media (prefers-reduced-motion: reduce) {
+  .octo-popover-surface { animation: none; }
+}
+
 @keyframes octo-home-draw {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0); }
