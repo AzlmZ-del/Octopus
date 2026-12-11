@@ -129,7 +129,7 @@ function LogMetrics({ log, now, brandColor, variant }: { log: RelayLogOverview; 
     ];
 
     return metrics.map((metric) => (
-        <Tooltip key={metric.key}>
+        <Tooltip key={metric.key} disableHoverableContent>
             <TooltipTrigger asChild>
                 <div
                     title={metric.key === 'apiKey' ? log.api_key_name : undefined}

@@ -164,6 +164,9 @@ test('log metric hints match all locales in cards and details with reference pre
       const tree = metricsTree(f, sampleLog(), variant), all = descendants(tree);
       const tips = all.filter(node => node.type === 'TooltipContent');
       assert.equal(tips.length, 11);
+      const tooltips = all.filter(node => node.type === 'Tooltip');
+      assert.equal(tooltips.length, 11);
+      assert.ok(tooltips.every(node => node.props.disableHoverableContent === true), 'metric hints must close on trigger leave without waiting for the floating content');
       assert.equal(tips[0].props.children, time); assert.equal(tips[1].props.children, caller); assert.equal(tips[10].props.children, cost);
       assert.ok(tips.every(node => node.props.side === 'top' && node.props.sideOffset === 6));
       assert.ok(all.some(node => node.props.title === 'DSH'));

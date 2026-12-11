@@ -2,15 +2,15 @@
   "entry": "web/src/dsh/release-entry.ts",
   "output": "lib/client-source.js",
   "buildType": "reconstructed-typescript-bundle",
-  "sha256": "2432c75f477e5196ff0ca1cd8d0c5f414dcdc51270889f883a5350dbd40fa460",
+  "sha256": "5b0ed942c638fc0127f97073ef27bf859b724b103d4b7547ded51d796934366e",
   "sourceMap": {
     "path": "web/plugin-dist/client.js.map",
-    "sha256": "982e616ab40485dcb3e9531c2f8aed4ae946ed84eae76413aca991e9692768ea"
+    "sha256": "b638443179dd1a5053c092920f222eeb2b7a6cde7b3b72386871555ee1df41e3"
   },
   "lockfile": "web/pnpm-lock.yaml",
   "lockfileSha256": "d7bee1ff4ff9b24c121d056ce25260cbe43d31d168d8ebf22b09ab5f66728a93",
   "moduleManifest": "web/plugin-dist/source-inputs.json",
-  "moduleManifestSha256": "765a7c15d0ef952d9a86aadc0a6af8447b147f8d9f899fd0f2be899f7b17388a",
+  "moduleManifestSha256": "82ec2ad0b6f7e06f456cf078874c83da1c5e1841e35f06cc04c509d1c0bad956",
   "sources": [
     {
       "path": "lib/model-config-ui.js",
@@ -46,15 +46,15 @@
     },
     {
       "path": "web/plugin-dist/client.js",
-      "sha256": "2432c75f477e5196ff0ca1cd8d0c5f414dcdc51270889f883a5350dbd40fa460"
+      "sha256": "5b0ed942c638fc0127f97073ef27bf859b724b103d4b7547ded51d796934366e"
     },
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "982e616ab40485dcb3e9531c2f8aed4ae946ed84eae76413aca991e9692768ea"
+      "sha256": "b638443179dd1a5053c092920f222eeb2b7a6cde7b3b72386871555ee1df41e3"
     },
     {
       "path": "web/plugin-dist/source-inputs.json",
-      "sha256": "765a7c15d0ef952d9a86aadc0a6af8447b147f8d9f899fd0f2be899f7b17388a"
+      "sha256": "82ec2ad0b6f7e06f456cf078874c83da1c5e1841e35f06cc04c509d1c0bad956"
     },
     {
       "path": "web/pnpm-lock.yaml",
@@ -286,7 +286,7 @@
     },
     {
       "path": "web/src/components/modules/log/Item.tsx",
-      "sha256": "fbbe3119ab768fc23fd3138409a317f1b0ed307039446f5b02265eb4e6fe6682"
+      "sha256": "559e6e2f9eb6891a8683aa2fe3f21e43753c5a2f771f78f36fbf4abe03200b32"
     },
     {
       "path": "web/src/components/modules/log/RetryHistory.tsx",
@@ -1353,7 +1353,7 @@
   "artifacts": [
     {
       "path": "web/plugin-dist/client.js.map",
-      "sha256": "982e616ab40485dcb3e9531c2f8aed4ae946ed84eae76413aca991e9692768ea"
+      "sha256": "b638443179dd1a5053c092920f222eeb2b7a6cde7b3b72386871555ee1df41e3"
     }
   ],
   "styles": [
