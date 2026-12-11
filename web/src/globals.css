@@ -292,6 +292,17 @@ html.dark,
   .octo-total-num { font-size: 1.125rem; }
 }
 
+@keyframes octo-home-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+.octo-home-active .recharts-area {
+  animation: octo-home-draw .8s cubic-bezier(.22, 1, .36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .octo-home-active .recharts-area { animation: none; }
+}
+
 .octo-trend-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
 .octo-trend-summary { display: flex; align-items: flex-end; justify-content: space-between; gap: .75rem 1rem; flex-wrap: wrap; }
 .octo-trend-kpis { display: flex; align-items: stretch; gap: .75rem 1.25rem; flex-wrap: wrap; min-width: 0; }

@@ -117,7 +117,7 @@ export function Total() {
                                     <span className="octo-total-label text-xs text-muted-foreground truncate">{item.label}</span>
                                     <div className="octo-total-value tabular-nums">
                                         <span className="octo-total-num font-bold text-card-foreground">
-                                            <AnimatedNumber value={item.metric?.formatted.value} />
+                                            <AnimatedNumber value={item.metric?.formatted.value} replayOnReveal />
                                         </span>
                                         {item.metric?.formatted.unit && (
                                             <span className="octo-total-unit text-xs font-medium text-muted-foreground">{item.metric.formatted.unit}</span>

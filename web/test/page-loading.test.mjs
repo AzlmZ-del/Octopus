@@ -30,6 +30,21 @@ test('channel page keeps the shared completion subscription active for live stat
   assert.equal((code.match(/<LogProvider\b/g) ?? []).length, 1, 'channel and log pages share one stream owner');
 });
 
+test('home reveal restores reference drawing and opts only home numbers into replay', () => {
+  const home = readFileSync(new URL('../src/components/modules/home/index.tsx', import.meta.url), 'utf8');
+  const total = readFileSync(new URL('../src/components/modules/home/total.tsx', import.meta.url), 'utf8');
+  const chart = readFileSync(new URL('../src/components/modules/home/chart.tsx', import.meta.url), 'utf8');
+  const channel = readFileSync(new URL('../src/components/modules/channel/Card.tsx', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../src/globals.css', import.meta.url), 'utf8');
+  assert.match(home, /useLayoutEffect\(\(\) => \{[\s\S]*?element\.classList\.add\('octo-home-active'\);[\s\S]*?return \(\) => element\.classList\.remove\('octo-home-active'\)/);
+  assert.match(total, /<AnimatedNumber[^>]+replayOnReveal/);
+  assert.match(chart, /<AnimatedNumber[^>]+replayOnReveal/);
+  assert.equal(channel.includes('replayOnReveal'), false);
+  assert.match(css, /from \{ clip-path: inset\(0 100% 0 0\); \}/);
+  assert.match(css, /animation: octo-home-draw \.8s cubic-bezier\(\.22, 1, \.36, 1\) both/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\.octo-home-active \.recharts-area \{ animation: none; \}/);
+});
+
 test('every page module the application renders is imported statically', () => {
   for (const specifier of [
     './modules/home',

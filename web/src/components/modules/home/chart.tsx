@@ -80,7 +80,7 @@ export function StatsChart() {
                             <div key={label} className="octo-trend-kpi">
                                 <div className="text-xs text-muted-foreground">{label}</div>
                                 <div className="octo-trend-kpi-val tabular-nums">
-                                    <AnimatedNumber value={metric.formatted.value} />
+                                    <AnimatedNumber value={metric.formatted.value} replayOnReveal />
                                     {metric.formatted.unit && <span className="octo-trend-kpi-unit">{metric.formatted.unit}</span>}
                                 </div>
                             </div>

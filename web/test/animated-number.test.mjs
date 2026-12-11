@@ -14,6 +14,7 @@ async function fixture() {
     useMemo(fn, deps) { const i = cursor++; if (!slots[i] || deps.some((v, j) => !Object.is(v, slots[i].deps[j]))) slots[i] = { deps, value: fn() }; return slots[i].value; },
     useEffect(fn, deps) { const i = cursor++; const old = slots[i]; if (reconnect || !old || deps.some((v, j) => !Object.is(v, old.deps[j]))) pending.push(() => { old?.cleanup?.(); slots[i] = { deps, cleanup: fn() }; }); },
   };
+  react.useLayoutEffect = react.useEffect;
   const jsx = (type, props) => {
     if (props.ref) props.ref.current = element;
     const text = String(props.children ?? '');
@@ -93,6 +94,22 @@ test('an interrupted animation adopts an equal target when formatting changes', 
   assert.equal(animation.stopped, true); assert.equal(f.animations.length, 1);
   assert.equal(tree.props.children, '15.00'); assert.equal(f.element.textContent, '15.00');
   f.commit({ ...props, value: '15.00' }); assert.equal(f.element.textContent, '15.00');
+  f.unmount();
+});
+
+test('home numbers replay from zero on reveal but live updates continue from the current value', async () => {
+  const f = await fixture(); const props = { value: 100, replayOnReveal: true };
+  f.commit(props); f.animations[0].options.onUpdate(100); f.commit(props);
+  f.commit({ ...props, value: 120 });
+  assert.equal(f.animations[1].from, 100);
+  f.animations[1].options.onUpdate(110);
+  f.disconnect(); assert.equal(f.animations[1].stopped, true);
+  assert.equal(f.commit({ ...props, value: 140 }).props.children, '0');
+  assert.equal(f.animations[2].from, 0); assert.equal(f.animations[2].to, 140);
+  f.animations[2].options.onUpdate(140); f.commit({ ...props, value: 140 });
+  f.disconnect(); f.commit({ ...props, value: 140 });
+  assert.equal(f.animations[3].from, 0); assert.equal(f.animations[3].to, 140);
+  assert.equal(f.animations[3].options.duration, .8);
   f.unmount();
 });
 

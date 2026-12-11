@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { animate } from 'motion/react';
 
 interface AnimatedNumberProps {
@@ -7,9 +7,10 @@ interface AnimatedNumberProps {
     grouping?: boolean;
     updatesOnly?: boolean;
     active?: boolean;
+    replayOnReveal?: boolean;
 }
 
-export function AnimatedNumber({ value, duration = 800, grouping = true, updatesOnly = false, active = true }: AnimatedNumberProps) {
+export function AnimatedNumber({ value, duration = 800, grouping = true, updatesOnly = false, active = true, replayOnReveal = false }: AnimatedNumberProps) {
     const target = typeof value === 'string' ? parseFloat(value.replace(/,/g, '')) : value;
     const valid = target != null && Number.isFinite(target);
     const initial = updatesOnly && valid ? target : 0;
@@ -23,6 +24,12 @@ export function AnimatedNumber({ value, duration = 800, grouping = true, updates
         maximumFractionDigits: precision,
         useGrouping: grouping,
     }), [precision, grouping]);
+
+    useLayoutEffect(() => {
+        if (!replayOnReveal || updatesOnly) return;
+        current.current = 0;
+        setDisplayValue(0);
+    }, [replayOnReveal, updatesOnly]);
 
     useEffect(() => () => {
         previous.current = { active: false, valid: false };

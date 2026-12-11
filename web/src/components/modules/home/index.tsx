@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Copy, Download, Eye, EyeOff, Loader2, Share2, Trash2, X } from 'lucide-react';
 import { snapdom } from '@zumer/snapdom';
 import { toast } from 'sonner';
@@ -120,8 +120,18 @@ function HomeSections() {
 
 // Home 渲染首页统计正文。
 export function Home() {
+    const root = useRef<HTMLDivElement>(null);
+    useLayoutEffect(() => {
+        const element = root.current;
+        if (!element) return;
+        element.classList.remove('octo-home-active');
+        // Flush the removed animation before Activity reconnects the same DOM.
+        void element.offsetWidth;
+        element.classList.add('octo-home-active');
+        return () => element.classList.remove('octo-home-active');
+    }, []);
     return (
-        <div className="octo-home-scroll h-full min-h-0 overflow-y-auto overscroll-contain rounded-t-3xl pb-24 md:pb-4">
+        <div ref={root} className="octo-home-scroll h-full min-h-0 overflow-y-auto overscroll-contain rounded-t-3xl pb-24 md:pb-4">
             <HomeSections />
         </div>
     );
