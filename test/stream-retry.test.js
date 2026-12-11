@@ -517,6 +517,31 @@ test('interrupted message alone does not turn an unknown error into a retry', as
   assert.equal(requests, 1);
 });
 
+for (const [label, fields, expectedRequests] of [
+  ['without structured classification', {}, 1],
+  ['with upstream_error', { type: 'upstream_error' }, 2],
+  ['with authentication_error', { type: 'authentication_error' }, 1],
+  ['with content_filter overriding upstream_error', { type: 'upstream_error', code: 'content_filter' }, 1],
+]) {
+  test(`Upstream request failed ${label} follows the reference retry policy`, async t => {
+    const { run, archived } = fixture(t, { maxAttempts: 2 });
+    let requests = 0;
+    t.mock.method(globalThis, 'fetch', async () => {
+      requests++;
+      return response([{ type: 'response.failed', response: { error: { message: 'Upstream request failed', ...fields } } }]);
+    });
+    const { log, chunks } = await run();
+    assert.equal(requests, expectedRequests);
+    assert.equal(log.status, 'failed');
+    assert.equal(log.error, 'Upstream request failed');
+    assert.deepEqual(log.retry_errors.map(entry => entry.retry_decision), expectedRequests === 2
+      ? ['attempts_exhausted', 'retry'] : ['non_retryable']);
+    assert.equal(archived.length, 1);
+    assert.equal(chunks.length, 1);
+    assert.equal(chunks[0].reason.kind, 'error');
+  });
+}
+
 const forwardingFailure = {
   type: 'response.failed',
   response: { error: { message: 'Unable to forward upstream stream', type: 'upstream_error' } },
