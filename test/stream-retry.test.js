@@ -49,9 +49,11 @@ function response(events, { broken = false, onBreak, terminal = true } = {}) {
   }), { headers: { 'content-type': 'text/event-stream' } });
 }
 
-function fixture(t, { protocol = PROTOCOL.OpenAIResponse, maxAttempts = 2, mode = 'manual', memberCount = 1, relayConfig = {} } = {}) {
+function fixture(t, { protocol = PROTOCOL.OpenAIResponse, maxAttempts = 2, mode = 'manual', memberCount = 1, relayConfig = {}, ensureBridge } = {}) {
   const store = createStore(':memory:');
-  t.after(() => store.close());
+  let storeClosed = false;
+  const closeStore = () => { if (!storeClosed) { store.close(); storeClosed = true; } };
+  t.after(closeStore);
   for (let index = 0; index < memberCount; index++) {
     store.channelCreate({
       name: `test-channel-${index}`,
@@ -72,8 +74,10 @@ function fixture(t, { protocol = PROTOCOL.OpenAIResponse, maxAttempts = 2, mode 
   }
   const archived = [];
   const runtime = createRuntimeManager({ archiveFailure: entry => archived.push(entry) });
-  const adapter = createOctopusAdapter({ store, runtime });
+  const adapter = createOctopusAdapter({ store, runtime, ensureBridge });
   return {
+    adapter,
+    closeStore,
     archived,
     group,
     runtime,
@@ -671,6 +675,54 @@ for (const status of ['cancelled', 'incomplete']) {
     assert.equal(chunks.length, 1);
   });
 }
+
+test('reload waits for a slow upstream to exit and does not access a closed store', async t => {
+  const started = Promise.withResolvers(), released = Promise.withResolvers();
+  let upstreamSignal;
+  t.mock.method(globalThis, 'fetch', async (_url, init) => {
+    upstreamSignal = init.signal;
+    started.resolve();
+    await released.promise;
+    return response([protocols[1].content]);
+  });
+  const f = fixture(t);
+  const pending = f.run();
+  await started.promise;
+  let closed = false;
+  const disposed = f.adapter.dispose().then(() => { f.closeStore(); closed = true; });
+  assert.equal(upstreamSignal.aborted, true);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(closed, false);
+  released.resolve();
+  const { chunks, log } = await pending;
+  await disposed;
+  assert.equal(log.status, 'canceled');
+  assert.equal(chunks.at(-1).reason.kind, 'aborted');
+  assert.equal(f.archived.length, 0);
+  const late = await f.run();
+  assert.equal(late.chunks.at(-1).reason.kind, 'aborted');
+});
+
+test('reload covers bridge preparation and rejects a prepared call from the old adapter', async t => {
+  const ready = Promise.withResolvers();
+  let waiting = false;
+  const f = fixture(t, { ensureBridge: () => waiting ? ready.promise : null });
+  const prepared = await f.adapter.prepareCall(groupProviderId(f.group.id), 'auto');
+  waiting = true;
+  const pending = f.run();
+  const listing = f.adapter.listModels(groupProviderId(f.group.id));
+  const disposed = f.adapter.dispose();
+  ready.resolve(null);
+  const { chunks } = await pending;
+  await disposed;
+  assert.equal(chunks.at(-1).reason.kind, 'aborted');
+  assert.deepEqual(await listing, []);
+  assert.deepEqual(f.runtime.listLogsSnapshot(), []);
+  const late = [];
+  for await (const chunk of prepared.stream({ model: 'auto' })) late.push(chunk);
+  assert.equal(late.at(-1).reason.kind, 'aborted');
+  await assert.rejects(f.adapter.resolveModel(groupProviderId(f.group.id), 'auto'), /gateway reload/);
+});
 
 test('successful tool output is withheld until the upstream terminal event', async t => {
   let finish;

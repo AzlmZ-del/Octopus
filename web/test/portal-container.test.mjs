@@ -81,7 +81,9 @@ for (const kind of ['tooltip', 'popover', 'select']) {
     assert.equal(actual.props.container, undefined);
     const { container, ...actualPortal } = actual.props;
     const normalize = kind === 'tooltip' ? node => withoutTooltipClassName(shape(withoutArrow(node))) : shape;
-    assert.deepEqual(normalize(actualPortal), normalize(expected.props));
+    const upstreamShape = normalize(expected.props);
+    if (kind !== 'tooltip') upstreamShape.children.props.className = upstreamShape.children.props.className.replace('z-50', 'z-80');
+    assert.deepEqual(normalize(actualPortal), upstreamShape);
     assert.equal(actual.props.children.props.onEscapeKeyDown, callback);
     assert.equal(actual.props.children.props.style, props.style);
   });
@@ -90,7 +92,9 @@ for (const kind of ['tooltip', 'popover', 'select']) {
     const f = await fixture(kind);
     const first = { root: 'first' }, second = { root: 'second' }, nested = { root: 'nested' };
     f.within(first, () => {
-      assert.equal(f.render({}).props.container, first);
+      const tree = f.render({});
+      assert.equal(tree.props.container, first);
+      if (kind !== 'tooltip') assert.ok(tree.props.children.props.className.split(' ').includes('z-80'));
       f.within(second, () => assert.equal(f.render({}).props.container, second));
       assert.equal(f.render({}).props.container, first);
       f.within(nested, () => assert.equal(f.render({}).props.container, nested));

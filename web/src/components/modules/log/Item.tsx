@@ -1,5 +1,5 @@
 import { memo, useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { AlertCircle, ArrowDownToLine, ArrowRight, ArrowUpFromLine, Brain, Clock, Cpu, Database, DollarSign, Gauge, KeyRound, Loader2, Square, Zap, Percent } from 'lucide-react';
+import { AlertCircle, ArrowDownToLine, ArrowRight, ArrowUpFromLine, Brain, Clock, Cpu, Database, DollarSign, Gauge, KeyRound, Loader2, Sparkles, Square, Zap, Percent } from 'lucide-react';
 import { useTranslations } from 'use-intl';
 import JsonView from '@uiw/react-json-view';
 import { githubDarkTheme } from '@uiw/react-json-view/githubDark';
@@ -11,6 +11,7 @@ import { Protocol } from '@/api/channel';
 import { getModelIcon } from '@/lib/model-icons';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { formatOctopusError } from './format-error';
@@ -65,8 +66,28 @@ const PROTOCOL_LABELS: Record<number, string> = {
     [Protocol.AnthropicMessage]: 'Message',
 };
 
+const metricCopy: Record<string, Record<string, string>> = {
+    zh_hans: {
+        time: '请求开始时间', apiKey: '调用方标识', firstToken: '首字耗时（含重试）', duration: '总耗时（含重试）',
+        prompt: '非缓存输入 tokens', cached: '缓存读取 tokens', cacheRate: '缓存命中率', completion: '输出 tokens',
+        cacheWrite: '缓存写入 tokens', speed: '输出速度', cost: '本次请求成本',
+    },
+    zh_hant: {
+        time: '請求開始時間', apiKey: '呼叫方識別', firstToken: '首字耗時（含重試）', duration: '總耗時（含重試）',
+        prompt: '非快取輸入 tokens', cached: '快取讀取 tokens', cacheRate: '快取命中率', completion: '輸出 tokens',
+        cacheWrite: '快取寫入 tokens', speed: '輸出速度', cost: '本次請求成本',
+    },
+    en: {
+        time: 'Request started at', apiKey: 'Caller ID', firstToken: 'First token latency (incl. retries)', duration: 'Total duration (incl. retries)',
+        prompt: 'Uncached input tokens', cached: 'Cache read tokens', cacheRate: 'Cache hit rate', completion: 'Output tokens',
+        cacheWrite: 'Cache write tokens', speed: 'Output speed', cost: 'Request cost',
+    },
+};
+
 // LogMetrics 渲染时间、API Key、耗时、费用和 Token 指标; card 变体用于卡片栅格, footer 变体用于弹窗底部。
 function LogMetrics({ log, now, brandColor, variant }: { log: RelayLogOverview; now: number; brandColor: string; variant: 'card' | 'footer' }) {
+    const { resolvedLocale } = useLocaleSelection();
+    const tips = metricCopy[resolvedLocale];
     const cachedTokens = log.usage.prompt_tokens_details?.cached_tokens ?? 0;
     // 缓存率取输入缓存占全部输入 Token 的比例, 无输入时为零。
     const cacheRate = log.usage.prompt_tokens > 0 ? Math.round((cachedTokens / log.usage.prompt_tokens) * 100) : 0;
@@ -94,19 +115,23 @@ function LogMetrics({ log, now, brandColor, variant }: { log: RelayLogOverview; 
         { key: 'cacheRate', Icon: Percent, iconClassName: 'size-3.5 shrink-0 text-teal-500', value: `${cacheRate}%`, valueClassName: 'tabular-nums', cellClassName: 'col-span-4 md:col-span-1' },
         { key: 'completion', Icon: ArrowUpFromLine, iconClassName: 'size-3.5 shrink-0 text-purple-500', value: (requestActive ? log.output_chars.toLocaleString() : log.usage.completion_tokens.toLocaleString()), cellClassName: 'col-span-4 md:col-span-1' },
         { key: 'cacheWrite', Icon: Database, iconClassName: 'size-3.5 shrink-0 text-orange-500', value: (log.usage.prompt_tokens_details?.write_cached_tokens ?? 0).toLocaleString(), cellClassName: 'whitespace-nowrap col-span-4 md:col-span-1' },
-        { key: 'speed', Icon: Gauge, iconClassName: 'size-3.5 shrink-0 text-sky-500', value: outputSpeed > 0 ? `${outputSpeed.toFixed(0)}${outputSpeedUnit}` : '-', cellClassName: 'whitespace-nowrap col-span-4 md:col-span-1' },
-        { key: 'cost', Icon: DollarSign, iconClassName: 'size-3.5 shrink-0 text-emerald-500', value: log.cost.toFixed(6), cellClassName: 'whitespace-nowrap col-span-4 md:col-span-1' },
+        { key: 'speed', Icon: Gauge, iconClassName: 'size-3.5 shrink-0 text-sky-500', value: outputSpeed > 0 ? `${outputSpeed.toFixed(1)}${outputSpeedUnit}` : '-', cellClassName: 'whitespace-nowrap col-span-4 md:col-span-1' },
+        { key: 'cost', Icon: DollarSign, iconClassName: 'size-3.5 shrink-0 text-emerald-500', value: log.cost.toFixed(4), cellClassName: 'whitespace-nowrap col-span-4 md:col-span-1' },
     ];
 
     return metrics.map((metric) => (
-        <div
-            key={metric.key}
-            title={metric.key === 'apiKey' ? log.api_key_name : undefined}
-            className={cn('flex min-w-0 items-center gap-1.5', variant === 'card' && metric.cellClassName)}
-        >
-            <metric.Icon className={metric.iconClassName} style={metric.iconStyle} />
-            <span>{metric.value}</span>
-        </div>
+        <Tooltip key={metric.key}>
+            <TooltipTrigger asChild>
+                <div
+                    title={metric.key === 'apiKey' ? log.api_key_name : undefined}
+                    className={cn('flex min-w-0 items-center gap-1.5', variant === 'card' && metric.cellClassName)}
+                >
+                    <metric.Icon className={metric.iconClassName} style={metric.iconStyle} />
+                    <span className={metric.valueClassName}>{metric.value}</span>
+                </div>
+            </TooltipTrigger>
+            <TooltipContent side="top" sideOffset={6}>{tips[metric.key]}</TooltipContent>
+        </Tooltip>
     ));
 }
 
@@ -241,14 +266,15 @@ function LogDetail({ log, now }: { log: RelayLogOverview; now: number }) {
                 </span>
                 <span className="flex items-center gap-2 w-full md:w-auto">
                     <span className="text-xs text-muted-foreground/70"><span className="md:hidden">{PROTOCOL_LABELS[log.target_protocol]?.charAt(0) ?? '-'}</span><span className="hidden md:inline">{PROTOCOL_LABELS[log.target_protocol] ?? '-'}</span></span>
+                    <span className="text-muted-foreground">{actualModel}</span>
                     <Badge
                         variant="secondary"
                         className="text-xs px-1.5 py-0"
                         style={{ backgroundColor: `${brandColor}15`, color: brandColor }}
+                        title={log.target_channel_key || undefined}
                     >
-                        {log.target_channel_key || '-'}
+                        {log.target_channel_key || log.target_key_name || '-'}
                     </Badge>
-                    <span className="text-muted-foreground">{actualModel}</span>
                 </span>
             </MorphingDialogTitle>
 
@@ -464,6 +490,10 @@ function LogCardBody({ log }: { log: RelayLogOverview }) {
     const errorText = log.error ?? '';
     const visibleError = log.status === 'committed' || log.status === 'success' ? '' : displayError;
     const formattedError = formatOctopusError(visibleError, resolvedLocale);
+    const requested = log.model || t('unknownModel');
+    const separator = requested.indexOf(' / ');
+    const requestedGroup = separator > 0 ? requested.slice(0, separator) : requested;
+    const requestedModel = separator > 0 ? requested.slice(separator + 3) : '';
     // retryErrors 与详情面板取自同一份服务端历史, 所以卡片上的入口数与详情内容永远一致。
     const retryErrors = getRetryErrors(log);
 
@@ -488,37 +518,50 @@ function LogCardBody({ log }: { log: RelayLogOverview }) {
             <MorphingDialogTrigger
                 className="octo-log-card rounded-3xl border border-border bg-card w-full text-left cursor-pointer outline-none"
             >
-                <div className="p-4 grid grid-cols-[auto_1fr] gap-4 items-start">
-                    <Icon aria-hidden="true" className={cn('hidden md:block', iconClassName)} width={40} height={40} />
+                <div className="p-4 grid grid-cols-[auto_1fr] gap-4 items-stretch">
+                    <div className="hidden self-stretch items-center md:flex" aria-hidden="true">
+                        <Icon className={iconClassName} width={40} height={40} />
+                    </div>
                     <div className="min-w-0 flex flex-col gap-3 col-span-2 md:col-span-1">
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0 text-sm">
                             <span className="flex w-full min-w-0 items-center gap-2 md:w-auto">
                                 <span className="shrink-0 text-xs text-muted-foreground/70"><span className="md:hidden">{PROTOCOL_LABELS[log.protocol]?.charAt(0) ?? '-'}</span><span className="hidden md:inline">{PROTOCOL_LABELS[log.protocol] ?? '-'}</span></span>
-                                <span className="font-semibold text-card-foreground truncate">
-                                    {log.model || t('unknownModel')}
+                                <span className="flex min-w-0 items-center gap-2">
+                                    {requestedModel ? <>
+                                        <Badge variant="secondary" className="shrink-0 max-w-40 px-1.5 py-0 text-xs font-medium"
+                                            style={{ backgroundColor: 'light-dark(#dbeafe, #172e50)', color: 'light-dark(#1e40af, #bfdbfe)' }}>
+                                            <span className="truncate">{requestedGroup}</span>
+                                        </Badge>
+                                        <Badge variant="secondary" className="max-w-44 px-1.5 py-0 text-xs font-medium text-sky-700 dark:text-sky-300"
+                                            style={{ backgroundColor: 'rgba(2, 132, 199, 0.10)' }}>
+                                            <Sparkles aria-hidden="true" />
+                                            <span className="truncate">{requestedModel}</span>
+                                        </Badge>
+                                    </> : <span className="font-semibold text-card-foreground truncate">{requestedGroup}</span>}
+                                    {log.reasoning_effort && (
+                                        <Badge variant="secondary" className="max-w-32 bg-violet-500/10 px-1.5 py-0 text-xs text-violet-700 dark:text-violet-300">
+                                            <Brain aria-hidden="true" />
+                                            <span className="truncate">{log.reasoning_effort}</span>
+                                        </Badge>
+                                    )}
                                 </span>
-                                {log.reasoning_effort && (
-                                    <Badge variant="secondary" className="max-w-32 bg-violet-500/10 px-1.5 py-0 text-xs text-violet-700 dark:text-violet-300">
-                                        <Brain aria-hidden="true" />
-                                        <span className="truncate">{log.reasoning_effort}</span>
-                                    </Badge>
-                                )}
                                 {requestRunning
                                     ? <Loader2 className={cn('size-3.5 shrink-0 animate-spin', log.status === 'committed' ? 'text-green-500' : log.round > 1 ? 'text-red-500' : 'text-muted-foreground/50')} />
                                     : <ArrowRight className="size-3.5 shrink-0 text-muted-foreground/50" />}
                             </span>
                             <span className="flex w-full min-w-0 items-center gap-2 md:w-auto">
                                 <span className="shrink-0 text-xs text-muted-foreground/70"><span className="md:hidden">{PROTOCOL_LABELS[log.target_protocol]?.charAt(0) ?? '-'}</span><span className="hidden md:inline">{PROTOCOL_LABELS[log.target_protocol] ?? '-'}</span></span>
+                                <span className="text-muted-foreground truncate">
+                                    {actualModel}
+                                </span>
                                 <Badge
                                     variant="secondary"
                                     className="shrink-0 text-xs px-1.5 py-0"
                                     style={{ backgroundColor: `${brandColor}15`, color: brandColor }}
+                                    title={log.target_channel_key || undefined}
                                 >
-                                    {log.target_channel_key || '-'}
+                                    {log.target_channel_key || log.target_key_name || '-'}
                                 </Badge>
-                                <span className="text-muted-foreground truncate">
-                                    {actualModel}
-                                </span>
                             </span>
                         </div>
                         <div className="grid grid-cols-20 gap-x-4 gap-y-2 text-xs tabular-nums text-muted-foreground md:grid-cols-11">

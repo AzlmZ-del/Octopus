@@ -31,6 +31,28 @@ test('toolbar keeps the reference search width and dialog width override', () =>
   assert.equal(code.includes('w-fit max-w-full flex-col'), false, 'the old w-fit dialog width must be gone');
 });
 
+test('group and model create dialogs retain their reference dimensions', () => {
+  const group = readFileSync(new URL('../src/components/modules/group/index.tsx', import.meta.url), 'utf8');
+  const model = readFileSync(new URL('../src/components/modules/model/index.tsx', import.meta.url), 'utf8');
+  assert.match(group, /<PageActions\s+dialogClassName="h-full min-h-0 w-full md:max-w-4xl"/);
+  assert.match(model, /<PageActions\s+dialogClassName="w-full md:max-w-xl"/);
+});
+
+test('channel create and edit keep a bounded shell with a shrinking form and fixed footer', () => {
+  const channel = readFileSync(new URL('../src/components/modules/channel/index.tsx', import.meta.url), 'utf8');
+  const card = readFileSync(new URL('../src/components/modules/channel/Card.tsx', import.meta.url), 'utf8');
+  const form = readFileSync(new URL('../src/components/modules/channel/Form.tsx', import.meta.url), 'utf8');
+  assert.ok(channel.includes('dialogClassName="h-[31rem] w-full md:max-w-3xl"'));
+  assert.match(channel, /<MorphingDialogDescription[^>]+className="min-h-0 flex-1"/);
+  assert.ok(card.includes('relative flex h-[30.5rem]'));
+  assert.ok(card.includes('md:h-[31rem]'));
+  assert.match(card, /<MorphingDialogDescription className="relative min-h-0 flex-1"/);
+  assert.match(form, /<form[^>]+className="flex h-full min-h-0/);
+  assert.ok(form.includes('flex-1 min-h-0 overflow-y-auto'));
+  assert.ok(form.includes('shrink-0 flex justify-end gap-2 pt-4'));
+  assert.equal(form.includes('100dvh'), false);
+});
+
 test('toolbar highlights follow theme tokens for hover, keyboard focus and active states', () => {
   const css = readFileSync(new URL('../src/globals.css', import.meta.url), 'utf8');
   const highlight = css.match(/\.octo-toolbar-action:not\(:disabled\):not\(\[aria-disabled="true"\]\):is\(([^\n]+)\) \{([^}]+)\}/);

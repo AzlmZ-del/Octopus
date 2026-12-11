@@ -212,13 +212,13 @@ function CardBody({ channel, balance, dailyStats, active = true }: CardProps) {
             <MorphingDialogContainer>
                 <MorphingDialogContent
                     dismissOnClickOutside
-                    className="relative w-full max-w-[calc(100vw-1rem)] md:max-w-3xl max-h-[calc(100dvh-1rem)] bg-card text-card-foreground p-3 md:p-4 rounded-2xl md:rounded-3xl overflow-hidden"
+                    className="relative flex h-[30.5rem] w-full max-w-[calc(100vw-1rem)] flex-col md:h-[31rem] md:max-w-3xl max-h-[calc(100dvh-1rem)] bg-card text-card-foreground p-3 md:p-4 rounded-2xl md:rounded-3xl overflow-hidden"
                 >
-                    {/* 高度固定在外层, 与表单自带的高度取同一值: 切换时两者同高, 弹窗才不会随内容缩放。
+                    {/* 高度固定在外层, 正文随可用空间收缩: 切换时两者同高, 弹窗才不会随内容缩放。
                         两个视图绝对定位重叠, 退场与入场同时进行: 串行会在两段动画之间留出谁都不在的空档。
                         重叠期间旧视图 pointer-events-none, 否则正在淡出的那份还能挡住点击。
                         位移方向表达前进与后退: 进编辑时表单自右侧推入, 返回统计时反向。 */}
-                    <MorphingDialogDescription className="relative h-[min(29rem,calc(100dvh-5rem))]">
+                    <MorphingDialogDescription className="relative min-h-0 flex-1">
                         <AnimatePresence initial={false}>
                             {openInEditing ? (
                                 <motion.div

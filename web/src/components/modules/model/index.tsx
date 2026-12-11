@@ -21,6 +21,7 @@ export function ModelActions() {
 
     return (
         <PageActions
+            dialogClassName="w-full md:max-w-xl"
             searchTerm={searchTerm}
             onSearchTermChange={(value) => setSearchTerm('model', value)}
             layout={layout}

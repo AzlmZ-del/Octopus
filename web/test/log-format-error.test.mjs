@@ -55,7 +55,9 @@ async function displayFixture(locale) {
     'react/jsx-runtime': { jsx, jsxs: jsx, Fragment: 'Fragment' },
     'use-intl': { useTranslations: () => (key, values) => key + (values ? ':' + JSON.stringify(values) : '') },
     '@/provider/locale': { useLocaleSelection: () => ({ resolvedLocale: locale }) },
-    '@/api/log': { getRetryErrors: log => log.retry_errors ?? [] },
+    '@/api/log': { getRetryErrors: log => log.retry_errors ?? [], useLogRequestBody: () => ({}), useLogResponseBody: () => ({}), useStopRequest: () => ({ isPending: false }) },
+    '@/api/group': { useGroup: () => ({}), useUpdateGroup: () => ({}) },
+    '@/api/channel': { Protocol: { OpenAIChatCompletion: 2, OpenAIResponse: 4, AnthropicMessage: 8 } },
     '@/lib/utils': { cn: (...items) => items.filter(Boolean).join(' ') },
     '@/lib/model-icons': { getModelIcon: () => ({ Icon: 'ModelIcon', className: '', color: 'green' }) },
     '@/components/ui/morphing-dialog': { useMorphingDialog: () => ({ isOpen: false }) },
@@ -94,6 +96,103 @@ test('card and retry history share formatted summaries while raw errors remain a
     const success = f.item.LogCard({ log: { ...log, status: 'success' } }).props.children;
     assert.equal(nodes(success.type(success.props)).some(node => node.props.className === 'octo-err-title line-clamp-2'), false);
   }
+});
+
+const sampleLog = (patch = {}) => ({
+  id: 1, model: 'Group A / requested-model / revision', target_model: 'actual-model', target_channel_key: 'Channel · Key',
+  target_key_name: 'Key', protocol: 2, target_protocol: 4, status: 'success', round: 1, reasoning_effort: 'xhigh',
+  started_at: '2026-12-11T11:22:09.000Z', duration: 13190000000, first_token_duration: 2300000000,
+  stream_duration: 10000000000, response_duration: 0, api_key_name: 'DSH', output_chars: 25, cost: .123456,
+  usage: { prompt_tokens: 1000, completion_tokens: 25, total_tokens: 1025, prompt_tokens_details: { cached_tokens: 600, write_cached_tokens: 50 } },
+  retry_errors: [], ...patch,
+});
+const cardTree = (f, log) => { const body = f.item.LogCard({ log }).props.children; return body.type(body.props); };
+const metricsTree = (f, log, variant = 'card', now = Date.parse(log.started_at) + 20000) => {
+  const component = nodes(cardTree(f, log)).find(node => node.type?.name === 'LogMetrics');
+  return component.type({ ...component.props, log, now, variant });
+};
+const descendants = tree => [tree].flat(Infinity).flatMap(nodes);
+const renderedText = tree => {
+  if (Array.isArray(tree)) return Array.from(tree, renderedText).join('');
+  return tree && typeof tree === 'object' ? renderedText(tree.props?.children) : tree == null ? '' : String(tree);
+};
+
+test('log card centers its logo and separates requested group/model from the actual route', async () => {
+  const f = await displayFixture('zh_hans'), tree = cardTree(f, sampleLog());
+  const all = nodes(tree), badge = value => all.find(node => node.type === 'Badge' && renderedText(node) === value);
+  assert.ok(all.some(node => node.props.className === 'p-4 grid grid-cols-[auto_1fr] gap-4 items-stretch'));
+  const logo = all.find(node => node.props.className === 'hidden self-stretch items-center md:flex');
+  assert.equal(logo.props['aria-hidden'], 'true'); assert.equal(logo.props.children.props.width, 40);
+  assert.equal(badge('Group A').props.style.backgroundColor, 'light-dark(#dbeafe, #172e50)');
+  assert.equal(badge('Group A').props.style.color, 'light-dark(#1e40af, #bfdbfe)');
+  assert.ok(nodes(badge('requested-model / revision')).some(node => node.type === 'Sparkles'));
+  assert.ok(nodes(badge('xhigh')).some(node => node.type === 'Brain'));
+  assert.equal(renderedText(tree).indexOf('actual-model') < renderedText(tree).indexOf('Channel · Key'), true);
+  assert.equal(badge('Channel · Key').props.title, 'Channel · Key');
+  const fallback = cardTree(f, sampleLog({ model: 'Legacy name', reasoning_effort: '', target_channel_key: '' }));
+  assert.equal(renderedText(fallback).split('Legacy name').length - 1, 1);
+  assert.equal(nodes(fallback).some(node => node.type === 'Sparkles'), false);
+  assert.ok(nodes(fallback).some(node => node.type === 'Badge' && node.props.children === 'Key'));
+});
+
+test('log detail preserves the requested title and places actual model before channel with a key fallback', async () => {
+  const f = await displayFixture('en');
+  for (const target_channel_key of ['Channel · Key', '']) {
+    const log = sampleLog({ target_channel_key });
+    const component = nodes(cardTree(f, log)).find(node => node.type?.name === 'LogDetail');
+    const detail = component.type(component.props);
+    const title = nodes(detail).find(node => node.type === 'MorphingDialogTitle');
+    const label = target_channel_key || 'Key';
+    assert.ok(renderedText(title).includes('Chat'));
+    assert.ok(renderedText(title).includes('Response'));
+    assert.ok(renderedText(title).includes(log.model));
+    assert.ok(renderedText(title).indexOf('actual-model') < renderedText(title).indexOf(label));
+    assert.equal(nodes(title).some(node => node.type === 'Sparkles'), false);
+    const badge = nodes(title).find(node => node.type === 'Badge' && node.props.children === label);
+    assert.equal(badge.props.title, target_channel_key || undefined);
+  }
+});
+
+test('log metric hints match all locales in cards and details with reference precision', async () => {
+  for (const [locale, time, caller, cost] of [
+    ['zh_hans', '请求开始时间', '调用方标识', '本次请求成本'],
+    ['zh_hant', '請求開始時間', '呼叫方識別', '本次請求成本'],
+    ['en', 'Request started at', 'Caller ID', 'Request cost'],
+  ]) {
+    const f = await displayFixture(locale);
+    for (const variant of ['card', 'footer']) {
+      const tree = metricsTree(f, sampleLog(), variant), all = descendants(tree);
+      const tips = all.filter(node => node.type === 'TooltipContent');
+      assert.equal(tips.length, 11);
+      assert.equal(tips[0].props.children, time); assert.equal(tips[1].props.children, caller); assert.equal(tips[10].props.children, cost);
+      assert.ok(tips.every(node => node.props.side === 'top' && node.props.sideOffset === 6));
+      assert.ok(all.some(node => node.props.title === 'DSH'));
+      assert.ok(all.some(node => node.type === 'span' && node.props.children === '2.5t/s'));
+      assert.ok(all.some(node => node.type === 'span' && node.props.children === '0.1235'));
+      const triggers = all.filter(node => node.type === 'TooltipTrigger');
+      assert.ok(triggers.every(node => node.props.asChild && node.props.children.type === 'div'));
+    }
+  }
+});
+
+test('waiting, retry, streaming and completed logs retain their status indicators and metric sources', async () => {
+  const f = await displayFixture('en');
+  for (const [status, round, color] of [['running', 1, 'text-muted-foreground/50'], ['running', 2, 'text-red-500'], ['committed', 2, 'text-green-500']]) {
+    const log = sampleLog({ status, round, output_chars: 37 });
+    const spinner = nodes(cardTree(f, log)).find(node => node.type === 'Loader2');
+    assert.ok(spinner.props.className.includes(color));
+    const all = descendants(metricsTree(f, log));
+    assert.ok(all.some(node => node.type === 'span' && node.props.children === '20.00s'));
+    assert.ok(all.some(node => node.type === 'span' && node.props.children === '3.7c/s'));
+  }
+  for (const status of ['success', 'failed', 'canceled']) {
+    const tree = cardTree(f, sampleLog({ status }));
+    assert.ok(nodes(tree).some(node => node.type === 'ArrowRight'));
+    assert.equal(nodes(tree).some(node => node.type === 'Loader2'), false);
+  }
+  const waiting = descendants(metricsTree(f, sampleLog({ status: 'running', first_token_duration: 0, stream_duration: 0, output_chars: 0, cost: 0 })));
+  assert.equal(waiting.filter(node => node.type === 'span' && node.props.children === '-').length, 2);
+  assert.ok(waiting.some(node => node.type === 'span' && node.props.children === '0.0000'));
 });
 
 test('english and empty input pass through untouched', async () => {

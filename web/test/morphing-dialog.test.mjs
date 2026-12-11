@@ -86,6 +86,8 @@ test('container uses each provider portal with absolute positioning and keeps de
     const children = portal.tree.props.children.props.children;
     assert.ok(children[0].props.className.startsWith(instance.portal ? 'absolute' : 'fixed'));
     assert.ok(children[1].props.className.startsWith(instance.portal ? 'absolute' : 'fixed'));
+    assert.ok(children[0].props.className.split(' ').includes('octo-dialog-backdrop'));
+    assert.ok(children[1].props.className.split(' ').includes('octo-dialog-wrap'));
     assert.deepEqual(shape(children[0].props.initial), { opacity: 0 });
     assert.deepEqual(shape(children[0].props.animate), { opacity: 1 });
     assert.deepEqual(shape(children[0].props.exit), { opacity: 0 });

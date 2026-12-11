@@ -20,6 +20,7 @@ export function GroupActions() {
 
     return (
         <PageActions
+            dialogClassName="h-full min-h-0 w-full md:max-w-4xl"
             searchTerm={searchTerm}
             onSearchTermChange={(value) => setSearchTerm('group', value)}
             sortOptions={[

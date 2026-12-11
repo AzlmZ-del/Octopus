@@ -286,7 +286,7 @@ function MorphingDialogContainer({ children }: MorphingDialogContainerProps) {
         <>
           <motion.div
             key={`backdrop-${uniqueId}`}
-            className={cn(portalContainer ? 'absolute' : 'fixed', 'inset-0 h-full w-full bg-white/40 backdrop-blur-xs dark:bg-black/40 z-50')}
+            className={cn(portalContainer ? 'absolute' : 'fixed', 'octo-dialog-backdrop inset-0 h-full w-full bg-white/40 backdrop-blur-xs dark:bg-black/40 z-50')}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -296,7 +296,7 @@ function MorphingDialogContainer({ children }: MorphingDialogContainerProps) {
               正好落在这个形态上, 表现就是"上半部分被顶了上去"。
               改成容器自己可滚动 + 子项 m-auto: 放得下时仍然居中, 放不下时顶部可达。
               m-auto 落在子项上(见 MorphingDialogContent), 这里不再需要 items-center。 */}
-          <div className={cn(portalContainer ? 'absolute' : 'fixed', 'inset-0 z-50 flex overflow-y-auto overscroll-contain p-4')}>
+          <div className={cn(portalContainer ? 'absolute' : 'fixed', 'octo-dialog-wrap inset-0 z-50 flex overflow-y-auto overscroll-contain p-4')}>
             {children}
           </div>
         </>

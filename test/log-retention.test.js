@@ -56,6 +56,110 @@ test('retention setting defaults to 100 and persists across reopen and backup im
   } finally { store.close(); }
 });
 
+test('request logs and details survive database reopen without resurrecting active requests', t => {
+  const folder = mkdtempSync(join(tmpdir(), 'octopus-log-history-'));
+  t.after(() => rmSync(folder, { recursive: true, force: true }));
+  const path = join(folder, 'history.db');
+  let store = createStore(path);
+  try {
+    let runtime = createRuntimeManager({ logHistory: store.logHistory });
+    const success = runtime.createRequestLog({ model: 'fixture', requestBody: 'sample request' });
+    runtime.setLogResponseBody(success, 'sample response');
+    runtime.updateRequestLog(success, { status: 'success', cost: .25, target_channel_name: 'sample channel' });
+    const failed = runtime.createRequestLog({ model: 'failed' });
+    runtime.updateRequestLog(failed, { status: 'failed', error: 'sample failure', retry_errors: [{ round: 1, error: 'sample retry' }] });
+    const active = runtime.createRequestLog({ model: 'interrupted' });
+    runtime.updateRequestLog(active, { status: 'committed', sending: true });
+    store.close(); store = createStore(path);
+    const archived = [];
+    runtime = createRuntimeManager({ logHistory: store.logHistory, archiveFailure: log => archived.push(log) });
+    assert.deepEqual(ids(runtime), [active, failed, success]);
+    assert.equal(runtime.getLogRequestBody(success), 'sample request');
+    assert.equal(runtime.getLogResponseBody(success), 'sample response');
+    const logs = runtime.listLogsSnapshot();
+    assert.equal(logs[0].status, 'canceled'); assert.equal(logs[0].sending, false);
+    assert.equal(logs[0].error_code, 'GATEWAY_RESTARTED');
+    assert.equal(logs[1].retry_errors[0].error, 'sample retry');
+    assert.equal(logs[2].cost, .25); assert.equal(logs[2].target_channel_name, 'sample channel');
+    assert.equal(archived.length, 0, 'restoration must not archive failures twice');
+    assert.equal(JSON.stringify(store.exportAll()).includes('sample request'), false);
+    assert.ok(runtime.createRequestLog({ model: 'after restart' }) > active);
+  } finally { store.close(); }
+});
+
+test('persisted retention and clearing stay effective after reactivation and IDs never rewind', () => {
+  const store = createStore(':memory:');
+  try {
+    let runtime = createRuntimeManager({ logHistory: store.logHistory, logRetentionLimit: 3 });
+    for (let i = 0; i < 5; i++) {
+      const id = runtime.createRequestLog({ model: 'fixture', requestBody: `request-${i}` });
+      runtime.updateRequestLog(id, { status: 'success' });
+    }
+    assert.deepEqual(store.logHistory.load().map(row => row.entry.id), [3, 4, 5]);
+    runtime.setLogRetentionLimit(2);
+    runtime = createRuntimeManager({ logHistory: store.logHistory, logRetentionLimit: 2 });
+    assert.deepEqual(ids(runtime), [5, 4]);
+    const active = runtime.createRequestLog({ model: 'active' });
+    runtime.clearCompletedLogs();
+    assert.deepEqual(store.logHistory.load().map(row => row.entry.id), [active]);
+    runtime.updateRequestLog(4, { status: 'failed' });
+    assert.deepEqual(store.logHistory.load().map(row => row.entry.id), [active]);
+    runtime.updateRequestLog(active, { status: 'success' }); runtime.clearCompletedLogs();
+    runtime = createRuntimeManager({ logHistory: store.logHistory });
+    assert.deepEqual(ids(runtime), []);
+    assert.ok(runtime.createRequestLog({ model: 'next' }) > active);
+  } finally { store.close(); }
+});
+
+test('streaming character updates do not write history and persistence errors do not fail requests', () => {
+  let writes = 0;
+  const logHistory = { nextId: () => 1, load: () => [], remove() {}, save() { writes++; } };
+  const runtime = createRuntimeManager({ logHistory });
+  const id = runtime.createRequestLog({ model: 'fixture' });
+  for (let i = 1; i <= 100; i++) runtime.updateRequestLog(id, { output_chars: i });
+  assert.equal(writes, 1);
+  runtime.updateRequestLog(id, { status: 'success' }); assert.equal(writes, 2);
+  logHistory.save = () => { throw Object.assign(Error('fixture'), { code: 'SQLITE_FULL' }); };
+  const original = console.error; const errors = [];
+  try {
+    console.error = (...args) => errors.push(args);
+    assert.doesNotThrow(() => runtime.updateRequestLog(id, { cost: 1 }));
+    assert.equal(runtime.listLogsSnapshot()[0].cost, 1); assert.equal(errors.length, 1);
+  } finally { console.error = original; }
+});
+
+test('restoring interrupted logs still succeeds when saving the canceled state fails', () => {
+  const source = createRuntimeManager();
+  source.createRequestLog({ model: 'interrupted' });
+  const logHistory = {
+    nextId: () => 2, load: () => [{ entry: source.listLogsSnapshot()[0], requestBody: 'sample', responseBody: '' }],
+    save() { throw Object.assign(Error('disk full'), { code: 'SQLITE_FULL' }); }, remove() {},
+  };
+  const original = console.error; const errors = [];
+  try {
+    console.error = (...args) => errors.push(args);
+    const restored = createRuntimeManager({ logHistory });
+    assert.equal(restored.listLogsSnapshot()[0].status, 'canceled');
+    assert.equal(restored.getLogRequestBody(1), 'sample');
+    assert.equal(errors.length, 1);
+  } finally { console.error = original; }
+});
+
+test('failed disk clearing preserves the visible logs and automatic trimming cannot fail a request', () => {
+  const logHistory = { nextId: () => 1, load: () => [], save() {}, remove() { throw Error('disk unavailable'); } };
+  const runtime = createRuntimeManager({ logHistory, logRetentionLimit: 1 });
+  const id = runtime.createRequestLog({ model: 'fixture' });
+  runtime.updateRequestLog(id, { status: 'success' });
+  assert.throws(() => runtime.clearCompletedLogs(), /disk unavailable/);
+  assert.deepEqual(ids(runtime), [id]);
+  const original = console.error; const errors = [];
+  try {
+    console.error = (...args) => errors.push(args);
+    assert.doesNotThrow(() => runtime.createRequestLog({ model: 'next' }));
+    assert.deepEqual(ids(runtime), [id + 1]); assert.equal(errors.length, 1);
+  } finally { console.error = original; }
+});
+
 test('default runtime keeps 100 while a larger configured limit retains over 100 records', () => {
   for (const [limit, expected] of [[undefined, 100], [250, 150]]) {
     const runtime = createRuntimeManager(limit === undefined ? {} : { logRetentionLimit: limit });

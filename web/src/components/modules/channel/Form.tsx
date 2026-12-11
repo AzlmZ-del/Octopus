@@ -44,7 +44,7 @@ export function ChannelForm({ channelId, onBack }: {
     }
     if (!detail) {
         return (
-            <div className="flex items-center justify-center h-[min(29rem,calc(100vh-10rem))]">
+            <div className="flex h-full min-h-0 items-center justify-center">
                 <p className="text-sm text-muted-foreground">
                     {isError ? t('detailFailed') : isPending ? t('detailLoading') : null}
                 </p>
@@ -177,13 +177,9 @@ function ChannelFormFields({ channel, onBack }: { channel?: ChannelDetail; onBac
         void ensureSaved().then(() => setIsOpen(false)).catch(() => undefined);
     };
 
-    // 表单高度固定, 否则切换步骤时弹窗会随内容高度跳动; 内容更高的步骤由步骤区内部滚动消化。
-    // 29rem 是连接页恰好铺满所需: 首行留白 8px + 五个字段组 290px + 五道间距 80px + 开关行 20px + 底部按钮 52px。
-    // 各步骤首行统一落在同一水平线: connection 与 advanced 的首行是无边框文案, 补 8px 才能与步骤导航的按钮文案对齐;
-    // keys 与 grants 的首行是 36px 控件行, 文案居中后天然齐平, 无需补白。步骤区自带 4px 内边距供焦点环显示。
-    // calc 一项夹住矮屏, 弹窗不提供滚动, 内容超出视口时底部按钮会点不到。详情视图取同一高度以对齐尺寸。
+    // Both dialog owners bound the height so the footer stays outside the scrolling step.
     return (
-        <form onSubmit={submit} className="flex flex-col gap-3 md:flex-row md:gap-6 h-[min(29rem,calc(100dvh-5rem))]">
+        <form onSubmit={submit} className="flex h-full min-h-0 flex-col gap-3 md:flex-row md:gap-6">
             <nav className="md:w-28 shrink-0 flex md:flex-col gap-1 overflow-x-auto pt-1">
                 {steps.map((s) => (
                     <button

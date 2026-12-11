@@ -35,6 +35,7 @@ export function ChannelActions() {
 
     return (
         <PageActions
+            dialogClassName="h-[31rem] w-full md:max-w-3xl"
             searchTerm={searchTerm}
             onSearchTermChange={(value) => setSearchTerm('channel', value)}
             layout={layout}
@@ -61,8 +62,8 @@ export function ChannelActions() {
                 if (value === 'all' || value === 'enabled' || value === 'disabled') setFilter(value);
             }}
         >
-            <div className="w-screen max-w-full md:max-w-3xl flex flex-col">
-                <MorphingDialogDescription disableLayoutAnimation>
+            <div className="flex min-h-0 w-full flex-1 flex-col">
+                <MorphingDialogDescription disableLayoutAnimation className="min-h-0 flex-1">
                     <ChannelForm />
                 </MorphingDialogDescription>
             </div>
